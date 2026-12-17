@@ -48,6 +48,7 @@ PowerStones-7DTD/
     ModInfo.xml
     PowerStones.dll
     Config/
+      XUi_InGame/windows.xml   (пустая заглушка; карточка XUi не используется)
     UIAtlases/ItemIconAtlas/
   Source/
     PowerStones.csproj
