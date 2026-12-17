@@ -36,7 +36,7 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
 $inside = Get-GitOutput rev-parse --is-inside-work-tree
 if ($inside -ne "true") { throw "Эта папка не является Git-репозиторием." }
 
-$expectedRemote = "https://github.com/Bogdanthip/PowerStones-7DTD.git"
+$expectedRemote = "https://github.com/Thip-s-Devs/PowerStones-7DTD.git"
 $remote = Get-GitOutput remote get-url origin
 $normalize = { param($u) $u.Trim().TrimEnd('/').ToLowerInvariant() -replace '\.git$','' }
 if ((& $normalize $remote) -ne (& $normalize $expectedRemote)) {
