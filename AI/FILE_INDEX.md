@@ -1,6 +1,6 @@
 # Индекс файлов репозитория
 
-> Список сгенерирован при подготовке первоначальной структуры. Для локальных исключённых справочников см. `LOCAL_REFERENCE_SETUP.md`.
+> Сводный навигационный индекс. Это не полный рекурсивный перечень файлов; для актуального полного дерева используйте GitHub. Локальный дополнительный справочник `Reference_Local/7dtd_ui_data/` не входит в Git.
 
 ```text
 PowerStones-7DTD/
@@ -8,58 +8,73 @@ PowerStones-7DTD/
   .gitattributes
   .github/workflows/validate.yml
   .gitignore
-  AI/AI_START_HERE.md
-  AI/API_REFERENCE_INDEX.md
-  AI/ARCHITECTURE.md
-  AI/Archive/PowerStones_CodeSnapshot_0.2.9.pdf
-  AI/Archive/PowerStones_Developer_README_0.3.0.md
-  AI/CURRENT_STATUS.md
-  AI/DECISIONS.md
-  AI/FILE_INDEX.md
-  AI/LOCAL_REFERENCE_SETUP.md
-  AI/MODDING_RULES.md
-  AI/PROJECT_CONTEXT.md
-  AI/SYSTEMS_INDEX.md
-  AI/TESTING.md
-  CHANGELOG.md
-  Mod/Config/Localization.csv
-  Mod/Config/buffs.xml
-  Mod/Config/item_modifiers.xml
-  Mod/Config/items.xml
-  Mod/Config/loot.xml
-  Mod/ModInfo.xml
-  Mod/PowerStones.dll
-  Mod/README.md
-  Mod/UIAtlases/ItemIconAtlas/powerStoneLarge.png
-  Mod/UIAtlases/ItemIconAtlas/powerStoneMedium.png
-  Mod/UIAtlases/ItemIconAtlas/powerStoneShard.png
-  Mod/UIAtlases/ItemIconAtlas/powerStoneSmall.png
-  Mod/UIAtlases/ItemIconAtlas/powerStoneUnknown.png
-  PUBLISH_TO_GITHUB.md
   README.md
-  Scripts/package_mod.py
-  Scripts/publish_to_github.ps1
-  Scripts/validate_project.py
-  Source/Commands/Commands.cs
-  Source/Commands/PsCommand.cs
-  Source/Generation/StoneBuffPools.cs
-  Source/Generation/StoneConfig.cs
-  Source/Generation/StoneItemFactory.cs
-  Source/Generation/StoneMetadata.cs
-  Source/Generation/StoneRoller.cs
-  Source/Generation/StoneText.cs
-  Source/Generation/StoneTypes.cs
-  Source/Patches/CombatPatches.cs
-  Source/Patches/Hooks.cs
-  Source/Patches/LootPatches.cs
-  Source/Patches/VisualPatches.cs
-  Source/PowerStones.csproj
-  Source/Runtime/Armor.cs
-  Source/Runtime/Core.cs
-  Source/Runtime/Runtime.cs
-  Source/Runtime/Totals.cs
-  Tests/Fixtures/stonetest_expected.txt
-  Tools/Tests/GameStubs.cs
-  Tools/Tests/Harness.cs
-  Tools/gen_buffs.py
+  CHANGELOG.md
+  PUBLISH_TO_GITHUB.md
+  AI/
+    AI_START_HERE.md
+    API_REFERENCE_INDEX.md
+    ARCHITECTURE.md
+    CURRENT_STATUS.md
+    DECISIONS.md
+    FILE_INDEX.md
+    LOCAL_REFERENCE_SETUP.md
+    MODDING_RULES.md
+    PROJECT_CONTEXT.md
+    SYSTEMS_INDEX.md
+    TESTING.md
+    WORKFLOW.md
+    Archive/
+  7dtd_kit/
+    README.md
+    FINDINGS.md
+    00_ATLAS.md
+    console.xlsx
+    console_commands.csv
+    Config/
+    src/
+    7dtd_atlas/
+      01_XML_CONFIG.md
+      02_REGISTRIES.md
+      03_SUBSYSTEMS.md
+      04_DOMAINS/
+      05_ENUMS.md
+      06_KEY_API.md
+      07_CONSOLE_COMMANDS.md
+      INDEX_types.tsv
+      INDEX_members.tsv
+      INDEX_xml_names.tsv
+  Mod/
+    ModInfo.xml
+    PowerStones.dll
+    Config/
+    UIAtlases/ItemIconAtlas/
+  Source/
+    PowerStones.csproj
+    Commands/
+    Generation/
+    Patches/
+    Runtime/
+  Scripts/
+    COMMIT_DEV.ps1
+    package_mod.py
+    publish_to_github.ps1
+    validate_project.py
+  Tests/
+    Fixtures/
+  Tools/
+    Tests/
+    gen_buffs.py
 ```
+
+## Назначение основных корневых папок
+
+- `7dtd_kit/` — публично доступный read-only справочник базовой игры; по его README набор относится к 7 Days to Die 3.50 (build 16). Проверяйте совместимость с фактическим build владельца.
+- `AI/` — инструкции, контекст, архитектура, статус и рабочий процесс ИИ.
+- `Mod/` — только runtime-пакет PowerStones для установки в игру.
+- `Source/` — исходный код самого PowerStones.
+- `Scripts/`, `Tools/`, `Tests/` — разработка, проверки, генерация и тестовые данные.
+
+Внутри `7dtd_kit/` есть два файла с одинаковым содержимым и Git blob SHA: `00_ATLAS.md` и `7dtd_atlas/00_ATLAS.md`. Оба пути сохранены; не удаляйте один из них без отдельной проверки зависимостей.
+
+См. `AI/AI_START_HERE.md` для порядка чтения и `AI/LOCAL_REFERENCE_SETUP.md` для правил доступа к справочникам.
