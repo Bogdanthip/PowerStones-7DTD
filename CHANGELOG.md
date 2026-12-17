@@ -1,5 +1,12 @@
 # Changelog репозитория
 
+## Archive owner guide 0.4.1 — 2026-12-17
+
+- Добавлено исходное руководство владельца `AI/Archive/PowerStones_Guide_0.4.1.md` как версионно-зависимый контекст рабочей реализации.
+- В `AI/CURRENT_STATUS.md`, `AI/AI_START_HERE.md`, `AI/AI_DEVELOPER_INSTRUCTIONS.md` и `AI/PROJECT_CONTEXT.md` ссылки на руководство приведены к пути в репозитории.
+- Игровой код, DLL и runtime-конфигурации не менялись.
+
+
 ## Status documentation sync with PowerStones 0.4.1 guide — 2026-12-17
 
 - Обновлён `AI/CURRENT_STATUS.md`: отдельно зафиксированы рабочее состояние 0.4.1 по руководству владельца и фактическое состояние GitHub `main`.
