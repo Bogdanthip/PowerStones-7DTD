@@ -22,3 +22,4 @@ powerStonePouchDesc,items,Item,,,,"Contains 2 to 5 unknown stones.",,,,,,,,,,"В
 powerStonePouchOpened,items,Item,,,,"Pouch contents",,,,,,,,,,"Содержимое мешочка",,,
 powerStoneActionStudy,items,Item,,,,"Study",,,,,,,,,,"Изучить",,,
 powerStoneNeedSlot,items,Item,,,,"Free a backpack slot first",,,,,,,,,,"Освободите слот в рюкзаке",,,
+powerStoneActionOpenPouch,items,Item,,,,"Open",,,,,,,,,,"Открыть",,,

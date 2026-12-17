@@ -11,6 +11,7 @@ namespace PowerStones
     {
         public const string UnknownItem = "powerStoneUnknown";
         public const string ShardItem = "powerStoneShard";
+        public const string PouchItem = "powerStonePouch";
 
         public static bool Install(Harmony h)
         {
@@ -42,21 +43,24 @@ namespace PowerStones
                 if (list == null || slot == null || slot.ItemStack == null || slot.ItemStack.IsEmpty()) return;
                 ItemValue iv = slot.ItemStack.itemValue;
 
-                if (IsItem(iv, UnknownItem))
-                {
-                    // Ванильное действие остаётся тем же, меняются только подпись и значок кнопки «Открыть».
-                    System.Collections.IEnumerable entries = Refl.Get(list, "itemActionEntries") as System.Collections.IEnumerable;
-                    if (entries == null) { PsLog.WarnOnce("study.entries", "нет itemActionEntries"); return; }
-                    foreach (object e in entries)
-                    {
-                        ItemActionEntryUse use = e as ItemActionEntryUse;
-                        if (use == null) continue;
-                        use.ActionName = Localization.Get("powerStoneActionStudy");
-                        use.IconName = "ui_game_symbol_book";
-                    }
-                    return;
-                }
+                // Подпись кнопки ванильного действия: «Изучить» у неизвестного камня, «Открыть» у мешочка
+                // (ванильная русская подпись «Открыто» — это не глагол). Само действие остаётся ванильным.
+                string labelKey = null, icon = null;
+                if (IsItem(iv, UnknownItem)) { labelKey = "powerStoneActionStudy"; icon = "ui_game_symbol_book"; }
+                else if (IsItem(iv, PouchItem)) { labelKey = "powerStoneActionOpenPouch"; }
+                if (labelKey == null) return;
 
+                System.Collections.IEnumerable entries = Refl.Get(list, "itemActionEntries") as System.Collections.IEnumerable;
+                if (entries == null) { PsLog.WarnOnce("study.entries", "нет itemActionEntries"); return; }
+                foreach (object e in entries)
+                {
+                    ItemActionEntryUse use = e as ItemActionEntryUse;
+                    if (use == null) continue;
+                    string was = use.ActionName;
+                    use.ActionName = Localization.Get(labelKey);
+                    if (icon != null) use.IconName = icon;
+                    if (PsLog.Debug) PsLog.Trace("кнопка действия: ключ=" + labelKey + " было='" + was + "' стало='" + use.ActionName + "'");
+                }
             }
             catch (Exception e) { PsLog.WarnOnce("actionlist", e.ToString()); }
         }

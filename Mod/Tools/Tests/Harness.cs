@@ -122,6 +122,65 @@ public static class Harness
         Check(Disassembler.Rewrite(rec) && rec.count == 3 && rec.craftingTime == 5f && rec.ingredients[0].count == 1 && rec.ingredients[0].itemValue == stone, "Scrap камня: 3 осколка, 5 с");
         rec.IsScrap = false; Check(!Disassembler.Rewrite(rec), "обычный крафт не трогаем");
 
+        // ---- Карточка описания: категории, цвета, формат строк ----
+        int unmapped = 0, longLabel = 0;
+        foreach (var d in StoneBuffPools.All)
+        {
+            StoneText.BuffGroup g0;
+            if (!StoneText.TryGroupOf(d.EffectKey, out g0)) { unmapped++; Console.WriteLine("  без категории: " + d.EffectKey); }
+            if (StoneText.UiLabel(d).Length > 28) { longLabel++; Console.WriteLine("  длинное название: " + StoneText.UiLabel(d)); }
+        }
+        Check(unmapped == 0, "у каждого эффекта пулов есть категория цвета");
+        Check(longLabel == 0, "названия в карточке ≤ 28 символов (влезают в строку)");
+        Check(StoneText.ColorCombat == "FF5C5C" && StoneText.ColorDefense == "5CB0FF" && StoneText.ColorSurvival == "4DE88A" &&
+              StoneText.ColorGathering == "FFB84D" && StoneText.ColorProgress == "CF8FFF" && StoneText.ColorUtility == "3DE8E8" &&
+              StoneText.ColorCollection == "FFD84A" && StoneText.ColorStars == "FFD84A" && StoneText.ColorValue == "FFFFFF" && StoneText.ColorDivider == "202020", "цвета категорий (яркая палитра), звёзд, значения и линии");
+        int maxB = 0; foreach (var row in StoneConfig.BuffCountTable) foreach (int n in row) maxB = Math.Max(maxB, n);
+        Check(maxB <= StoneText.CardRows, "строк карточки хватает на максимум бафов (" + maxB + " ≤ " + StoneText.CardRows + ")");
+        Func<string, StoneText.BuffGroup> grp = key => { StoneText.BuffGroup g1; StoneText.TryGroupOf(key, out g1); return g1; };
+        Check(grp("melee_damage") == StoneText.BuffGroup.Combat && grp("head_damage") == StoneText.BuffGroup.Combat && grp("crit_chance") == StoneText.BuffGroup.Combat, "категория: боевые");
+        Check(grp("max_health") == StoneText.BuffGroup.Defense && grp("new_life") == StoneText.BuffGroup.Defense && grp("dodge_chance") == StoneText.BuffGroup.Defense, "категория: защита");
+        Check(grp("health_regen") == StoneText.BuffGroup.Survival && grp("food_water_drain") == StoneText.BuffGroup.Survival && grp("stamina_drain") == StoneText.BuffGroup.Survival, "категория: выживание");
+        Check(grp("resource_yield") == StoneText.BuffGroup.Gathering && grp("block_damage") == StoneText.BuffGroup.Gathering && grp("tool_durability_drain") == StoneText.BuffGroup.Gathering, "категория: сбор ресурсов");
+        Check(grp("experience") == StoneText.BuffGroup.Progress && grp("extra_skill_point") == StoneText.BuffGroup.Progress && grp("loot_stage") == StoneText.BuffGroup.Progress, "категория: развитие");
+        Check(grp("run_speed") == StoneText.BuffGroup.Utility && grp("reload_speed") == StoneText.BuffGroup.Utility && grp("ammo_save_chance") == StoneText.BuffGroup.Utility && grp("trade_efficiency") == StoneText.BuffGroup.Utility, "категория: утилитарные");
+        Check(grp("stone_collector") == StoneText.BuffGroup.Collection, "категория: коллекционирование");
+
+        Check(StoneText.StarsRow(1) == "\u2605" && StoneText.StarsRow(2) == "\u2605\u2605" && StoneText.StarsRow(3) == "\u2605\u2605\u2605" && StoneText.StarsRow(5) == "\u2605\u2605\u2605\u2605\u2605", "звёзды: 2 звезды = две полные ★, без пустых ☆");
+        Check(StoneText.StarsRow(99).Length == 5 && StoneText.StarsRow(0).Length == 1 && !StoneText.StarsRow(2).Contains("\u2606"), "звёзды: границы 1..5, пустых ☆ нет");
+        Check(StoneText.StarsRowFull(2) == "\u2605\u2605\u2606\u2606\u2606" && StoneText.StarsRowFull(5) == "\u2605\u2605\u2605\u2605\u2605" && StoneText.StarsRowFull(1) == "\u2605\u2606\u2606\u2606\u2606" && StoneText.StarsRowFull(99).Length == 5, "описание: звёзды с пустыми, всегда 5 символов");
+        Check(StoneText.CardTitle(StoneSize.Small) == "Маленький камень" && StoneText.CardTitle(StoneSize.Medium) == "Средний камень" && StoneText.CardTitle(StoneSize.Large) == "Большой камень", "название: только размер, без «силы» и звёзд");
+
+        // примеры из макета владельца
+        var s1 = new StoneBuff("small_melee_damage", 8); var s2 = new StoneBuff("small_head_damage", 5);
+        var s3 = new StoneBuff("large_run_speed", 20); var s4 = new StoneBuff("large_stone_collector", 1);
+        Check(StoneText.RowName(s1) == "[FF5C5C]Урон ближнего боя[-]" && StoneText.RowValue(s1) == "[FFFFFF]+8%[-]", "строка: урон ближнего боя +8% (красный / белый)");
+        Check(StoneText.RowName(s2) == "[FF5C5C]Урон в голову[-]" && StoneText.RowValue(s2) == "[FFFFFF]+5%[-]", "строка: урон в голову +5%");
+        Check(StoneText.RowName(s3) == "[3DE8E8]Скорость бега[-]" && StoneText.RowValue(s3) == "[FFFFFF]+20%[-]", "строка: скорость бега +20% (бирюзовый)");
+        Check(StoneText.RowName(s4) == "[FFD84A]Коллекционер камней[-]" && StoneText.RowValue(s4) == "[FFFFFF]+1[-]", "строка: коллекционер камней +1 (золотой)");
+        Check(StoneText.UiValue(new StoneBuff("small_food_drain", -10)) == "-10%", "снижение: -10%");
+        Check(StoneText.UiValue(new StoneBuff("medium_health_regen", 8)) == "+0.8 HP/с", "регенерация: +0.8 HP/с (значение не изменено)");
+        Check(StoneText.UiValue(new StoneBuff("large_new_life", 1)) == "+1" && StoneText.UiLabel(new StoneBuff("large_new_life", 1).Def) == "Новая жизнь", "«Новая жизнь» без пояснений в скобках");
+
+        var sample = new StoneRoll { Size = StoneSize.Small, Stars = 3, Color = new StoneRgb(255, 0, 0) };
+        sample.Buffs.Add(s1); sample.Buffs.Add(s2);
+        string tip = StoneText.TooltipText(sample);
+        Check(tip == "[FFFFFF]Маленький камень ([-][FFD84A]\u2605\u2605\u2605[-][FFFFFF])[-]\n" + StoneText.BuffLinesColored(sample, "") && tip.Split('\n').Length == 3 && !tip.Contains("\u2606") && !tip.Contains("силы") && !tip.Contains("•"),
+              "подсказка: звёзды только в названии «Маленький камень (★★★)», без ☆, без отдельной строки звёзд, затем по строке на баф");
+        string desc = StoneText.DescriptionText(sample);
+        string[] dl = desc.Split('\n');
+        Check(dl.Length == 5 && dl[0] == "[FFFFFF]Маленький камень[-]" && dl[1] == "[FFD84A]\u2605\u2605\u2605\u2606\u2606[-]" && dl[2] == StoneText.DividerLine() && dl[3] == StoneText.RowName(s1) + "  " + StoneText.RowValue(s1) && dl[4] == StoneText.RowName(s2) + "  " + StoneText.RowValue(s2),
+              "описание: название, ★★★☆☆ (с пустыми), тёмная линия, затем по строке на баф");
+        Check(dl[2].StartsWith("[202020]\u2014") && dl[2].EndsWith("[-]") && dl[2].Length == "[202020][-]".Length + StoneText.DividerLength, "линия: цвет #202020, длина = DividerLength символов тире");
+        int oldLen = StoneText.DividerLength;
+        StoneText.DividerLength = 1; Check(StoneText.DividerLine().Length == "[202020][-]".Length + 5, "линия: минимум 5 символов");
+        StoneText.DividerLength = 999; Check(StoneText.DividerLine().Length == "[202020][-]".Length + 120, "линия: максимум 120 символов");
+        StoneText.DividerLength = oldLen;
+
+        // старый формат для консоли/лога не менялся
+        Check(StoneText.FormatBuff(s1) == "Урон в ближнем бою +8%" && StoneText.DisplayName(StoneSize.Small, 3).StartsWith("Маленький камень силы ("), "stoneinfo/лог: формат не изменён");
+
+
         Console.WriteLine(fails == 0 ? "ALL PASS" : fails + " FAILS");
         return fails;
     }
