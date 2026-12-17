@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Text.RegularExpressions;
 using PowerStones.Generation;
 
 namespace PowerStones
@@ -224,6 +225,67 @@ namespace PowerStones
             if (LocalPlayer(sender) == null) { Out("работает только у игрока в игре"); return; }
             StudyFeedback.Request();
             Out("отклик изучения запрошен: закройте консоль");
+        }
+    }
+
+    public class ConsoleCmdStoneCard : PsCommand
+    {
+        protected override string Name { get { return "stonecard"; } }
+        protected override string Help { get { return "stonecard [line N] - тест: описание и подсказка камней (как в игре), подписи кнопок; line N - длина тёмной линии в описании (5-120) без пересборки"; } }
+
+        private static readonly Regex colorCodes = new Regex(@"\[[0-9A-Fa-f]{6}\]|\[-\]", RegexOptions.Compiled);
+
+        protected override void Run(List<string> args, CommandSenderInfo sender)
+        {
+            if (args.Count >= 1 && args[0].ToLowerInvariant() == "line")
+            {
+                int n;
+                if (args.Count < 2 || !int.TryParse(args[1], out n)) { Out("stonecard line N: сейчас " + StoneText.DividerLength + " символов (линия до 120). Закройте и откройте окно камня, чтобы увидеть."); return; }
+                StoneText.DividerLength = Math.Max(5, Math.Min(120, n));
+                Out("длина линии в описании: " + StoneText.DividerLength + " (только до перезапуска игры; постоянное значение - StoneText.DividerLength). Закройте и откройте окно камня.");
+                return;
+            }
+
+            object p = LocalPlayer(sender);
+            if (p == null) { Out("stonecard работает только в одиночной игре и на хосте"); return; }
+
+            // Если ключа нет в Localization, игра вернёт сам ключ — так видно, что Localization.csv мода не загружен.
+            Out("подпись мешочка (powerStoneActionOpenPouch): '" + Localization.Get("powerStoneActionOpenPouch") + "'");
+            Out("подпись неизвестного камня (powerStoneActionStudy): '" + Localization.Get("powerStoneActionStudy") + "'");
+            Out("ванильная подпись Open (lblContextActionOpen), у остальных предметов: '" + Localization.Get("lblContextActionOpen") + "'");
+            Out("хуки: " + Hooks.StatusLine() + "; stonedebug=" + (PsLog.Debug ? "on" : "off") + "; длина линии=" + StoneText.DividerLength);
+
+            int shown = 0;
+            ItemValue held = Refl.Get(Refl.Get(p, "inventory"), "holdingItemItemValue") as ItemValue;
+            if (held != null && StoneMetadata.IsStone(held)) { Card("в руках", held); shown++; }
+            foreach (string holder in new[] { "inventory", "bag" })
+            {
+                foreach (ItemStack s in StacksOf(Refl.Get(p, holder)))
+                {
+                    if (!StoneMetadata.IsStone(s.itemValue)) continue;
+                    if (shown >= 10) { Out("... показаны первые 10 камней"); return; }
+                    Card(holder, s.itemValue); shown++;
+                }
+            }
+            if (shown == 0) Out("Камней нет (stonegive 3 - выдать). Подсказка: stonedebug on, затем откройте окно камня - строки «DEBUG описание:», «DEBUG подсказка:» и «DEBUG кнопка действия:» появятся в логе мода.");
+        }
+
+        private static string Plain(string text) { return colorCodes.Replace(text, "").Replace("\n", " | "); }
+
+        private static int Count(string text, char c) { int n = 0; foreach (char x in text) if (x == c) n++; return n; }
+
+        private static void Card(string where, ItemValue iv)
+        {
+            StoneRoll roll;
+            if (!StoneMetadata.TryRead(iv, out roll)) { Out(where + ": (нет данных камня)"); return; }
+            string desc = StoneText.DescriptionText(roll), tip = StoneText.TooltipText(roll);
+            int dFull = Count(desc, '\u2605'), dEmpty = Count(desc, '\u2606'), tFull = Count(tip, '\u2605'), tEmpty = Count(tip, '\u2606');
+            bool descOk = dFull == roll.Stars && dEmpty == StoneConfig.MaxStars - roll.Stars;
+            bool tipOk = tFull == roll.Stars && tEmpty == 0 && tip.IndexOf('\n') > 0 && tip.Substring(0, tip.IndexOf('\n')).IndexOf('\u2605') >= 0;
+            Out(where + " описание: " + Plain(desc));
+            Out("    звёзд в метаданных=" + roll.Stars + ": в описании ★=" + dFull + " ☆=" + dEmpty + (descOk ? " (ОК)" : " (ОШИБКА)") + ", бафов=" + roll.Buffs.Count);
+            Out(where + " подсказка: " + Plain(tip));
+            Out("    в подсказке ★=" + tFull + " ☆=" + tEmpty + ", звёзды только в первой строке" + (tipOk ? " (ОК)" : " (ОШИБКА)"));
         }
     }
 

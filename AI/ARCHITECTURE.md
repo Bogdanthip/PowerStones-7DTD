@@ -45,16 +45,18 @@
 
 - `Patches/LootPatches.cs`: `StoneState`, `LootPatch`, `BagDropPatch`. Обрабатывает заготовки в loot container и шанс мешочка при смерти зомби; включает режим `stonebag`.
 - `Patches/CombatPatches.cs`: патчи урона/смерти/боеприпасов для специальных бонусов камней.
-- `Patches/VisualPatches.cs`: tint и UI-отображение (имя, описание, bindings). У каждого хука отдельный статус.
+- `Patches/VisualPatches.cs`: tint и UI-отображение (имя, описание, bindings). У каждого хука отдельный статус. Для изученного камня привязка описания (`itemdescription`/`description`/`itemdesc`) отдаёт `StoneText.DescriptionText` (название, звёзды с пустыми ☆, тёмная линия, строки бафов), а подсказка (`tooltip`) — `StoneText.TooltipText` (звёзды только в названии, без линии). При `stonedebug on` `LogCard` пишет в лог итоговый текст (один раз на уникальный текст).
+- `Patches/ActionPatches.cs`: подписи кнопок ванильного действия в списке действий предмета (`ListPostfix`): «Изучить» у `powerStoneUnknown`, «Открыть» у `powerStonePouch` (ключ `powerStoneActionOpenPouch`; ванильный `lblContextActionOpen` по-русски «Открыто» не меняется), а также Scrap-разборка (`Disassembler`).
+- `Generation/StoneText.cs`: помимо названий для консоли — категории бафов (`BuffGroup`, `TryGroupOf`), цвета категорий (яркая палитра), короткие подписи (`UiLabel`), значение (`UiValue`), строки `RowName`/`RowValue`, звёзды `StarsRow` (только ★) и `StarsRowFull` (★ и ☆ до пяти, для описания), линия `DividerLine` (длина `DividerLength`), `TooltipText` и `DescriptionText`. Формат `FormatBuff`/`DisplayName` для `stoneinfo` и логов не менялся.
 - `Patches/Hooks.cs`: регистрация и общие функции поиска/патчинга, определение последнего игрока-атакующего, получение totals.
 
 ## 6. Команды и диагностика
 
-`Commands/PsCommand.cs` — общая база консольных команд: проверка удалённого вызова, поиск локального игрока, выдача камней/вывод информации. `Commands/Commands.cs` — конкретные команды (`stonebag`, `stonegive`, `stonestats`, `stoneinfo`, `stonefx`, `ps_test_study_feedback`, `stonedebug`, `stonetest`, `stonescan`, `stonetype`).
+`Commands/PsCommand.cs` — общая база консольных команд: проверка удалённого вызова, поиск локального игрока, выдача камней/вывод информации. `Commands/Commands.cs` — конкретные команды (`stonebag`, `stonegive`, `stonestats`, `stoneinfo`, `stonefx`, `ps_test_study_feedback`, `stonedebug`, `stonetest`, `stonescan`, `stonetype`, `stonecard [line N]` — тест текста описания/подсказки камней, подписей кнопок и длины линии).
 
 ## 7. XML и assets
 
-`Mod/Config/` — конфигурационные патчи игры: `items.xml`, `item_modifiers.xml`, `buffs.xml`, `loot.xml`, `Localization.csv`. `Mod/UIAtlases/ItemIconAtlas/` содержит базовые PNG-иконки предметов. `Mod/ModInfo.xml` задаёт идентификатор и версию мода. `Mod/PowerStones.dll` — поставляемая собранная DLL из пользовательского архива; она не пересобиралась в ходе импорта.
+`Mod/Config/` — конфигурационные патчи игры: `items.xml`, `item_modifiers.xml`, `buffs.xml`, `loot.xml`, `recipes.xml`, `Localization.csv`. `Mod/Config/XUi_InGame/windows.xml` — пустая заглушка: прежний XUi-блок карточки описания (`psStoneCard`, привязки `ps_*`) не отрисовывался и оставлял описание пустым, поэтому текст описания теперь выводит `VisualPatch.BindingPostfix`. `Mod/UIAtlases/ItemIconAtlas/` содержит базовые PNG-иконки предметов. `Mod/ModInfo.xml` задаёт идентификатор и версию мода. `Mod/PowerStones.dll` — поставляемая собранная DLL из пользовательского архива; она не пересобиралась в ходе импорта.
 
 ## 8. Карта потока
 

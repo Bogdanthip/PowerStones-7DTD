@@ -176,10 +176,18 @@ namespace PowerStones
                 if (StoneMetadata.TryRead(iv, out roll))
                 {
                     if (isIcon) return;                                    // иконка изученного камня — обычная, цвет даёт GetIconTint
-                    string lines = StoneText.BuffLinesColored(roll, "• ");
                     if (isName) __0 = StoneText.DisplayNameColored(roll);
-                    else if (isDesc) __0 = (__0 ?? "") + "\n\n" + lines;
-                    else __0 = StoneText.DisplayNameColored(roll) + "\n" + lines;   // подсказка при наведении
+                    else if (isDesc)
+                    {
+                        // Описание предмета: название, звёзды (с пустыми), тёмная линия, строки бафов — вместо ванильного текста.
+                        __0 = StoneText.DescriptionText(roll);
+                        if (PsLog.Debug) LogCard(__instance, name, "описание", roll, __0);
+                    }
+                    else
+                    {
+                        __0 = StoneText.TooltipText(roll);                // подсказка при наведении: звёзды только в названии
+                        if (PsLog.Debug) LogCard(__instance, name, "подсказка", roll, __0);
+                    }
                 }
                 else
                 {
@@ -191,6 +199,21 @@ namespace PowerStones
                 }
             }
             catch (Exception e) { PsLog.WarnOnce("bindpatch", e.Message); }
+        }
+
+        // только для stonedebug: что именно показано в описании/подсказке камня (один раз на уникальный текст, не каждый кадр)
+        private static readonly HashSet<string> seenCards = new HashSet<string>();
+
+        private static void LogCard(object ctrl, string binding, string kind, StoneRoll roll, string text)
+        {
+            string key = ctrl.GetType().Name + "|" + binding.ToLowerInvariant() + "|" + text;
+            lock (seenCards)
+            {
+                if (seenCards.Count > 300) seenCards.Clear();       // потолок: сессия с сотнями камней не раздувает память
+                if (!seenCards.Add(key)) return;
+            }
+            PsLog.Trace(kind + ": окно=" + ctrl.GetType().Name + " привязка='" + binding + "' размер=" + roll.Size + " звёзд=" + roll.Stars +
+                        " бафов=" + roll.Buffs.Count + " текст=[" + text.Replace("\n", " | ") + "]");
         }
 
         // только для stonedebug: имена привязок, чтобы найти нужные (логируем без разбора камня, один раз на имя)
