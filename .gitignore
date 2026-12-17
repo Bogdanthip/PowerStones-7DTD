@@ -1,10 +1,10 @@
-# Optional local-only game references that are not part of this repository
+# Local-only references not tracked in this public repository
 /Reference_Local/
 /7dtd_ui_data/
 **/7dtd_ui_data/
 
-# Root-level 7dtd_kit/ is intentionally trackable in this PRIVATE development repository.
-# Keep it read-only and never copy it into Mod/ or a player release.
+# Root-level 7dtd_kit/ is intentionally tracked in this PUBLIC repository as a read-only reference.
+# Do not copy it into Mod/ or a player release.
 
 # Local game installation folders (if copied inside the repository by mistake)
 /7DaysToDie_Data/
