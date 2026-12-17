@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [Parameter(Mandatory = $false)]
     [string]$Message
@@ -215,5 +215,5 @@ try {
 catch {
     Write-Host ([Environment]::NewLine + "ОШИБКА: $($_.Exception.Message)") -ForegroundColor Red
     Write-Host 'Скрипт остановлен. Force push и автоматическое разрешение конфликтов не выполнялись.' -ForegroundColor Yellow
-    exit 1
+    return
 }
