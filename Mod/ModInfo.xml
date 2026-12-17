@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xml>
+  <Name value="PowerStones" />
+  <DisplayName value="Камни силы (Power Stones)" />
+  <Description value="Редкие камни силы из мешочков зомби: случайные бафы, цвет, 1-5 звёзд; ставятся в броню." />
+  <Author value="PowerStones" />
+  <Version value="0.3.0" />
+</xml>

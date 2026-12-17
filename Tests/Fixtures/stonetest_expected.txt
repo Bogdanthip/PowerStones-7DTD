@@ -1,0 +1,2 @@
+b9faeaa795514014926b25236e357100
+ps_ver=1|ps_size=2|ps_stars=1|ps_color=26E67D|ps_count=2|ps_buffs=large_trade_efficiency=19;large_head_damage=46|ps_uid=b9faeaa795514014926b25236e357100

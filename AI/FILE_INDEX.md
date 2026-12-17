@@ -1,0 +1,65 @@
+# Индекс файлов репозитория
+
+> Список сгенерирован при подготовке первоначальной структуры. Для локальных исключённых справочников см. `LOCAL_REFERENCE_SETUP.md`.
+
+```text
+PowerStones-7DTD/
+  .editorconfig
+  .gitattributes
+  .github/workflows/validate.yml
+  .gitignore
+  AI/AI_START_HERE.md
+  AI/API_REFERENCE_INDEX.md
+  AI/ARCHITECTURE.md
+  AI/Archive/PowerStones_CodeSnapshot_0.2.9.pdf
+  AI/Archive/PowerStones_Developer_README_0.3.0.md
+  AI/CURRENT_STATUS.md
+  AI/DECISIONS.md
+  AI/FILE_INDEX.md
+  AI/LOCAL_REFERENCE_SETUP.md
+  AI/MODDING_RULES.md
+  AI/PROJECT_CONTEXT.md
+  AI/SYSTEMS_INDEX.md
+  AI/TESTING.md
+  CHANGELOG.md
+  Mod/Config/Localization.csv
+  Mod/Config/buffs.xml
+  Mod/Config/item_modifiers.xml
+  Mod/Config/items.xml
+  Mod/Config/loot.xml
+  Mod/ModInfo.xml
+  Mod/PowerStones.dll
+  Mod/README.md
+  Mod/UIAtlases/ItemIconAtlas/powerStoneLarge.png
+  Mod/UIAtlases/ItemIconAtlas/powerStoneMedium.png
+  Mod/UIAtlases/ItemIconAtlas/powerStoneShard.png
+  Mod/UIAtlases/ItemIconAtlas/powerStoneSmall.png
+  Mod/UIAtlases/ItemIconAtlas/powerStoneUnknown.png
+  PUBLISH_TO_GITHUB.md
+  README.md
+  Scripts/package_mod.py
+  Scripts/publish_to_github.ps1
+  Scripts/validate_project.py
+  Source/Commands/Commands.cs
+  Source/Commands/PsCommand.cs
+  Source/Generation/StoneBuffPools.cs
+  Source/Generation/StoneConfig.cs
+  Source/Generation/StoneItemFactory.cs
+  Source/Generation/StoneMetadata.cs
+  Source/Generation/StoneRoller.cs
+  Source/Generation/StoneText.cs
+  Source/Generation/StoneTypes.cs
+  Source/Patches/CombatPatches.cs
+  Source/Patches/Hooks.cs
+  Source/Patches/LootPatches.cs
+  Source/Patches/VisualPatches.cs
+  Source/PowerStones.csproj
+  Source/Runtime/Armor.cs
+  Source/Runtime/Core.cs
+  Source/Runtime/Runtime.cs
+  Source/Runtime/Totals.cs
+  Tests/Fixtures/stonetest_expected.txt
+  Tools/Tests/GameStubs.cs
+  Tools/Tests/Harness.cs
+  Tools/gen_buffs.py
+```

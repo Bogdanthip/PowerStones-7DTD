@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- СГЕНЕРИРОВАНО Tools/gen_buffs.py — не править руками. -->
+<!-- Статы камней: C# пишет биты суммы в CVar $ps_<канал>_<1|2|4|..|128>; каждый бит = passive_effect + CVarCompare. -->
+<configs>
+  <append xpath="/buffs">
+    <buff name="buffPowerStoneStats" name_key="buffPowerStoneStatsName" description_key="buffPowerStoneStatsDesc" hidden="true" remove_on_death="true">
+      <stack_type value="ignore"/>
+      <duration value="0"/>
+      <effect_group name="ps_resource_yield">
+        <passive_effect name="HarvestCount" operation="perc_add" value=".01" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value=".02" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value=".04" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value=".08" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value=".16" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value=".32" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value=".64" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HarvestCount" operation="perc_add" value="1.28" tags="allHarvest">
+          <requirement name="CVarCompare" cvar="$ps_resource_yield_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_block_damage">
+        <passive_effect name="BlockDamage" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BlockDamage" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_block_damage_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_head_damage">
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HeadshotDamageModifier" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_head_damage_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_food_drain">
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.01">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.02">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.04">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.08">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.16">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.32">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-.64">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="FoodChangeOT" operation="perc_add" value="-1.28">
+          <requirement name="CVarCompare" cvar="$ps_food_drain_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_water_drain">
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.01">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.02">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.04">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.08">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.16">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.32">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-.64">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WaterChangeOT" operation="perc_add" value="-1.28">
+          <requirement name="CVarCompare" cvar="$ps_water_drain_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_stamina_drain">
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.01">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.02">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.04">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.08">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.16">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.32">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-.64">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="StaminaChangeOT" operation="perc_add" value="-1.28">
+          <requirement name="CVarCompare" cvar="$ps_stamina_drain_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_tool_wear">
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.01">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.02">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.04">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.08">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.16">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.32">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-.64">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="DegradationPerUse" operation="perc_add" value="-1.28">
+          <requirement name="CVarCompare" cvar="$ps_tool_wear_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_reload_speed">
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="ReloadSpeedMultiplier" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_reload_speed_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_melee_damage">
+        <passive_effect name="EntityDamage" operation="perc_add" value=".01" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".02" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".04" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".08" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".16" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".32" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".64" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value="1.28" tags="melee">
+          <requirement name="CVarCompare" cvar="$ps_melee_damage_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_ranged_damage">
+        <passive_effect name="EntityDamage" operation="perc_add" value=".01" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".02" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".04" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".08" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".16" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".32" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".64" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value="1.28" tags="ranged">
+          <requirement name="CVarCompare" cvar="$ps_ranged_damage_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_damage">
+        <passive_effect name="EntityDamage" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_damage_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_damage_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_damage_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_damage_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_damage_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_damage_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_damage_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="EntityDamage" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_damage_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_move_speed">
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="WalkSpeed" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_128" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_128" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="CrouchSpeed" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_move_speed_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_run_speed">
+        <passive_effect name="RunSpeed" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="RunSpeed" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_run_speed_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_max_health">
+        <passive_effect name="HealthMax" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_max_health_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_max_health_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_max_health_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_max_health_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_max_health_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_max_health_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_max_health_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthMax" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_max_health_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_damage_taken">
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="1">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="2">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="4">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="8">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="16">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="32">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="64">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="GeneralDamageResist" operation="base_add" value="128">
+          <requirement name="CVarCompare" cvar="$ps_damage_taken_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_experience">
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_experience_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_experience_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_experience_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_experience_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_experience_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_experience_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_experience_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="PlayerExpGain" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_experience_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_trade">
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.01">
+          <requirement name="CVarCompare" cvar="$ps_trade_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_trade_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.02">
+          <requirement name="CVarCompare" cvar="$ps_trade_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_trade_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.04">
+          <requirement name="CVarCompare" cvar="$ps_trade_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_trade_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.08">
+          <requirement name="CVarCompare" cvar="$ps_trade_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_trade_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.16">
+          <requirement name="CVarCompare" cvar="$ps_trade_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_trade_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.32">
+          <requirement name="CVarCompare" cvar="$ps_trade_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_trade_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-.64">
+          <requirement name="CVarCompare" cvar="$ps_trade_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_trade_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringBuying" operation="perc_add" value="-1.28">
+          <requirement name="CVarCompare" cvar="$ps_trade_128" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="BarteringSelling" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_trade_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_health_regen">
+        <passive_effect name="HealthChangeOT" operation="base_add" value=".1">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value=".2">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value=".4">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value=".8">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value="1.6">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value="3.2">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value="6.4">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="HealthChangeOT" operation="base_add" value="12.8">
+          <requirement name="CVarCompare" cvar="$ps_health_regen_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+      <effect_group name="ps_loot_stage">
+        <passive_effect name="LootStage" operation="perc_add" value=".01">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_1" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value=".02">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_2" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value=".04">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_4" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value=".08">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_8" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value=".16">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_16" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value=".32">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_32" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value=".64">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_64" operation="GT" value="0"/>
+        </passive_effect>
+        <passive_effect name="LootStage" operation="perc_add" value="1.28">
+          <requirement name="CVarCompare" cvar="$ps_loot_stage_128" operation="GT" value="0"/>
+        </passive_effect>
+      </effect_group>
+    </buff>
+
+    <!-- «Новая жизнь»: видимый дебаф перезарядки, 200 с. C# ровно через 200 с реального времени снимает его сам. -->
+    <buff name="buffPowerStoneNewLifeCD" name_key="buffPowerStoneNewLifeCDName" description_key="buffPowerStoneNewLifeCDDesc"
+          tooltip_key="buffPowerStoneNewLifeCDTooltip" icon="ui_game_symbol_add" icon_color="220,60,60" remove_on_death="false">
+      <stack_type value="ignore"/>
+      <duration value="200"/>
+    </buff>
+
+    <!-- Отклик на изучение камня: звук только себе и подсказка. C# добавляет бафф, когда заготовка стала камнем. -->
+    <buff name="buffPowerStoneStudied" name_key="buffPowerStoneStudiedName" description_key="buffPowerStoneStudiedDesc"
+          tooltip_key="buffPowerStoneStudiedTooltip" icon="ui_game_symbol_add">
+      <stack_type value="ignore"/>
+      <duration value="1"/>
+      <effect_group>
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="nerd_outfit_perk" play_in_head="true"/>
+      </effect_group>
+    </buff>
+  </append>
+</configs>

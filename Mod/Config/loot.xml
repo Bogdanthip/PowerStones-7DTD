@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Неизвестный камень (powerStoneUnknown, стакается) в мешочках зомби; изучается игроком.
+      Старый комментарий: заготовка в мешочках зомби. Хук LootManager.LootContainerOpened заменяет её камнем с полным
+      роллом (размер, звёзды, бафы, цвет). 5% на мешочек (шаблон veryLow) — выбранное значение, в ТЗ его нет.
+     Один append с условием «или»: группы, которых нет в игре, просто не совпадают и не дают ошибок.
+     Если хук не встал, игрок получит пустую заготовку (малый камень без metadata), а не краш. -->
+<configs>
+  <append xpath="/lootcontainers/lootgroup[@name='groupZpackReg' or @name='groupZpackNurse' or @name='groupZpackLab' or @name='groupZpackUtility' or @name='groupZpackSoldier' or @name='groupZpackThug' or @name='groupZpackStrong' or @name='groupZpackBoss' or @name='groupZpackPlague']">
+    <item name="powerStoneUnknown" count="1" loot_prob_template="veryLow"/>
+  </append>
+</configs>

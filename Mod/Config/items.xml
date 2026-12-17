@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Неизвестный камень: один общий стакающийся предмет без metadata. «Открыть» расходует 1 шт. и создаёт заготовку
+     powerStoneSmall; PlaceholderSweep за <=0,5 с роллит из неё готовый камень (размер выбирается при ролле).
+     Осколок: пока только накопление, без рецептов. -->
+<configs>
+  <append xpath="/items">
+    <item name="powerStoneUnknown">
+      <property name="HoldType" value="45"/>
+      <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+      <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+      <property name="Material" value="MresourceSilverNugget"/>
+      <property name="Stacknumber" value="100"/>
+      <property name="Group" value="Resources"/>
+      <property name="DescriptionKey" value="powerStoneUnknownDesc"/>
+      <property name="NoScrapping" value="true"/>
+      <property class="Action0">
+        <property name="Class" value="OpenBundle"/>
+        <property name="Delay" value="0"/>
+        <property name="Create_item" value="powerStoneSmall"/>
+        <property name="Create_item_count" value="1"/>
+      </property>
+    </item>
+
+    <item name="powerStoneShard">
+      <property name="HoldType" value="45"/>
+      <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+      <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+      <property name="Material" value="MresourceSilverNugget"/>
+      <property name="Stacknumber" value="500"/>
+      <property name="Group" value="Resources"/>
+      <property name="DescriptionKey" value="powerStoneShardDesc"/>
+      <property name="NoScrapping" value="true"/>
+    </item>
+  </append>
+</configs>

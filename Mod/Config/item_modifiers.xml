@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- 3 базовых предмета. Камень = item_modifier (attachment), поэтому в items.xml его нет (дубль имени дал бы конфликт).
+     Один общий modifier_tags=powerStoneSlot -> в одну броню ставится только один камень; снимается и переставляется.
+     Эффекты НЕ здесь: их несёт бафф buffPowerStoneStats, значения берутся из metadata камня (см. README). -->
+<configs>
+  <append xpath="/item_modifiers">
+    <item_modifier name="powerStoneSmall" installable_tags="armor" modifier_tags="powerStoneSlot" blocked_tags="noMods" type="attachment">
+      <property name="Extends" value="modGeneralMaster" param1="CustomIcon,DescriptionKey"/>
+      <property name="CustomIcon" value="powerStoneSmall"/>
+      <property name="CustomIconTint" value="FFFFFF"/>
+      <property name="DescriptionKey" value="powerStoneSmallDesc"/>
+      <property name="Stacknumber" value="1"/>
+      <property name="Weight" value="1"/>
+      <property name="CreativeMode" value="Dev"/>
+    </item_modifier>
+
+    <item_modifier name="powerStoneMedium" installable_tags="armor" modifier_tags="powerStoneSlot" blocked_tags="noMods" type="attachment">
+      <property name="Extends" value="modGeneralMaster" param1="CustomIcon,DescriptionKey"/>
+      <property name="CustomIcon" value="powerStoneMedium"/>
+      <property name="CustomIconTint" value="FFFFFF"/>
+      <property name="DescriptionKey" value="powerStoneMediumDesc"/>
+      <property name="Stacknumber" value="1"/>
+      <property name="Weight" value="1"/>
+      <property name="CreativeMode" value="Dev"/>
+    </item_modifier>
+
+    <item_modifier name="powerStoneLarge" installable_tags="armor" modifier_tags="powerStoneSlot" blocked_tags="noMods" type="attachment">
+      <property name="Extends" value="modGeneralMaster" param1="CustomIcon,DescriptionKey"/>
+      <property name="CustomIcon" value="powerStoneLarge"/>
+      <property name="CustomIconTint" value="FFFFFF"/>
+      <property name="DescriptionKey" value="powerStoneLargeDesc"/>
+      <property name="Stacknumber" value="1"/>
+      <property name="Weight" value="1"/>
+      <property name="CreativeMode" value="Dev"/>
+    </item_modifier>
+  </append>
+</configs>
