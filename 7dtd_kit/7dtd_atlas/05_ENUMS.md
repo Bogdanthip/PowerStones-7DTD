@@ -1,0 +1,755 @@
+# 05. ENUMS: все перечисления игры (кроме сторонних библиотек)
+
+Формат: `Имя` (`файл:строка`, домен) — значения (явные числовые значения показаны как `=N`). Ключевые для моддинга: `PassiveEffects`, `MinEventTypes`, `EnumGamePrefs`, `EnumGameStats`, `EnumDamageTypes`, `EquipmentSlots`, `TileEntityType`, `EnumBodyPartHit`, `ItemClass.EnumCrosshairType`.
+
+- **AbstractDayTimeTracker.DayPeriodType** (`DynamicMusic/AbstractDayTimeTracker.cs:7`, AUDIO, 5): Morning, Day, Night, Dusk, Dawn
+- **AchievementData.EnumUpdateType** (`Platform/AchievementData.cs:9`, PLATFORM_SERVICES, 3): Sum, Replace, Max
+- **AchievementManager.EDebugLevel** (`Platform.XBL/AchievementManager.cs:10`, PLATFORM_SERVICES, 3): Off, Normal, Verbose
+- **ActionAddEntitiesToGroup.EntityStates** (`GameEvent.SequenceActions/ActionAddEntitiesToGroup.cs:10`, GAME_EVENTS, 2): Live, Dead
+- **ActionBaseContainersAction.ContainerActionStates** (`GameEvent.SequenceActions/ActionBaseContainersAction.cs:9`, GAME_EVENTS, 2): FindContainers, Action
+- **ActionBaseContainersAction.TargetingTypes** (`GameEvent.SequenceActions/ActionBaseContainersAction.cs:16`, GAME_EVENTS, 2): SafeZone, Distance
+- **ActionBaseItemAction.CountTypes** (`GameEvent.SequenceActions/ActionBaseItemAction.cs:21`, GAME_EVENTS, 2): Items, Slots
+- **ActionBaseItemAction.ItemLocations** (`GameEvent.SequenceActions/ActionBaseItemAction.cs:11`, GAME_EVENTS, 5): Toolbelt, Backpack, Equipment, BiomeBadge, Held
+- **ActionBaseSpawn.SpawnTypes** (`GameEvent.SequenceActions/ActionBaseSpawn.cs:11`, GAME_EVENTS, 4): NearTarget, Position, NearPosition, WanderingHorde
+- **ActionBaseSpawn.SpawnUpdateTypes** (`GameEvent.SequenceActions/ActionBaseSpawn.cs:20`, GAME_EVENTS, 3): NeedSpawnEntries, NeedPosition, SpawnEntities
+- **ActionBlockDoorState.OpenDoorStates** (`GameEvent.SequenceActions/ActionBlockDoorState.cs:8`, GAME_EVENTS, 3): Open, Close, Toggle
+- **ActionBlockHealth.HealthStates** (`GameEvent.SequenceActions/ActionBlockHealth.cs:9`, GAME_EVENTS, 5): OneHealth, Half, Full, Remove, RemoveNoBreak
+- **ActionDestroySafeZone.DestroySafeZoneStates** (`GameEvent.SequenceActions/ActionDestroySafeZone.cs:11`, GAME_EVENTS, 7): FindClaim, HandleChunks, SetupChanges, AddSigns, Action, ResetChunks, ClientResets
+- **ActionDestroySafeZone.DestructionTypes** (`GameEvent.SequenceActions/ActionDestroySafeZone.cs:23`, GAME_EVENTS, 4): Cube, Sphere, Cylinder, LandClaimOnly
+- **ActionFillArea.FillSafeZoneStates** (`GameEvent.SequenceActions/ActionFillArea.cs:11`, GAME_EVENTS, 5): HandleChunks, SetupChanges, AddSigns, Action, ResetChunks
+- **ActionFillArea.FillTypes** (`GameEvent.SequenceActions/ActionFillArea.cs:21`, GAME_EVENTS, 3): Cube, Sphere, Cylinder
+- **ActionFillSafeZone.FillSafeZoneStates** (`GameEvent.SequenceActions/ActionFillSafeZone.cs:11`, GAME_EVENTS, 6): FindClaim, HandleChunks, SetupChanges, AddSigns, Action, ResetChunks
+- **ActionFillSafeZone.FillTypes** (`GameEvent.SequenceActions/ActionFillSafeZone.cs:22`, GAME_EVENTS, 4): Cube, Sphere, Cylinder, Pyramid
+- **ActionGetNearbyPoint.TargetTypes** (`GameEvent.SequenceActions/ActionGetNearbyPoint.cs:9`, GAME_EVENTS, 2): Target, TargetGroup_Random
+- **ActionModifyCVar.OperationTypes** (`GameEvent.SequenceActions/ActionModifyCVar.cs:8`, GAME_EVENTS, 6): Set, Add, Subtract, Multiply, PercentAdd, PercentSubtract
+- **ActionModifyEntityStat.OperationTypes** (`GameEvent.SequenceActions/ActionModifyEntityStat.cs:18`, GAME_EVENTS, 5): Set, SetMax, Add, Subtract, Multiply
+- **ActionModifyEntityStat.StatTypes** (`GameEvent.SequenceActions/ActionModifyEntityStat.cs:8`, GAME_EVENTS, 5): Health, Stamina, Food, Water, SightRange
+- **ActionModifyProgression.ModifyTypes** (`GameEvent.SequenceActions/ActionModifyProgression.cs:8`, GAME_EVENTS, 3): Set, Add, Remove
+- **ActionPOIReset.State** (`GameEvent.SequenceActions/ActionPOIReset.cs:11`, GAME_EVENTS, 2): Start, Wait
+- **ActionPushEntity.Direction** (`GameEvent.SequenceActions/ActionPushEntity.cs:9`, GAME_EVENTS, 5): Random, Forward, Backward, Left, Right
+- **ActionRemoveVehicles.ReturnVehicleTypes** (`GameEvent.SequenceActions/ActionRemoveVehicles.cs:10`, GAME_EVENTS, 3): None, Vehicle, Parts
+- **ActionResetRegions.ResetTypes** (`GameEvent.SequenceActions/ActionResetRegions.cs:11`, GAME_EVENTS, 2): None, Full
+- **ActionSetFuel.FuelSettingTypes** (`GameEvent.SequenceActions/ActionSetFuel.cs:8`, GAME_EVENTS, 2): Remove, Fill
+- **ActionSetItemSlots.ItemLocations** (`GameEvent.SequenceActions/ActionSetItemSlots.cs:8`, GAME_EVENTS, 3): Toolbelt, Backpack, Equipment
+- **ActionSetManager.EDebugLevel** (`ActionSetManager.cs:10`, GAME_EVENTS, 3): Off, Normal, Verbose
+- **ActionShuffleItems.ItemLocations** (`GameEvent.SequenceActions/ActionShuffleItems.cs:12`, GAME_EVENTS, 2): Toolbelt, Backpack
+- **ActionTargetType** (`ActionTargetType.cs:1`, GAME_EVENTS, 3): None, Position, BlockValueRef
+- **ActionTeleport.OffsetTypes** (`GameEvent.SequenceActions/ActionTeleport.cs:9`, GAME_EVENTS, 3): None, Relative, World
+- **ActionTeleportToSpecial.SpecialPointTypes** (`GameEvent.SequenceActions/ActionTeleportToSpecial.cs:10`, GAME_EVENTS, 3): Bedroll, Landclaim, Backpack
+- **ActionTeleportToTarget.TargetTypes** (`GameEvent.SequenceActions/ActionTeleportToTarget.cs:10`, GAME_EVENTS, 2): Target, TargetGroup_Random
+- **ActionTimeChange.TimePresets** (`GameEvent.SequenceActions/ActionTimeChange.cs:8`, GAME_EVENTS, 8): Current, Morning, Noon, Night, NextMorning, NextNoon, NextNight, HordeNight
+- **ActionTwitchAddActionCooldown.SearchTypes** (`GameEvent.SequenceActions/ActionTwitchAddActionCooldown.cs:9`, GAME_EVENTS, 3): Name, Positive, Negative
+- **ActionTwitchAddPoints.RecipientTypes** (`GameEvent.SequenceActions/ActionTwitchAddPoints.cs:10`, GAME_EVENTS, 3): Requester, All, Random
+- **AIAimFocusOffset** (`AIAimFocusOffset.cs:1`, AI, 4): Feet, Belly, Chest, Head
+- **AIClaimTokenFlags** (`AIClaimTokenFlags.cs:3`, AI, 2): None=0, UpdateTimeout=1
+- **AIDirector.HordeEvent** (`AIDirector.cs:12`, AI, 4): None, Warn1, Warn2, Spawn
+- **AITokenClaim** (`AITokenClaim.cs:1`, AI, 4): NoneAvailable, AlreadyClaimed, CanClaim, Claimed
+- **AITokenType** (`AITokenType.cs:1`, AI, 4): None, MeleeAttack, RangedAttack, ThrowProjectile
+- **AIWanderingHordeSpawner.ECommand** (`AIWanderingHordeSpawner.cs:16`, AI, 3): PitStop, Wander, EndPos
+- **AIWanderingHordeSpawner.SpawnType** (`AIWanderingHordeSpawner.cs:10`, AI, 2): Bandits, Horde
+- **AllowSpawnNearFriend** (`AllowSpawnNearFriend.cs:1`, MISC, 3): Disabled, Always, InForest
+- **AllyStore.AllyEvent** (`AllyStore.cs:17`, ENTITIES, 11): None, OutgoingSent, OutgoingCanceled, IncomingAccepted, IncomingDeclined, AllyRemoved, OutgoingAccepted, OutgoingDeclined, IncomingReceived, IncomingCanceled, RemovedByAlly
+- **AllyStore.AllyStatus** (`AllyStore.cs:9`, ENTITIES, 4): NotAllied, Allies, OutgoingInvite, IncomingInvite
+- **AnimJumpMode** (`AnimJumpMode.cs:1`, ENTITIES, 2): Start, Land
+- **AnimParamData.ValueTypes** (`AnimParamData.cs:5`, ENTITIES, 5): Bool, Trigger, Float, Int, DataFloat
+- **AntiCheatClientManager.AntiCheatClientMode** (`Platform.EOS/AntiCheatClientManager.cs:10`, PLATFORM_SERVICES, 3): ClientServer, PeerToPeer, Unknown
+- **Api.EDebugLevel** (`Platform.EOS/Api.cs:14`, PLATFORM_SERVICES, 3): Off, Normal, Verbose
+- **ApplicationState** (`Platform/ApplicationState.cs:3`, PLATFORM_SERVICES, 4): Foreground, ConstrainedBackground, UnconstrainedBackground, Suspended
+- **AstarVoxelGrid.HitDataFlags** (`AstarVoxelGrid.cs:10`, AI, 3): None=0, InvalidCover=1, InsideOversized=2
+- **AtmosphereEffect.ESpecIdx** (`AtmosphereEffect.cs:3`, WORLD_CHUNKS, 7): Sky, Ambient, Sun, Moon, Fog, FogFade, Count
+- **AudioObject.PlayOrder** (`AudioObject.cs:28`, AUDIO, 3): Random, FirstToLast, ByValue
+- **AudioObject.Trigger** (`AudioObject.cs:12`, AUDIO, 12): Rain, Snow, Thunder, TimeOfDay, Dusk, Dawn, Day7Times, Day7Dusk, Day8Dawn, Random, Continual, Wind
+- **AutoBindCache.BindComponentInfo.EFieldXuiType** (`AutoBindCache.cs:11`, UTILS, 2): Controller, View
+- **AutoBindCache.BindComponentInfo.EMultiplicity** (`AutoBindCache.cs:17`, UTILS, 2): Single, Array
+- **AutomationStep.StepType** (`AutomationStep.cs:9`, GAME_CORE, 18): LoadGame, PreparePlayer, Teleport, Wait, MoveLine, Orbit, WaitForChunksLoaded, StartPerfSession, StopPerfSession, StartPerfCapture, StopPerfCapture, ExitToMenu, Cleanup, AutomationComplete, LogError, DeleteSave, ConsoleCmd, MovePingPong
+- **AutoTurretFireController.TurretState** (`AutoTurretFireController.cs:8`, MISC_UNITY_HELPERS, 3): Asleep, Awake, Overheated
+- **AvatarController.ActionState** (`AvatarController.cs:78`, ENTITIES, 4): None, Start, Ready, Active
+- **AvatarController.CoverEngageType** (`AvatarController.cs:101`, ENTITIES, 3): None, Peek, Lean
+- **AvatarController.CoverMode** (`AvatarController.cs:86`, ENTITIES, 4): None, Stand, Crouch, Prone
+- **AvatarController.CoverType** (`AvatarController.cs:94`, ENTITIES, 3): Left=-1, Center, Right
+- **AvatarController.DataTypes** (`AvatarController.cs:7`, ENTITIES, 1): HitDuration
+- **BackedArrayHandleMode** (`BackedArrayHandleMode.cs:1`, UTILS, 2): ReadOnly, ReadWrite
+- **BackgroundMusicMono.MusicTrack** (`BackgroundMusicMono.cs:7`, AUDIO, 3): None, BackgroundMusic, CreditsSong
+- **BackpackCraftingOptions** (`BackpackCraftingOptions.cs:1`, ITEMS, 4): Disabled, Enabled, BasicsOnly, WorkbenchOnly
+- **BacktraceUtils.SaveArchiveResult** (`BacktraceUtils.cs:16`, UTILS, 3): FailureToArchive, Success, MissingRegions
+- **BakeScheduler.BakeJobState** (`BakeScheduler.cs:8`, MISC, 5): None, Pending, InProgress, GeneratingMips, Complete
+- **BaseAction.ActionCompleteStates** (`GameEvent.SequenceActions/BaseAction.cs:11`, GAME_EVENTS, 4): InComplete, InCompleteRefund, RequirementsNotMet, Complete
+- **BaseDialogAction.ActionTypes** (`BaseDialogAction.cs:3`, QUESTS_TRADERS, 6): AddBuff, AddItem, AddQuest, CompleteQuest, Trader, Voice
+- **BaseDialogRequirement.RequirementTypes** (`BaseDialogRequirement.cs:5`, QUESTS_TRADERS, 12): Buff, QuestStatus, QuestsAvailable, QuestTier, QuestTierHighest, QuestEditorTag, Skill, Admin, DroneState, DroneStateExclude, CVar, CanTrade
+- **BaseDialogRequirement.RequirementVisibilityTypes** (`BaseDialogRequirement.cs:21`, QUESTS_TRADERS, 2): AlternateText, Hide
+- **BaseItemActionEntry.GamepadShortCut** (`BaseItemActionEntry.cs:6`, ITEMS, 6): DPadUp, DPadLeft, DPadRight, DPadDown, None, Max
+- **BaseObjective.ObjectiveStates** (`BaseObjective.cs:7`, QUESTS_TRADERS, 5): NotStarted, InProgress, Warning, Complete, Failed
+- **BaseObjective.ObjectiveTypes** (`BaseObjective.cs:16`, QUESTS_TRADERS, 17): AnimalKill, Assemble, BlockPickup, BlockPlace, BlockUpgrade, Buff, ExchangeItemFrom, Fetch, FetchKeep, CraftItem, Repair, Scrap, SkillsPurchased, Time, Wear, WindowOpen, ZombieKill
+- **BaseObjective.ObjectiveValueTypes** (`BaseObjective.cs:37`, QUESTS_TRADERS, 4): Boolean, Number, Time, Distance
+- **BaseObjective.UpdateStates** (`BaseObjective.cs:45`, QUESTS_TRADERS, 4): NeedSetup, WaitingForServer, Update, Completed
+- **BaseOperationLootEntryRequirement.OperationTypes** (`BaseOperationLootEntryRequirement.cs:8`, LOOT, 19): None, Equals, EQ, E, NotEquals, NEQ, NE, Less, LessThan, LT, Greater, GreaterThan, GT, LessOrEqual, LessThanOrEqualTo, LTE, GreaterOrEqual, GreaterThanOrEqualTo, GTE
+- **BaseOperationRequirement.OperationTypes** (`GameEvent.SequenceRequirements/BaseOperationRequirement.cs:9`, GAME_EVENTS, 19): None, Equals, EQ, E, NotEquals, NEQ, NE, Less, LessThan, LT, Greater, GreaterThan, GT, LessOrEqual, LessThanOrEqualTo, LTE, GreaterOrEqual, GreaterThanOrEqualTo, GTE
+- **BaseQuestCriteria.CriteriaTypes** (`BaseQuestCriteria.cs:6`, QUESTS_TRADERS, 2): QuestGiver, Player
+- **BaseRequirement.RequirementTypes** (`Quests.Requirements/BaseRequirement.cs:5`, QUESTS_TRADERS, 4): Buff, Holding, Level, Wearing
+- **BaseResponseEntry.ResponseTypes** (`BaseResponseEntry.cs:6`, QUESTS_TRADERS, 2): Response, QuestAdd
+- **BaseReward.ReceiveStages** (`BaseReward.cs:15`, QUESTS_TRADERS, 3): QuestStart, QuestCompletion, AfterCompleteNotification
+- **BaseReward.RewardTypes** (`BaseReward.cs:3`, QUESTS_TRADERS, 8): Exp, Item, Level, Quest, Recipe, ShowTip, Skill, SkillPoints
+- **BaseSandboxOption.OptionTypes** (`SandboxOptions/BaseSandboxOption.cs:7`, GAME_CORE, 5): Invalid, Int, Float, String, Bool
+- **BaseTwitchCommand.PermissionLevels** (`Twitch/BaseTwitchCommand.cs:7`, TWITCH, 5): Everyone, VIP, Sub, Mod, Broadcaster
+- **BaseTwitchEventEntry.EventTypes** (`Twitch/BaseTwitchEventEntry.cs:5`, TWITCH, 8): Bits, Subs, GiftSubs, Raid, Charity, ChannelPoints, HypeTrain, CreatorGoal
+- **BaseTwitchOperationRequirement.OperationTypes** (`Twitch/BaseTwitchOperationRequirement.cs:9`, TWITCH, 19): None, Equals, EQ, E, NotEquals, NEQ, NE, Less, LessThan, LT, Greater, GreaterThan, GT, LessOrEqual, LessThanOrEqualTo, LTE, GreaterOrEqual, GreaterThanOrEqualTo, GTE
+- **BaseTwitchRequirement.OwnerTypes** (`Twitch/BaseTwitchRequirement.cs:8`, TWITCH, 3): Action, Vote, Event
+- **BaseTwitchVoteOperationRequirement.OperationTypes** (`Twitch/BaseTwitchVoteOperationRequirement.cs:5`, TWITCH, 19): None, Equals, EQ, E, NotEquals, NEQ, NE, Less, LessThan, LT, Greater, GreaterThan, GT, LessOrEqual, LessThanOrEqualTo, LTE, GreaterOrEqual, GreaterThanOrEqualTo, GTE
+- **BaseWait.ConditionTypes** (`GameEvent.SequenceActions/BaseWait.cs:8`, GAME_EVENTS, 2): Any, All
+- **BiomeDefinition.Probabilities.ProbType** (`BiomeDefinition.cs:29`, WORLD_CHUNKS, 6): Temperature, Precipitation, CloudThickness, Wind, Fog, Count
+- **BiomeDefinition.BiomeType** (`BiomeDefinition.cs:8`, WORLD_CHUNKS, 15): Any, Snow, Forest, PineForest, Plains, Desert, Water, Radiated, Wasteland, burnt_forest, city, city_wasteland, wasteland_hub, caveFloor, caveCeiling
+- **BiomeFilterTypes** (`BiomeFilterTypes.cs:1`, WORLD_CHUNKS, 4): AnyBiome, OnlyBiome, ExcludeBiome, SameBiome
+- **BiomeSpawnEntityGroupData.eType** (`BiomeSpawnEntityGroupData.cs:3`, WORLD_CHUNKS, 3): Normal, Animal, Rare
+- **BiomeType** (`WorldGenerationEngineFinal/BiomeType.cs:3`, WORLD_GEN, 8): forest=0, burntForest=1, desert=2, snow=3, wasteland=4, count=5, waterDebug=6, none=byte.MaxValue
+- **BlendCycleTimer.Dir** (`BlendCycleTimer.cs:3`, MISC, 4): In, Hold, Out, Done
+- **BlockChangeInfo.Flags** (`BlockChangeInfo.cs:5`, BLOCKS, 6): ChangeBlockValue=1, ChangeDamage=2, ChangeDensity=4, ForceDensity=8, UpdateLight=0x10, ChangeTexture=0x20
+- **BlockCollector.CollectorTypes** (`BlockCollector.cs:9`, BLOCKS, 3): DewCollector, Apiary, ChickenCoop
+- **BlockCollector.ModEffectTypes** (`BlockCollector.cs:115`, BLOCKS, 6): Type, Speed, Count, Modify, Expand, Cost
+- **Block.DestroyedResult** (`Block.cs:248`, BLOCKS, 4): None, Keep, Downgrade, Remove
+- **Block.EnumDisplayInfo** (`Block.cs:240`, BLOCKS, 4): None, Name, Description, Custom
+- **BlockFace** (`BlockFace.cs:1`, BLOCKS, 8): Top=0, Bottom=1, North=2, West=3, South=4, East=5, Middle=6, None=byte.MaxValue
+- **BlockFaceFlag** (`BlockFaceFlag.cs:3`, BLOCKS, 10): None=0, Top=1, Bottom=2, North=4, West=8, South=0x10, East=0x20, All=Top | Bottom | North | West | South | East, Solid=All, Axials=0x3C
+- **BlockInfo.InformationTypes** (`BlockInfo.cs:7`, BLOCKS, 3): Time, Day, TimeAndDay
+- **BlockLiquidv2.FlowDirection** (`BlockLiquidv2.cs:15`, BLOCKS, 5): None, North, East, South, West
+- **BlockLiquidv2.UpdateID** (`BlockLiquidv2.cs:8`, BLOCKS, 3): Sleep, Evaporate, Awake
+- **BlockNode.ModelOffsetType** (`XMLEditing/BlockNode.cs:10`, XML_LOADING, 7): None, Explicit, ShapeNew, ShapeModelEntity, ShapeExt3dModel, ShapeOther, DefaultShapeNew
+- **BlockPlacement.EnumPlacement** (`BlockPlacement.cs:5`, BLOCKS, 2): Voxel, Free
+- **BlockPlacement.EnumRotationMode** (`BlockPlacement.cs:11`, BLOCKS, 4): ToFace, Simple, Advanced, Auto
+- **BlockShape.MeshPurpose** (`BlockShape.cs:6`, BLOCKS, 6): World, Drop, Hold, Local, Preview, SimplifiedCollisionOnly
+- **BlockShapeNew.EnumFaceOcclusionInfo** (`BlockShapeNew.cs:11`, BLOCKS, 9): None, Part, Full, Remove, Continuous, RemoveIfAny, OwnFaces, HideIfSame, Transparent
+- **BlockShapeNew.PlaneAxis** (`BlockShapeNew.cs:113`, BLOCKS, 3): X, Y, Z
+- **BlockSleeper.eMode** (`BlockSleeper.cs:8`, BLOCKS, 3): Normal, Bandit, Infested
+- **BlockTags** (`BlockTags.cs:1`, BLOCKS, 8): None, GrowablePlant, Door, Window, TreeTrunk, Gore, Spike, ClosetDoor
+- **BlockTools.Brush.BrushShape** (`BlockTools.cs:9`, BLOCKS, 2): Sphere, Cube
+- **BlockTrigger.TriggeredStates** (`BlockTrigger.cs:6`, BLOCKS, 3): NotTriggered, NeedsTriggered, HasTriggered
+- **Block.UVMode** (`Block.cs:233`, BLOCKS, 3): Default, Global, Local
+- **BlockValueRefType** (`BlockValueRefType.cs:1`, BLOCKS, 3): None, Block, Prop
+- **BodyAnimator.EnumState** (`BodyAnimator.cs:5`, PLAYER_LOCAL, 3): Visible, OnlyColliders, Disabled
+- **BodyPrimaryHit** (`BodyPrimaryHit.cs:1`, ENTITIES, 11): None, Torso, Head, LeftUpperArm, RightUpperArm, LeftUpperLeg, RightUpperLeg, LeftLowerArm, RightLowerArm, LeftLowerLeg, RightLowerLeg
+- **BossGroup.BossGroupTypes** (`BossGroup.cs:8`, ENTITIES, 4): Standard, ImmortalBoss, ImmortalMinions, Specialized
+- **BuffClass.CVarDisplayFormat** (`BuffClass.cs:7`, BUFFS, 8): None, Float, FlooredToInt, RoundedToInt, CeiledToInt, Time, Percentage, Degrees
+- **BuffEffectStackTypes** (`BuffEffectStackTypes.cs:1`, BUFFS, 4): Ignore, Duration, Effect, Replace
+- **BuffValue.BuffFlags** (`BuffValue.cs:6`, BUFFS, 7): None=0, Started=1, Finished=2, Remove=4, Update=8, Invalid=0x10, Paused=0x20
+- **CameraMatrixOverride.ProjectionMode** (`CameraMatrixOverride.cs:8`, PLAYER_LOCAL, 3): Custom, Reference, ReferenceNonJittered
+- **CameraMatrixOverride.UpdateTiming** (`CameraMatrixOverride.cs:15`, PLAYER_LOCAL, 4): LateUpdate, OnPreCull, OnPreRender, None
+- **CanvasRotationMode** (`CanvasRotationMode.cs:1`, MESH_RENDER, 4): None, Rot90, Rot180, Rot270
+- **ChallengeCategory.ShowTypes** (`Challenges/ChallengeCategory.cs:9`, CHALLENGES, 4): Normal, CVar, Twitch, BiomeProgression
+- **Challenge.ChallengeStates** (`Challenges/Challenge.cs:14`, CHALLENGES, 3): Active, Completed, Redeemed
+- **ChallengeClass.ResourceRequiredTypes** (`Challenges/ChallengeClass.cs:19`, CHALLENGES, 4): Resource, Ore, Seed, Crop
+- **ChallengeClass.UINavTypes** (`Challenges/ChallengeClass.cs:12`, CHALLENGES, 3): None, Crafting, TwitchActions
+- **ChallengeObjectiveType** (`Challenges/ChallengeObjectiveType.cs:3`, CHALLENGES, 28): Invalid, BlockPlace, BlockUpgrade, Bloodmoon, Craft, CureDebuff, EnterBiome, Gather, GatherIngredient, Harvest, Hold, Kill, QuestComplete, Scrap, Survive, Trader, Wear, Use, ChallengeComplete, WindowOpen, MeetTrader, KillByTag, ChallengeStatAwarded, SpendSkillPoint, Twitch, Time, GatherByTag, LootContainer
+- **ChunkCluster.ChunkRegenerationState** (`ChunkCluster.cs:18`, WORLD_CHUNKS, 5): Start, FindingMeshLayer, GeneratingMeshLayer, AddingMeshLayer, Complete
+- **Chunk.DisplayState** (`Chunk.cs:19`, WORLD_CHUNKS, 3): Start, BlockEntities, Done
+- **Chunk.LIGHT_TYPE** (`Chunk.cs:13`, WORLD_CHUNKS, 2): BLOCK, SUN
+- **ChunkProtectionLevel** (`ChunkProtectionLevel.cs:3`, WORLD_CHUNKS, 19): None=0, NearOfflinePlayer=1, NearBedroll=2, NearSupplyCrate=4, NearQuestObjective=8, NearDroppedBackpack=0x10, NearVehicle=0x20, NearLandClaim=0x40, OfflinePlayer=0x80, Bedroll=0x100, SupplyCrate=0x200, QuestObjective=0x400, DroppedBackpack=0x800, Trader=0x1000, Drone=0x2000, Vehicle=0x4000, LandClaim=0x8000, CurrentlySynced=0x10000, All=-1
+- **ClientInfo.EDeviceType** (`ClientInfo.cs:8`, NETWORK, 6): Linux, Mac, Windows, PlayStation, Xbox, Unknown
+- **ConsoleCmdGetSandboxOptions.ELogType** (`ConsoleCmdGetSandboxOptions.cs:9`, CONSOLE, 3): LogOnly, Console, RemoteConsole
+- **ConsoleCmdMapData.EColorChannel** (`ConsoleCmdMapData.cs:15`, CONSOLE, 3): Red, Green, Blue
+- **ConsoleCmdMapData.EMode** (`ConsoleCmdMapData.cs:8`, CONSOLE, 2): Prefabs, StartPoints
+- **ConsoleCmdSDCS.cTypes** (`ConsoleCmdSDCS.cs:8`, CONSOLE, 3): Sex, Race, Variant
+- **ConsoleCmdSDCS.rTypes** (`ConsoleCmdSDCS.cs:16`, CONSOLE, 4): White, Black, Asian, Native
+- **ConsoleCmdSDCS.sTypes** (`ConsoleCmdSDCS.cs:25`, CONSOLE, 2): Male, Female
+- **ConsoleCmdSquareSpiral.SpiralSequenceState** (`ConsoleCmdSquareSpiral.cs:18`, CONSOLE, 4): Left, Down, Right, Up
+- **ConsoleCmdSquareSpiral.WaitMode** (`ConsoleCmdSquareSpiral.cs:10`, CONSOLE, 3): SingleChunkDecorated, SurroundingMeshesCopied, SurroundingChunksDisplayed
+- **Constants.EBiomePoiMap** (`Constants.cs:6`, GAME_CORE, 5): CityAsphalt=1, CountryRoadAsphalt, RoadGravel, Sand, Free
+- **ControllerDebugMacros.DebugDirection** (`ControllerDebugMacros.cs:10`, MISC_UNITY_HELPERS, 3): Up, Down, Neutral
+- **CooldownPreset.CooldownTypes** (`Twitch/CooldownPreset.cs:8`, TWITCH, 3): Always, Fill, None
+- **cPathNodeType** (`RaycastPathing/cPathNodeType.cs:3`, AI, 5): Unassigned, Air, Solid, Door, Half
+- **CraftingData.BreakdownType** (`CraftingData.cs:3`, ITEMS, 3): None, Part, Recipe
+- **CraftingManager.RecipeLockTypes** (`CraftingManager.cs:9`, ITEMS, 4): None=0, Item=1, Skill=2, Quest=4
+- **CursorControllerAbs.ECursorType** (`CursorControllerAbs.cs:16`, UI_XUI, 4): None, Default, Map, Count
+- **CursorControllerAbs.InputType** (`CursorControllerAbs.cs:9`, UI_XUI, 3): Controller, Mouse, Both
+- **CurveType** (`UAI/CurveType.cs:3`, AI, 10): Constant, Linear, Quadratic, Logistic, Logit, Threshold, Sine, Parabolic, NormalDistribution, Bounce
+- **CVarOperation** (`CVarOperation.cs:1`, EFFECTS, 8): set, setvalue, add, subtract, multiply, divide, percentadd, percentsubtract
+- **DataLoader.DataPathIdentifier.AssetLocation** (`DataLoader.cs:9`, GAME_CORE, 3): Resources, Bundle, Addressable
+- **DecisionIf.ConditionTypes** (`GameEvent.SequenceDecisions/DecisionIf.cs:9`, GAME_EVENTS, 2): Any, All
+- **DecoState** (`DecoState.cs:1`, ENTITIES, 3): GeneratedActive, GeneratedInactive, Dynamic
+- **DeviceFlag** (`Platform/DeviceFlag.cs:5`, PLATFORM_SERVICES, 7): None=0, StandaloneWindows=1, StandaloneLinux=2, StandaloneOSX=4, XBoxSeriesS=8, XBoxSeriesX=0x10, PS5=0x20
+- **DialogRequirementQuestStatus.QuestStatuses** (`DialogRequirementQuestStatus.cs:6`, QUESTS_TRADERS, 6): NotStarted, InProgress, TurnInReady, Completed, CanReceive, CannotReceive
+- **DiscordManager.EAutoJoinVoiceMode** (`DiscordManager.cs:1058`, PLATFORM_SERVICES, 3): None, Global, Party
+- **DiscordManager.EDiscordAccountType** (`DiscordManager.cs:1025`, PLATFORM_SERVICES, 3): None, Regular, Provisional
+- **DiscordManager.EDiscordStatus** (`DiscordManager.cs:1010`, PLATFORM_SERVICES, 5): NotInitialized, Disconnected, Ready, Connecting, Disconnecting
+- **DiscordManager.EFullAccountLoginResult** (`DiscordManager.cs:1032`, PLATFORM_SERVICES, 11): None, Success, RequestingAuth, AuthAccepted, AuthCancelled, AuthFailed, TokenExchangeFailed, TokenRefreshFailed, TokenRevoked, ConnectionFailed, PlatformError
+- **DiscordManager.ELobbyType** (`DiscordManager.cs:1019`, PLATFORM_SERVICES, 2): Global, Party
+- **DiscordManager.EProvisionalAccountLoginResult** (`DiscordManager.cs:1047`, PLATFORM_SERVICES, 7): None, Success, NotSupported, PlatformIdLinkedToDiscordAccount, TokenExchangeFailed, ConnectionFailed, PlatformError
+- **DiscordManager.LobbyMemberActionType** (`DiscordManager.cs:1095`, PLATFORM_SERVICES, 3): Add, Remove, Update
+- **DismembermentManager.DamageTags** (`DismembermentManager.cs:17`, ENTITIES, 4): none, blade, blunt, any
+- **DisplayInfoEntry.DisplayTypes** (`DisplayInfoEntry.cs:3`, MISC, 6): Integer, Decimal1, Decimal2, Bool, Percent, Time
+- **District.Type** (`WorldGenerationEngineFinal/District.cs:8`, WORLD_GEN, 7): None, Commercial, Downtown, Gateway, Industrial, Residential, Rural
+- **DLCEnvironmentFlags** (`Platform/DLCEnvironmentFlags.cs:5`, PLATFORM_SERVICES, 4): None=0, Dev=1, Cert=2, Retail=4
+- **DroneWeapons.HealBeamWeapon.HealItemType** (`DroneWeapons.cs:252`, POWER_VEHICLES, 5): None, AloeCream, Bandage, MedicalBandage, FirstAidKit
+- **DroneWeapons.NetPackageDroneParticleEffect.cActionType** (`DroneWeapons.cs:770`, POWER_VEHICLES, 2): Attack, Heal
+- **DynamicItemState** (`DynamicItemState.cs:1`, ITEMS, 8): Waiting, UpdateRequired, Empty, LoadRequested, Loading, Loaded, ReadyToDelete, Invalid
+- **DynamicMeshBuilderStatus** (`DynamicMeshBuilderStatus.cs:1`, MESH_RENDER, 10): Ready, StartingExport, StartingGeneration, StartingRegionRegen, StartingPreview, Running, Complete, PreviewComplete, Stopped, Error
+- **DynamicMeshLoadResult** (`DynamicMeshLoadResult.cs:1`, MESH_RENDER, 3): Ok, WrongSize, Error
+- **DynamicMeshServerStatus** (`DynamicMeshServerStatus.cs:1`, MESH_RENDER, 3): None, WaitForLoad, ClientMessageSent
+- **DynamicMeshServerType** (`DynamicMeshServerType.cs:1`, MESH_RENDER, 2): Mesh, Chunk
+- **DynamicMeshStates** (`DynamicMeshStates.cs:3`, MESH_RENDER, 12): None=0, ThreadUpdating=1, SaveRequired=2, LoadRequired=4, UnloadMark1=8, UnloadMark2=0x10, UnloadMark3=0x20, MarkedForDelete=0x40, LoadBoosted=0x80, MainThreadLoadRequest=0x100, FileMissing=0x200, Generating=0x400
+- **DynamicRagdollFlags** (`DynamicRagdollFlags.cs:3`, MISC, 4): None=0, Active=1, RagdollOnFall=2, UseBoneVelocities=4
+- **DynamicRegionState** (`DynamicRegionState.cs:1`, WORLD_CHUNKS, 6): Unloaded, Loaded, StartLoad, Loading, Unloading, LoadItems
+- **EAccessModifier** (`EAccessModifier.cs:3`, MISC, 7): Unknown, Public, Private, Protected, Internal, ProtectedInternal, PrivateProtected
+- **EAIBlockIf.eOp** (`EAIBlockIf.cs:15`, AI, 3): None, e, ne
+- **EAIBlockIf.eType** (`EAIBlockIf.cs:7`, AI, 3): None, Alert, Investigate
+- **EAIDestroyArea.eState** (`EAIDestroyArea.cs:9`, AI, 7): FindExistingPos, FindPos, FindPath, WaitForPath, HasPath, EndPath, Attack
+- **EAIMeleeAttackTarget.State** (`EAIMeleeAttackTarget.cs:9`, AI, 4): StartAnim, ReleaseAnim, Attack, Release
+- **EAIRangedAttackTarget.State** (`EAIRangedAttackTarget.cs:9`, AI, 4): StartAnim, ReleaseAnim, Attack, Release
+- **EApiErrorCode** (`Webserver.WebAPI/EApiErrorCode.cs:3`, WEBSERVER, 33): NO_PERMISSION, NO_USER, INVALID_USER, NO_OR_INVALID_BANNED_UNTIL, NO_COMMAND, UNKNOWN_COMMAND, NO_OR_INVALID_PERMISSION_LEVEL, NO_OR_INVALID_PERMISSION_LEVEL_MODS, NO_OR_INVALID_PERMISSION_LEVEL_NORMAL, INVALID_OR_EXPIRED_TOKEN, MISSING_TOKEN, MISSING_USERNAME, MISSING_PASSWORD, INVALID_USERNAME, INVALID_PASSWORD, DUPLICATE_USERNAME, NO_NAME, NO_OR_INVALID_SECRET, NO_MODULE, INVALID_MODULE, INVALID_PERMISSION_LEVEL_GLOBAL, INVALID_PERMISSION_LEVEL_PER_METHOD_PROPERTY, INVALID_METHOD_NAME, UNSUPPORTED_METHOD, INVALID_PERMISSION_STRING, INVALID_PERMISSION_VALUE, INVALID_PERMISSION_VALUE_TYPE, NO_OR_INVALID_PASSWORD, NO_PLATFORM_USER_ID, INVALID_PLATFORM_USER_ID, INVALID_CROSSPLATFORM_USER_ID, NO_USERNAME, NO_SANDBOX_DATA
+- **EApiStatus** (`Platform/EApiStatus.cs:3`, PLATFORM_SERVICES, 4): Ok, PermanentError, TemporaryError, Uninitialized
+- **EApiStatusReason** (`Platform/EApiStatusReason.cs:3`, PLATFORM_SERVICES, 12): ApiNotLoadable, SteamNotRunning, NoLicense, NoFriendsName, NotLoggedOn, Other, NoLoginTicket, NoOnlineStart, Unknown, NoConnection, ExternalAuthUnavailable, Ok
+- **EAuthorizerSyncResult** (`EAuthorizerSyncResult.cs:1`, PLATFORM_SERVICES, 4): WaitAsync, SyncAllow, SyncDeny, SyncFinalAllow
+- **EAutoShapeType** (`EAutoShapeType.cs:1`, MISC_UNITY_HELPERS, 3): None, Helper, Shape
+- **EBeginUserAuthenticationResult** (`Platform/EBeginUserAuthenticationResult.cs:3`, PLATFORM_SERVICES, 6): Ok, InvalidTicket, DuplicateRequest, InvalidVersion, GameMismatch, ExpiredTicket
+- **EBlockRotationClasses** (`EBlockRotationClasses.cs:3`, BLOCKS, 9): None=0, Basic90=1, Headfirst=2, Sideways=4, Basic45=8, Basic90And45=Basic90 | Basic45, No45=Basic90 | Headfirst | Sideways, Advanced=6, All=No45 | Basic45
+- **EBlockType** (`Platform/EBlockType.cs:3`, PLATFORM_SERVICES, 3): TextChat, VoiceChat, Play
+- **eCameraSnapMode** (`eCameraSnapMode.cs:1`, PLAYER_LOCAL, 2): Zoom, MeleeAttack
+- **EChatDirection** (`EChatDirection.cs:1`, UI_XUI, 3): None, Inbound, Outbound
+- **EChatType** (`EChatType.cs:1`, UI_XUI, 5): Global, Friends, Party, Whisper, Discord
+- **eControllerJoystickLayout** (`eControllerJoystickLayout.cs:1`, MISC, 4): Standard, Southpaw, Legacy, LegacySouthpaw
+- **EDaytime** (`EDaytime.cs:1`, WORLD_CHUNKS, 3): Any, Day, Night
+- **EDeviceType** (`Platform/EDeviceType.cs:3`, PLATFORM_SERVICES, 3): Unknown, PC, Console
+- **EDragType** (`EDragType.cs:1`, MISC, 3): DragStart, Dragging, DragEnd
+- **EffectManager.ModifierValuesAndSources.ModTypes** (`EffectManager.cs:34`, EFFECTS, 3): None, Base, Percentage
+- **EffectManager.ModifierValuesAndSources.ValueSourceType** (`EffectManager.cs:8`, EFFECTS, 15): None, Self, Held, Worn, Attribute, Skill, Perk, Mod, CosmeticMod, Fault, Buff, Progression, Base, Ammo, ModBonus
+- **EffectManager.ModifierValuesAndSources.ValueTypes** (`EffectManager.cs:27`, EFFECTS, 3): None, BaseValue, PercentValue
+- **eFlatAreaSizeFilter** (`eFlatAreaSizeFilter.cs:1`, ENTITIES, 4): All, Small, Large, Count
+- **EHoldType** (`EHoldType.cs:1`, MISC, 4): HoldStart, Hold, HoldTimed, HoldEnd
+- **EItemGroup** (`XMLData.Item/EItemGroup.cs:3`, XML_LOADING, 3): Misc, Resources, Weapons
+- **eLastKnownPositionEntityType** (`eLastKnownPositionEntityType.cs:1`, MISC, 4): None, Vehicle, Drone, Animal
+- **EMatchmakingGroup** (`Platform/EMatchmakingGroup.cs:3`, PLATFORM_SERVICES, 3): Dev, CertQA, Retail
+- **EMessageSender** (`EMessageSender.cs:1`, MISC, 3): None, Server, SenderIdAsPlayer
+- **EModelBase.ERagdollState** (`EModelBase.cs:27`, ENTITIES, 8): Off, On, BlendOutGround, BlendOutStand, Stand, StandCollide, SpawnWait, Dead
+- **EModelBase.HeadStates** (`EModelBase.cs:13`, ENTITIES, 4): Standard, Growing, BigHead, Shrinking
+- **EModelBase.RagdollMode** (`EModelBase.cs:21`, ENTITIES, 2): Default, FullForce
+- **EntitlementSetEnum** (`EntitlementSetEnum.cs:1`, PLATFORM_SERVICES, 43): None=0, MarauderCosmetic=1, HoarderCosmetic=2, DesertCosmetic=3, PirateCosmetic=4, HellreaverCosmetic=5, ButcherCosmetic=6, ClassicSurvivorCosmetic=7, WinterCosmetic=8, WorkingStiffCosmetic=9, CasualCosmetic=10, BeachCosmetic=11, MonsterMaskCosmetics=12, StoryMaskCosmetics=13, ChristmasCosmetics=14, CrimsonWarlordCosmetic=15, SamuraiCosmetic=16, HenpocalypseCosmetic=17, OktoberfestCosmetic=18, HalloweenCosmetic=19, TwitchPimpHatBlueCosmetic=20, TwitchPimpHatPurpleCosmetic=21, TwitchWatcherCosmetic=22, TwitchCrackABookStoreGearOutfitCosmetic=23, TwitchMoPowerStoreGearOutfitCosmetic=24, TwitchPassNGasStoreGearOutfitCosmetic=25, TwitchSavageCountryStoreGearOutfitCosmetic=27, TwitchShamwayStoreGearOutfitCosmetic=28, TwitchCrackABookStoreGearHatCosmetic=31, TwitchMoPowerStoreGearHatCosmetic=32, TwitchPassNGasStoreGearHatCosmetic=33, TwitchSavageCountryStoreGearHatCosmetic=35, TwitchShamwayStoreGearHatCosmetic=36, CreepyTheSnowman=53, MolassesMarauder=50, NaughtyList=49, PopNPillsStore=44, RedRidingRogue=41, ScarletScoundrel=39, ShotgunMessiahStore=45, Watcher02=55, WorkingStiffsStore=42, WraithWoodWitch=40
+- **EntityAlive.DestroyBlockBehavior.Op** (`EntityAlive.cs:83`, ENTITIES, 3): None, Ragdoll, Stumble
+- **EntityAlive.FallBehavior.Op** (`EntityAlive.cs:44`, ENTITIES, 6): None, Land, LandLow, LandHard, Stumble, Ragdoll
+- **EntityAlive.CelebrateModes** (`EntityAlive.cs:34`, ENTITIES, 3): Disabled, Enabled, HeadshotOnly
+- **EntityAlive.EnumApproachState** (`EntityAlive.cs:113`, ENTITIES, 5): Ok, TooFarAway, BlockedByWorldMesh, BlockedByEntity, Unknown
+- **EntityAlive.HeadShotOnlyModes** (`EntityAlive.cs:27`, ENTITIES, 3): None, HeadshotOnly, HeadshotFinisher
+- **EntityAlive.JumpState** (`EntityAlive.cs:16`, ENTITIES, 7): Off, Climb, Leap, Air, Land, SwimStart, Swim
+- **EntityBandit.InvSlots** (`EntityBandit.cs:7`, ENTITIES, 4): Melee, Ranged, Thrown, Heal
+- **EntityBuffs.BuffStatus** (`EntityBuffs.cs:9`, BUFFS, 6): Added, FailedInvalidName, FailedImmune, FailedFriendlyFire, FailedEditor, FailedGameStat
+- **EntityClass.CensorModeType** (`EntityClass.cs:9`, ENTITIES, 4): None, ZPrefab, Dismemberment, ZPrefabAndDismemberment
+- **EntityClass.EntityTierTypes** (`EntityClass.cs:38`, ENTITIES, 6): Normal, Strong, Special, Feral, Radiated, Elite
+- **EntityClass.UserSpawnType** (`EntityClass.cs:17`, ENTITIES, 3): None, Console, Menu
+- **EntityDrone.AllyHealMode** (`EntityDrone.cs:94`, ENTITIES, 2): DoNotHeal, HealAllies
+- **EntityDrone.AttackMode** (`EntityDrone.cs:88`, ENTITIES, 2): Passive, Aggressive
+- **EntityDrone.LoggingTypes** (`EntityDrone.cs:73`, ENTITIES, 4): Any, Init, Animation, Shutdown
+- **EntityDrone.Orders** (`EntityDrone.cs:82`, ENTITIES, 2): Follow, Stay
+- **EntityDrone.State** (`EntityDrone.cs:60`, ENTITIES, 9): Idle, Sentry, Follow, Heal, Attack, Shutdown, NoClip, Teleport, None
+- **Entity.EnumPositionUpdateMovementType** (`Entity.cs:23`, ENTITIES, 3): Lerp, MoveTowards, Instant
+- **EntityFlags** (`EntityFlags.cs:3`, ENTITIES, 10): None=0u, Player=1u, Zombie=2u, Animal=4u, Bandit=8u, Edible=0x10u, Timid=0x20u, All=uint.MaxValue, AIHearing=0xEu, AISmelling=6u
+- **EntityHomerunGoal.Direction** (`EntityHomerunGoal.cs:10`, ENTITIES, 6): YPositive, XPositive, XNegative, ZPositive, ZNegative, Max
+- **EntityPlayerLocal.AutoMove.Mode** (`EntityPlayerLocal.cs:81`, ENTITIES, 4): Off, Line, Orbit, Relative
+- **EntityPlayerLocal.LocationSlotInfo.LocationTypes** (`EntityPlayerLocal.cs:56`, ENTITIES, 3): Backpack, Toolbelt, Equipment
+- **EntityPlayerLocal.DegradeOnDeathTypes** (`EntityPlayerLocal.cs:21`, ENTITIES, 4): None, Durability, MaxDurability, Both
+- **EntityPlayerLocal.DropOption** (`EntityPlayerLocal.cs:68`, ENTITIES, 7): None, All, Toolbelt, Backpack, Equipment, ToolbeltBackpack, DeleteAll
+- **EntityPlayerLocal.HolsterState** (`EntityPlayerLocal.cs:29`, ENTITIES, 3): Holstered, Unholstered, Undefined
+- **EntityPlayerLocal.MoveState** (`EntityPlayerLocal.cs:37`, ENTITIES, 11): None, Off, Attached, Idle, Walk, Run, Swim, Crouch, CrouchWalk, CrouchRun, Jump
+- **EntityPlayer.TwitchActionsStates** (`EntityPlayer.cs:20`, ENTITIES, 4): Disabled, Enabled, TempDisabled, TempDisabledEnding
+- **Entity.StopAnimatorAudioType** (`Entity.cs:30`, ENTITIES, 2): StopOnReloadCancel=1, StopOnStopHolding
+- **EntityTrader.AnimReaction** (`EntityTrader.cs:10`, ENTITIES, 3): Happy, Neutral, Angry
+- **EntityTrader.LockChannel** (`EntityTrader.cs:17`, ENTITIES, 2): Interaction, Trade
+- **EntityTrader.TraderWindowState** (`EntityTrader.cs:24`, ENTITIES, 4): Dialog, Trade, QuestComplete, Close
+- **EntityType** (`EntityType.cs:1`, ENTITIES, 5): Unknown, Player, Zombie, Animal, Bandit
+- **EntityVehicle.Force.Trigger** (`EntityVehicle.cs:43`, ENTITIES, 14): Off, On, InputForward, InputStrafe, InputUp, InputDown, Motor0, Motor1, Motor2, Motor3, Motor4, Motor5, Motor6, Motor7
+- **EntityVehicle.Force.Type** (`EntityVehicle.cs:61`, ENTITIES, 2): Relative, RelativeTorque
+- **EntityVehicle.Motor.Trigger** (`EntityVehicle.cs:79`, ENTITIES, 7): Off, On, InputForward, InputStrafe, InputUp, InputDown, Vel
+- **EntityVehicle.Motor.Type** (`EntityVehicle.cs:90`, ENTITIES, 3): Spin, Relative, RelativeTorque
+- **EntityVehicle.LockChannel** (`EntityVehicle.cs:171`, ENTITIES, 2): Interaction, Collect
+- **EntityVulture.State** (`EntityVulture.cs:9`, ENTITIES, 7): Attack, AttackReposition, AttackStop, Home, Stun, WanderStart, Wander
+- **EnumAchievementDataStat** (`Platform/EnumAchievementDataStat.cs:3`, PLATFORM_SERVICES, 20): StoneAxeCrafted, BedrollPlaced, BleedOutStopped, WoodFrameCrafted, LandClaimPlaced, ItemsCrafted, ZombiesKilled, PlayersKilled, KMTravelled, LongestLifeLived, Deaths, HeightAchieved, DepthAchieved, SubZeroNakedSwim, KilledWith44Magnum, LegBroken, HighestFortitude, HighestGamestage, HighestPlayerLevel, Last
+- **EnumAchievementManagerAchievement** (`Platform/EnumAchievementManagerAchievement.cs:3`, PLATFORM_SERVICES, 49): StoneAxe, Bedroll, BleedOut, WoodFrame, LandClaim, Items50, Items500, Items1500, Items5000, Zombies10, Zombies100, Zombies500, Zombies2500, Players1, Players5, Players10, Players25, Travel10, Travel50, Travel250, Travel1000, Die1, Die7, Die14, Die28, Height255, Height0, SubZeroNaked, Kills44Mag, LegBreak, Life60Minute, Life180Minute, Life600Minute, Life1680Minute, Fortitude4, Fortitude6, Fortitude8, Fortitude10, Gamestage10, Gamestage25, Gamestage50, Gamestage100, Gamestage200, PlayerLevel7, PlayerLevel28, PlayerLevel70, PlayerLevel140, PlayerLevel300, Last
+- **EnumAIDirectorChunkEvent** (`EnumAIDirectorChunkEvent.cs:1`, AI, 7): Campfire, Forge, KillAnimal, Sound, Smell, Carcass, Torch
+- **EnumAppState** (`EnumAppState.cs:1`, GAME_CORE, 6): EmptyState, BootingState, MainMenuState, LoadingState, InGameState, UnloadingState
+- **EnumArmorDamageModifier** (`EnumArmorDamageModifier.cs:1`, MISC, 2): Disabled, ItemDegradation
+- **EnumBodyPartHit** (`EnumBodyPartHit.cs:3`, ENTITIES, 19): None=0, Torso=1, Head=2, LeftUpperArm=4, RightUpperArm=8, LeftUpperLeg=0x10, RightUpperLeg=0x20, LeftLowerArm=0x40, RightLowerArm=0x80, LeftLowerLeg=0x100, RightLowerLeg=0x200, Special=0x400, UpperArms=LeftUpperArm | RightUpperArm, LowerArms=LeftLowerArm | RightLowerArm, Arms=UpperArms | LowerArms, UpperLegs=LeftUpperLeg | RightUpperLeg, LowerLegs=LeftLowerLeg | RightLowerLeg, Legs=UpperLegs | LowerLegs, BitsUsed=Torso | Head | RightUpperArm
+- **EnumCameraRestriction** (`EnumCameraRestriction.cs:1`, PLAYER_LOCAL, 3): Disabled, FirstPersonOnly, ThirdPersonOnly
+- **EnumCameraShake** (`EnumCameraShake.cs:1`, PLAYER_LOCAL, 4): None, Tiny, Small, Big
+- **EnumChunkProviderId** (`EnumChunkProviderId.cs:1`, WORLD_CHUNKS, 8): None, Disc, GenerateFromDtm, NetworkClient, ChunkDataDriven, Random, Random2, FlatWorld
+- **EnumColliderEnabledFlags** (`EnumColliderEnabledFlags.cs:3`, MISC_UNITY_HELPERS, 4): Disabled=0, Collision=1, Ragdoll=2, All=Collision | Ragdoll
+- **EnumColliderMode** (`EnumColliderMode.cs:1`, MISC_UNITY_HELPERS, 4): Disabled, Collision, Ragdoll, RagdollDead
+- **EnumColliderType** (`EnumColliderType.cs:3`, MISC_UNITY_HELPERS, 4): None=0, Normal=1, Detail=2, All=Normal | Detail
+- **EnumCreativeMode** (`EnumCreativeMode.cs:1`, MISC, 6): All, Player, Console, Dev, Test, None
+- **EnumDamageBonusType** (`EnumDamageBonusType.cs:1`, MISC, 3): None, Sneak, Stun
+- **EnumDamageSource** (`EnumDamageSource.cs:1`, ENTITIES, 2): External, Internal
+- **EnumDamageTypes** (`EnumDamageTypes.cs:1`, ENTITIES, 31): None, Piercing, Slashing, Bashing, Crushing, Corrosive, Heat, Cold, Radiation, Toxic, Electrical, Disease, Infection, Starvation, Dehydration, Falling, Suffocation, BloodLoss, Sprain, Break, Stun, Concuss, KnockOut, BlackOut, KnockDown, BarbedWire, Suicide, VehicleInside, Weather, Special, COUNT
+- **EnumDeathPenalty** (`EnumDeathPenalty.cs:1`, MISC, 4): None, XPOnly, Injured, Permadeath
+- **EnumDecoAllowed** (`EnumDecoAllowed.cs:3`, ENTITIES, 7): Everything=0, SlopeLo=1, SlopeHi=2, SizeLo=4, SizeHi=8, StreetOnly=0x10, Nothing=byte.MaxValue
+- **EnumDecoAllowedSize** (`EnumDecoAllowedSize.cs:1`, ENTITIES, 3): Any, OnlySmall, None
+- **EnumDecoAllowedSlope** (`EnumDecoAllowedSlope.cs:1`, ENTITIES, 4): Flat, Sloped, Steep, Unused
+- **EnumDecoOccupied** (`EnumDecoOccupied.cs:1`, ENTITIES, 9): Free, SmallSlope, Stop_BigDeco, Perimeter, Stop_AnyDeco, Deco, POI, BigSlope, NoneAllowed
+- **EnumDropEvent** (`EnumDropEvent.cs:1`, MISC, 3): Destroy, Fall, Harvest
+- **EnumEnemyDifficulty** (`EnumEnemyDifficulty.cs:1`, MISC, 2): Normal, Feral
+- **EnumEntityModelView** (`EnumEntityModelView.cs:3`, ENTITIES, 2): FirstPerson, ThirdPerson
+- **EnumEntityStunType** (`EnumEntityStunType.cs:3`, ENTITIES, 7): None, Kneel, Prone, Getup, Stumble, StumbleBreakThrough, StumbleBreakThroughRagdoll
+- **EnumEntityUINotificationDisplayMode** (`EnumEntityUINotificationDisplayMode.cs:1`, ENTITIES, 3): IconOnly, IconPlusCurrentValue, IconPlusDetail
+- **EnumEntityUINotificationSubject** (`EnumEntityUINotificationSubject.cs:1`, ENTITIES, 4): Buff, Food, Water, CoreTemp
+- **EnumGameMessages** (`EnumGameMessages.cs:1`, GAME_CORE, 7): PlainTextLocal, EntityWasKilled, JoinedGame, LeftGame, ChangedTeam, Chat, BlockedPlayerAlert
+- **EnumGameMode** (`EnumGameMode.cs:1`, GAME_CORE, 8): Survival=1, Creative, Deathmatch, Horde, SurvivalPVP, SurvivalSP, SurvivalMP, EditWorld
+- **EnumGamePrefs** (`EnumGamePrefs.cs:1`, GAME_CORE, 317): CreateLevelName, CreateLevelDim, OptionsAmbientVolumeLevel, OptionsMusicVolumeLevel, OptionsMenuMusicVolumeLevel, OptionsOverallAudioVolumeLevel, OptionsGfxAASharpness, OptionsGfxWaterQuality, OptionsGfxViewDistance, OptionsGfxShadowDistance, UNUSED_OptionsPlayerModel, OptionsPlayerModelTexture, OptionsGfxAA, OptionsLookSensitivity, OptionsZoomSensitivity, OptionsInvertMouse, OptionsGfxFOV, UNUSED_OptionsFieldOfViewNew, ServerPort, ServerIP, ServerPassword, ServerName, ServerDescription, ServerWebsiteURL, ServerPasswordCache, ServerIsPublic, ServerMaxPlayerCount, ServerAllowCrossplay, ServerEACPeerToPeer, GameMode, GameDifficulty, GameName, GameNameClient, GameWorld, GameVersion, ConnectToServerIP, ConnectToServerPort, PlayerName, UNUSED_PlayerId, PlayerPassword, PlayerAutologin, PlayerToken, PlayerSafeZoneHours, PlayerSafeZoneLevel, DebugMenuShowTasks, DebugMenuEnabled, DebugStopEnemiesMoving, CreativeMenuEnabled, FavoriteServersList, UNUSED_ControlPanelPort, UNUSED_ControlPanelPassword, DynamicSpawner, PlayerKillingMode, MatchLength, FragLimit, RebuildMap, JoiningOptions, ZombiePlayers, BuildCreate, DayCount, DayNightLength, DayLightLength, BloodMoonFrequency, BloodMoonRange, BloodMoonWarning, ShowFriendPlayerOnMap, AdminFileName, UNUSED_ControlPanelEnabled, TelnetEnabled, TelnetPort, ZombieFeralSense, UNUSED_OptionsSSAO, ZombieMove, ZombieMoveNight, ZombieFeralMove, ZombieBMMove, OptionsGfxLODDistance, DropOnDeath, DropOnQuit, DeathPenalty, LootTimer, BloodMoonEnemyCount, 
+- **EnumGameState** (`EnumGameState.cs:1`, GAME_CORE, 4): Off=-1, Loading, Running, Over
+- **EnumGameStats** (`EnumGameStats.cs:1`, GAME_CORE, 82): GameState, GameModeId, TimeLimitActive, TimeLimitThisRound, DayLimitActive, DayLimitThisRound, FragLimitActive, FragLimitThisRound, ShowWindow, LoadScene, CurrentRoundIx, TimeOfDayIncPerSec, EnemyCount, AnimalCount, ShowAllPlayersOnMap, ShowFriendPlayerOnMap, ShowSpawnWindow, UNUSED_ShowZombieCounter, IsCreativeMenuEnabled, IsTeleportEnabled, IsFlyingEnabled, IsPlayerDamageEnabled, IsPlayerCollisionEnabled, PlayerKillingMode, IsSpawnEnemies, IsSpawnNearOtherPlayer, IsSaveSupplyCrates, IsResetMapOnRestart, ScoreZombieKillMultiplier, ScorePlayerKillMultiplier, ScoreDiedMultiplier, IsVersionCheckDone, ZombieHordeMeter, DropOnDeath, DropOnQuit, DeathPenalty, LootTimer, GameDifficulty, UNUSED_GameDifficultyBonus, BloodMoonEnemyCount, EnemySpawnMode, EnemyDifficulty, DayLightLength, LandClaimCount, LandClaimSize, LandClaimDeadZone, LandClaimExpiryTime, LandClaimDecayMode, LandClaimOnlineDurabilityModifier, LandClaimOfflineDurabilityModifier, LandClaimOfflineDelay, AirDropFrequency, GlobalMessageToShow, AirDropMarker, PartySharedKillRange, ChunkStabilityEnabled, AutoParty, OptionsPOICulling, BloodMoonDay, BlockDamagePlayer, XPMultiplier, BloodMoonWarning, AllowedViewDistance, BedrollExpiryTime, TwitchBloodMoonAllowed, QuestProgressionDailyLimit, BiomeProgression, StormFreq, CameraRestrictionMode, JarRefund, SandboxPreset, SandboxCode, DayNightLength, BlockDamageAI, BlockDamageAIBM, LootAbundance, LootRespawnDays, GlobalGSModifier, BiomeGSModifier, GlobalLSModifier, BiomeLSModifier, 
+- **EnumInsideOutside** (`EnumInsideOutside.cs:1`, WORLD_CHUNKS, 3): Inside, Outside, Border
+- **EnumLandClaimDecayMode** (`EnumLandClaimDecayMode.cs:1`, MISC, 3): DecaySlowly, DecayQuickly, BuffedUntilExpired
+- **EnumLandClaimOwner** (`EnumLandClaimOwner.cs:1`, MISC, 4): None, Self, Ally, Other
+- **EnumMapObjectType** (`EnumMapObjectType.cs:1`, UI_XUI, 18): Entity, SleepingBag, StartPoint, Backpack, Prefab, EntitySpawner, MapMarker, MapQuickMarker, TreasureChest, Quest, FetchItem, HiddenCache, SleeperVolume, SupplyDrop, VendingMachine, LandClaim, RestorePower, Last
+- **EnumMirrorAlong** (`EnumMirrorAlong.cs:1`, MISC, 3): XAxis, YAxis, ZAxis
+- **EnumNGUIWindow** (`EnumNGUIWindow.cs:1`, UI_XUI, 6): InGameHUD, MainMenuBackground, PowerInfo, CriticalHitText, Version, Loading
+- **EnumPersistentPlayerDataReason** (`EnumPersistentPlayerDataReason.cs:1`, PLAYER_LOCAL, 3): Login, New, Disconnected
+- **EnumPlayerKillingMode** (`EnumPlayerKillingMode.cs:1`, PLAYER_LOCAL, 4): NoKilling, KillAlliesOnly, KillStrangersOnly, KillEveryone
+- **EnumRemoveEntityReason** (`EnumRemoveEntityReason.cs:1`, MISC, 5): Undef, Unloaded, Killed, Despawned, Captured
+- **EnumReportCategory** (`EnumReportCategory.cs:1`, PLATFORM_SERVICES, 3): None, Cheating, VerbalAbuse
+- **EnumResetUnprotectedChunksGroupingMode** (`EnumResetUnprotectedChunksGroupingMode.cs:1`, WORLD_CHUNKS, 4): Disabled, NoGrouping, SeparatePOIs, GroupedPOIs
+- **EnumSelectionBoxAvailabilities** (`EnumSelectionBoxAvailabilities.cs:1`, ENTITIES, 3): CanShowProperties, CanResize, CanMirror
+- **EnumSelOpMode** (`EnumSelOpMode.cs:1`, MISC, 5): None, Move, Scale, Mirror, Focus
+- **EnumServerVisibility** (`EnumServerVisibility.cs:1`, PLATFORM_SERVICES, 3): Private, FriendsOnly, Public
+- **EnumSpawnerSource** (`EnumSpawnerSource.cs:1`, WORLD_CHUNKS, 5): Unknown, Biome, StaticSpawner, Dynamic, Delete
+- **EnumStatEvent** (`Platform/EnumStatEvent.cs:3`, PLATFORM_SERVICES, 11): PlayerSessionStart, PlayerSessionPause, PlayerSessionResume, PlayerSessionEnd, MultiplayerRoundStart, MultiplayerRoundEnd, GameProgress, ZombieKilled, PlayerKilled, LongestLifeLived, DayPlaying
+- **EnumStatType** (`Platform/EnumStatType.cs:3`, PLATFORM_SERVICES, 3): Invalid=-1, Int, Float
+- **EnumWaypointInviteMode** (`EnumWaypointInviteMode.cs:1`, PLAYER_LOCAL, 2): Friends, Everyone
+- **EPartType** (`XMLData.Item/EPartType.cs:3`, XML_LOADING, 5): None, Stock, Receiver, Pump, Barrel
+- **EPartyVoiceStatus** (`Platform/EPartyVoiceStatus.cs:3`, PLATFORM_SERVICES, 3): Ok, PermanentError, Uninitialized
+- **EPlatformIdentifier** (`Platform/EPlatformIdentifier.cs:3`, PLATFORM_SERVICES, 10): None, Local, EOS, Steam, XBL, PSN, EGS, LAN, Kraken, Count
+- **EPlatformLoadSaveGameState** (`Platform/EPlatformLoadSaveGameState.cs:3`, PLATFORM_SERVICES, 8): Init, NewGameOpen, NewGameSelect, NewGamePlay, ContinueGameOpen, ContinueGameSelect, ContinueGamePlay, Done
+- **EPlayGroup** (`Platform/EPlayGroup.cs:3`, PLATFORM_SERVICES, 4): Unknown, Standalone, XBS, PS5
+- **EquipmentSlotGroups** (`EquipmentSlotGroups.cs:1`, ITEMS, 3): Head, UpperBody, LowerBody
+- **EquipmentSlots** (`EquipmentSlots.cs:1`, ITEMS, 15): Head=0, Chest=1, Hands=2, Feet=3, BiomeBadge=4, BiomeBadge2=5, BiomeBadge3=6, BiomeBadge4=7, ClothingHead=8, ClothingChest=9, ClothingHands=10, ClothingFeet=11, Backpack=12, Count=13, None=Count
+- **EquipmentSlotType** (`EquipmentSlotType.cs:1`, ITEMS, 4): None, Armor, BiomeGear, Clothing
+- **ERequestMethod** (`Webserver/ERequestMethod.cs:3`, WEBSERVER, 8): Other, GET, POST, PUT, DELETE, HEAD, OPTIONS, Count
+- **ERoutineState** (`ERoutineState.cs:1`, MISC, 6): NotStarted, Running, Succeeded, Failed, Cancelled, Suspended
+- **ESaveGameProviderStatus** (`Platform/ESaveGameProviderStatus.cs:3`, PLATFORM_SERVICES, 4): Uninitialized, Ok, PermanentError, TemporaryError
+- **EServerRelationType** (`EServerRelationType.cs:1`, PLATFORM_SERVICES, 6): Internet, LAN, Friends, Favorites, History, Spectator
+- **eSetBlockResponse** (`eSetBlockResponse.cs:1`, QUESTS_TRADERS, 3): Success, PowerBlockLimitExceeded, StorageBlockLimitExceeded
+- **ESseClientWriteResult** (`Webserver.SSE/ESseClientWriteResult.cs:3`, WEBSERVER, 3): Ok, Closed, Error
+- **eTPCameraCheckResult** (`eTPCameraCheckResult.cs:1`, MISC, 3): Pass, AngleCheckFailed, LineOfSightCheckFailed
+- **EUserAccountState** (`Platform/EUserAccountState.cs:3`, PLATFORM_SERVICES, 3): ReturningUser, NewUser, Unknown
+- **EUserAuthenticationResult** (`Platform/EUserAuthenticationResult.cs:3`, PLATFORM_SERVICES, 11): Ok=0, UserNotConnectedToPlatform=1, NoLicenseOrExpired=2, PlatformBanned=3, LoggedInElseWhere=4, PlatformBanCheckTimedOut=5, AuthTicketCanceled=6, AuthTicketInvalidAlreadyUsed=7, AuthTicketInvalid=8, PublisherIssuedBan=9, EosTicketFailed=50
+- **EUserBlockState** (`Platform/EUserBlockState.cs:3`, PLATFORM_SERVICES, 3): NotBlocked, InGame, ByPlatform
+- **EUserPerms** (`Platform/EUserPerms.cs:5`, PLATFORM_SERVICES, 5): Multiplayer=1, Communication=2, Crossplay=4, HostMultiplayer=8, All=Multiplayer | Communication | Crossplay | HostMultiplayer
+- **EUserStatus** (`Platform/EUserStatus.cs:3`, PLATFORM_SERVICES, 5): LoggedIn, OfflineMode, TemporaryError, PermanentError, NotAttempted
+- **eWayPointListType** (`eWayPointListType.cs:1`, ENTITIES, 2): Vehicle, Drone
+- **ExportMeshResult** (`ExportMeshResult.cs:1`, MISC, 9): Failed, Missing, Success, SuccessNoLoad, PreviewSuccess, PreviewDelay, PreviewMissing, Delay, ChunkMissing
+- **EXUiControllerInteractionType** (`EXUiControllerInteractionType.cs:1`, UI_XUI, 13): LeftClick, RightClick, DoubleClick, Hover, Drag, Held, Scroll, Select, VisibilityChanged, EnabledChanged, Open, Close, MouseUpDown
+- **EyeLidController.BlinkState** (`EyeLidController.cs:6`, MISC_UNITY_HELPERS, 3): Open, Closing, Opening
+- **FactionManager.Relationship** (`FactionManager.cs:7`, ENTITIES, 6): Hate=0, Dislike=200, Neutral=400, Like=600, Love=800, Leader=1001
+- **FocusPriority** (`FocusPriority.cs:1`, UI_XUI, 4): Highest, Gameplay, Move, Default
+- **FurCombPainter.PaintMode** (`FurCombPainter.cs:5`, MISC, 8): Albedo, Direction, Matting, DirectionAndMatting, Length, Roughness, Metallic, Occlusion
+- **GameEventActionSequence.ActionTypes** (`GameEventActionSequence.cs:8`, GAME_EVENTS, 3): TwitchAction, TwitchVote, Game
+- **GameEventActionSequence.TargetTypes** (`GameEventActionSequence.cs:15`, GAME_EVENTS, 3): Entity, POI, Block
+- **GameEventManager.GameEventFlagTypes** (`GameEventManager.cs:19`, GAME_EVENTS, 7): Invalid=-1, BigHeadSandbox, BigHead, Dancing, BucketHead, TinyZombies, TinyZombiesSandbox
+- **GameEventVariables.OperationTypes** (`GameEventVariables.cs:5`, GAME_EVENTS, 4): Set, Add, Subtract, Multiply
+- **GameInfoBool** (`GameInfoBool.cs:1`, GAME_CORE, 17): IsDedicated, IsPasswordProtected, ShowFriendPlayerOnMap, BuildCreate, EACEnabled, SanctionsIgnored, Architecture64, StockSettings, StockFiles, ModdedConfig, RequiresMod, AirDropMarker, EnemySpawnMode, IsPublic, AllowSpawnNearBackpack, AllowCrossplay, BiomeProgression
+- **GameInfoInt** (`GameInfoInt.cs:1`, GAME_CORE, 54): Port, CurrentPlayers, MaxPlayers, FreePlayerSlots, GameDifficulty, DayNightLength, BloodMoonFrequency, BloodMoonRange, BloodMoonWarning, ZombiesRun, ZombieFeralSense, ZombieMove, ZombieMoveNight, ZombieFeralMove, ZombieBMMove, XPMultiplier, DayCount, Ping, DropOnDeath, DropOnQuit, BloodMoonEnemyCount, EnemyDifficulty, PlayerKillingMode, CurrentServerTime, DayLightLength, BlockDurabilityModifier, BlockDamagePlayer, BlockDamageAI, BlockDamageAIBM, AirDropFrequency, LootAbundance, LootRespawnDays, MaxSpawnedZombies, LandClaimCount, LandClaimSize, LandClaimDeadZone, LandClaimExpiryTime, LandClaimDecayMode, LandClaimOnlineDurabilityModifier, LandClaimOfflineDurabilityModifier, LandClaimOfflineDelay, PartySharedKillRange, MaxSpawnedAnimals, ServerVisibility, BedrollExpiryTime, BedrollDeadZoneSize, WorldSize, MaxChunkAge, DeathPenalty, QuestProgressionDailyLimit, AllowSpawnNearFriend, StormFreq, AISmellMode, JarRefund
+- **GameInfoString** (`GameInfoString.cs:1`, GAME_CORE, 21): GameType, GameName, GameHost, ServerDescription, ServerWebsiteURL, LevelName, GameMode, IP, SteamID, ServerVersion, Platform, ServerLoginConfirmationText, Region, Language, UniqueId, CombinedPrimaryId, CombinedNativeId, PlayGroup, SandboxPreset, SandboxCode, SessionId
+- **GameManager.EMultiShutReason** (`GameManager.cs:39`, GAME_CORE, 4): AppNoNetwork, AppSuspended, PermMissingMultiplayer, PermMissingCrossplay
+- **GameObjectAnimalAnimation.State** (`GameObjectAnimalAnimation.cs:8`, ENTITIES, 8): None, Attack, Idle, Jump, Pain, Run, Swim, Walk
+- **GameOptionsPlatforms.GfxPreset** (`GameOptionsPlatforms.cs:7`, GAME_CORE, 11): Lowest=0, Low=1, Medium=2, High=3, Ultra=4, Custom=5, ConsolePerformance=6, LEGACY_ConsolePerformanceFSR=7, ConsoleQuality=8, LEGACY_ConsoleQualityFSR=9, Simplified=100
+- **GamePrefs.EnumType** (`GamePrefs.cs:10`, GAME_CORE, 5): Int, Float, String, Bool, Binary
+- **GameSenseManager.EDirection45** (`GameSenseManager.cs:10`, GAME_CORE, 9): N, NE, E, SE, S, SW, W, NW, None
+- **GameSparksCollector.GSDataCollection** (`GameSparksCollector.cs:35`, GAME_CORE, 2): SessionTotal, SessionUpdates
+- **GameSparksCollector.GSDataKey** (`GameSparksCollector.cs:6`, GAME_CORE, 25): HoursPlayedAtLevel15, HoursPlayedAtLevel30, HoursPlayedAtLevel50, SkillsPurchasedAtLevel15, SkillsPurchasedAtLevel30, SkillsPurchasedAtLevel50, PlayerLevelAtHour, XpEarnedBy, PlayerDeathCauses, ZombiesKilledBy, CraftedItems, TraderItemsBought, VendingItemsBought, TraderMoneySpentOn, VendingMoneySpentOn, TotalMoneySpentOn, PeakConcurrentClients, PeakConcurrentPlayers, QuestTraderToTraderDistance, QuestAcceptedDistance, QuestOfferedDistance, QuestStarterTraderDistance, PlayerProfileIsCustom, PlayerArchetypeName, UsedTwitchIntegration
+- **GameStats.EnumType** (`GameStats.cs:9`, GAME_CORE, 5): Int, Float, String, Bool, Binary
+- **GameSunShafts.ShaftsScreenBlendMode** (`GameSunShafts.cs:17`, GAME_CORE, 2): Screen, Add
+- **GameSunShafts.SunShaftsResolution** (`GameSunShafts.cs:10`, GAME_CORE, 3): Low, Normal, High
+- **GameUtils.DirEightWay** (`GameUtils.cs:432`, GAME_CORE, 10): None=-1, N, NE, E, SE, S, SW, W, NW, COUNT
+- **GameUtils.EKickReason** (`GameUtils.cs:187`, GAME_CORE, 35): EmptyNameOrPlayerID, InvalidUserId, DuplicatePlayerID, InvalidAuthTicket, VersionMismatch, PlayerLimitExceeded, Banned, NotOnWhitelist, PlatformAuthenticationBeginFailed, PlatformAuthenticationFailed, ManualKick, EacViolation, EacBan, PlayerLimitExceededNonVIP, GameStillLoading, GamePaused, ModDecision, FriendsOnly, UnknownNetPackage, EncryptionFailure, UnsupportedPlatform, CrossPlatformAuthenticationBeginFailed, CrossPlatformAuthenticationFailed, WrongCrossPlatform, EosEacViolation, MultiplayerBlockedForHostAccount, BadMTUPackets, CrossplayDisabled, InternalNetConnectionError, InviteOnly, SessionClosed, PersistentPlayerDataExceeded, PlatformPlayerLimitExceeded, EncryptionAgreementInvalidSignature, EncryptionAgreementError
+- **GameUtils.EPlayerHomeType** (`GameUtils.cs:425`, GAME_CORE, 3): None, Landclaim, Bedroll
+- **GameUtils.EScreenshotMode** (`GameUtils.cs:418`, GAME_CORE, 3): File, Clipboard, Both
+- **GearFitMatrixSO.CopyMode** (`GearVariants/GearFitMatrixSO.cs:23`, ITEMS, 2): Replace, Merge
+- **GearFitMatrixSO.GearPart** (`GearVariants/GearFitMatrixSO.cs:10`, ITEMS, 3): Head, Hands, Feet
+- **GearFitMatrixSO.Gender** (`GearVariants/GearFitMatrixSO.cs:17`, ITEMS, 2): Male, Female
+- **GearVariantMatrixSO.GearPart** (`GearVariants/GearVariantMatrixSO.cs:9`, ITEMS, 3): Head, Hands, Feet
+- **GearVariantMatrixSO.Sex** (`GearVariants/GearVariantMatrixSO.cs:16`, ITEMS, 2): Male, Female
+- **GeneratedTextManager.BbCodeSupportMode** (`GeneratedTextManager.cs:17`, UI_XUI, 3): NotSupported, Supported, SupportedAndAddEscapes
+- **GeneratedTextManager.TextFilteringMode** (`GeneratedTextManager.cs:9`, UI_XUI, 4): None, Filter, FilterOtherPlatforms, FilterWithSafeString
+- **GUIWindowManager.HudEnabledStates** (`GUIWindowManager.cs:12`, UI_XUI, 3): Enabled, PartialHide, FullHide
+- **Hand.HoldingMode** (`Hand.cs:8`, PLAYER_LOCAL, 3): Current, Bare, Transient
+- **Helper.GenderType** (`Services.Analytics/Helper.cs:17`, PLATFORM_SERVICES, 2): Male, Female
+- **HomerunGoalController.Direction** (`GameEvent.GameEventHelpers/HomerunGoalController.cs:9`, GAME_EVENTS, 6): YPositive, XPositive, XNegative, ZPositive, ZNegative, Max
+- **HUDStatGroups** (`HUDStatGroups.cs:1`, UI_XUI, 2): Player, Vehicle
+- **HUDStatTypes** (`HUDStatTypes.cs:1`, UI_XUI, 9): Health, Stamina, Water, Food, Stealth, ActiveItem, VehicleHealth, VehicleFuel, VehicleBattery
+- **IFeatureTriggerCapability.ETriggerRole** (`IFeatureTriggerCapability.cs:6`, MISC, 4): None=0, TriggeredBy=1, Source=2, Both=TriggeredBy | Source
+- **InGameService.InGameServiceTypes** (`InGameService.cs:5`, MISC, 1): VendingRent
+- **IntensityType** (`MusicUtils.Enums/IntensityType.cs:3`, AUDIO, 2): lo, hi
+- **InvBaseItem.Slot** (`InvBaseItem.cs:8`, ITEMS, 9): None, Weapon, Shield, Body, Shoulders, Bracers, Boots, Trinket, _LastDoNotUse
+- **InvGameItem.Quality** (`InvGameItem.cs:8`, ITEMS, 13): Broken, Cursed, Damaged, Worn, Sturdy, Polished, Improved, Crafted, Superior, Enchanted, Epic, Legendary, _LastDoNotUse
+- **InvStat.Identifier** (`InvStat.cs:6`, ITEMS, 10): Strength, Constitution, Agility, Intelligence, Damage, Crit, Armor, Health, Mana, Other
+- **InvStat.Modifier** (`InvStat.cs:20`, ITEMS, 2): Added, Percent
+- **IPartyVoice.EVoiceChannelAction** (`Platform/IPartyVoice.cs:16`, PLATFORM_SERVICES, 2): Joined, Left
+- **IPartyVoice.EVoiceMemberState** (`Platform/IPartyVoice.cs:8`, PLATFORM_SERVICES, 4): Disabled, Normal, Muted, VoiceActive
+- **IRemoteFileStorage.EFileDownloadResult** (`Platform/IRemoteFileStorage.cs:5`, PLATFORM_SERVICES, 4): Ok, EmptyFilename, FileNotFound, Other
+- **IRemotePlayerFileStorage.CallbackResult** (`Platform/IRemotePlayerFileStorage.cs:7`, PLATFORM_SERVICES, 5): Success, FileNotFound, NoConnection, MalformedData, Other
+- **IRichPresence.PresenceStates** (`Platform/IRichPresence.cs:5`, PLATFORM_SERVICES, 4): Menu, Loading, Connecting, InGame
+- **IServerListInterface.ServerFilter.EServerFilterType** (`Platform/IServerListInterface.cs:9`, PLATFORM_SERVICES, 9): Any, BoolValue, IntValue, IntNotValue, IntMin, IntMax, IntRange, StringValue, StringContains
+- **IsStatAtMax.StatTypes** (`IsStatAtMax.cs:7`, EFFECTS, 5): None, Health, Stamina, Food, Water
+- **ItemActionAttack.EnumAttackMode** (`ItemActionAttack.cs:61`, ITEMS, 4): RealNoHarvesting, RealAndHarvesting, RealNoHarvestingOrEffects, Simulate
+- **ItemActionAttack.EnumAttackType** (`ItemActionAttack.cs:8`, ITEMS, 3): Melee, Projectile, Missile
+- **ItemAction.CanRepairValues** (`ItemAction.cs:17`, ITEMS, 3): Allowed, NoLongerRepairable, DurabilityWouldBeReduced
+- **ItemActionEntryCraft.StateTypes** (`ItemActionEntryCraft.cs:8`, ITEMS, 5): Normal, RecipeLocked, NotEnoughMaterials, WrongWorkStation, Other
+- **ItemActionEntryRepair.StateTypes** (`ItemActionEntryRepair.cs:9`, ITEMS, 5): Normal, RecipeLocked, NotEnoughMaterials, NoLongerRepairable, DurabilityWouldBeReduced
+- **ItemActionEntrySell.StateTypes** (`ItemActionEntrySell.cs:9`, ITEMS, 6): Normal, ItemNotSellable, ItemNotSellableVending, PriceTooLow, NotEnoughItems, NotBundleSize
+- **ItemActionEntryUse.ConsumeType** (`ItemActionEntryUse.cs:16`, ITEMS, 7): None, Eat, Drink, Heal, Read, Quest, Open
+- **ItemActionEntryUse.StateTypes** (`ItemActionEntryUse.cs:7`, ITEMS, 4): Normal, RecipeKnown, SkillRequirementsNotMet, SkillKnown
+- **ItemActionFiringState** (`ItemActionFiringState.cs:1`, ITEMS, 3): Off, Start, Loop
+- **ItemActionRanged.ReloadFlags** (`ItemActionRanged.cs:170`, ITEMS, 10): None=0, InvalidItem=1, AlreadyReloading=2, PendingInventoryActions=4, Jammed=8, OutOfAmmo=0x10, EmptyClip=0x20, PartialClip=0x40, FullClip=0x80, CompletelyOutOfAmmo=OutOfAmmo | EmptyClip
+- **ItemActionRepair.EnumRepairType** (`ItemActionRepair.cs:9`, ITEMS, 3): None, Repair, Upgrade
+- **ItemAction.RepairTypes** (`ItemAction.cs:9`, ITEMS, 4): None, RepairOnly, CombineOnly, Both
+- **ItemActionReplaceBlock.EnumReplaceMode** (`ItemActionReplaceBlock.cs:10`, ITEMS, 2): SingleBlock, AllIdenticalBlocks
+- **ItemActionReplaceBlock.EnumReplacePaintMode** (`ItemActionReplaceBlock.cs:16`, ITEMS, 4): KeepCurrentPaint, RemoveCurrentPaint, UseNewPaint, ReplaceWithAirBlocks
+- **ItemActionSpawnEntity.ItemActionDataSpawnEntity.State** (`ItemActionSpawnEntity.cs:10`, ITEMS, 4): None, Anim, Spawn, End
+- **ItemActionTerrainTool.EnumMode** (`ItemActionTerrainTool.cs:8`, ITEMS, 2): Grow, Shrink
+- **ItemActionTextureBlock.EnumPaintMode** (`ItemActionTextureBlock.cs:13`, ITEMS, 4): Single, Multiple, Spray, Fill
+- **ItemActionTextureBlock.EPaintResult** (`ItemActionTextureBlock.cs:62`, ITEMS, 4): CanNotPaint, Painted, SamePaint, NoPaintAvailable
+- **ItemClass.EnumCrosshairType** (`ItemClass.cs:15`, ITEMS, 12): None, Plus, Crosshair, CrosshairOnAiming, Damage, Upgrade, Repair, PowerSource, Heal, PowerItem, Blocked, Dot
+- **ItemClass.ItemTechTypes** (`ItemClass.cs:31`, ITEMS, 5): None, T0, T1, T2, T3
+- **ItemClassModifier.ModifierTypes** (`ItemClassModifier.cs:7`, ITEMS, 2): Mod, Attachment
+- **ItemClassWildChicken.FullStressEvents** (`ItemClassWildChicken.cs:6`, ITEMS, 7): None, Random, DropChicken, AngryChicken, SpawnZombieHorde, SpawnMurderChickens, EnrageZombies
+- **ItemInventoryData.SoundPlayType** (`ItemInventoryData.cs:7`, ITEMS, 3): None=-2, IdleReady, Idle
+- **ItemStack.EnumDragType** (`ItemStack.cs:6`, ITEMS, 4): DragTypeStart, DragTypeAdd, DragTypeExchange, DragTypeOther
+- **JunkSledgeFireController.ArmStates** (`JunkSledgeFireController.cs:7`, MISC, 3): Idle, Extending, Retracting
+- **LayerStateType** (`MusicUtils.Enums/LayerStateType.cs:3`, AUDIO, 3): disabled, lo, hi
+- **LayerType** (`MusicUtils.Enums/LayerType.cs:3`, AUDIO, 6): Primary, PrimaryPairable1, PrimarySupporting, Secondary, LongEffects, ShortEffects
+- **LightingAround.Pos** (`LightingAround.cs:3`, WORLD_CHUNKS, 9): Middle, X0Y0Z0, X1Y0Z0, X1Y0Z1, X0Y0Z1, X0Y1Z0, X1Y1Z0, X1Y1Z1, X0Y1Z1
+- **LightManager.SearchDir** (`LightManager.cs:9`, WORLD_CHUNKS, 3): All, Forward, Right
+- **LightStateType** (`LightStateType.cs:1`, WORLD_CHUNKS, 4): Static, Blinking, Pulsing, Fluctuating
+- **LocalPlayerCamera.CameraType** (`LocalPlayerCamera.cs:7`, PLAYER_LOCAL, 4): None, Main, Weapon, UI
+- **LoopWhile.ConditionTypes** (`GameEvent.SequenceLoops/LoopWhile.cs:9`, GAME_EVENTS, 2): Any, All
+- **LootContainer.LootGroup.AbundanceLootModTypes** (`LootContainer.cs:22`, LOOT, 12): None, Food, Drinks, Ammo, Meds, Resources, Armor, Melee, Ranged, Dukes, Magazines, Books
+- **LootContainer.DestroyOnClose** (`LootContainer.cs:8`, LOOT, 3): False, True, Empty
+- **MapChunkDatabaseType** (`MapChunkDatabaseType.cs:1`, UI_XUI, 2): Fixed, Region
+- **MapObjectZombie.TrackingTypes** (`MapObjectZombie.cs:5`, UI_XUI, 3): None, Tracking, Quest
+- **MappedAccountQueryResult** (`Platform/MappedAccountQueryResult.cs:3`, PLATFORM_SERVICES, 4): QueryFailed, MappingNotFound, Success, NotReady
+- **Marker.MarkerSize** (`PrefabVolumes/Marker.cs:17`, WORLD_GEN, 6): One, ExtraSmall, Small, Medium, Large, Custom
+- **Marker.MarkerTypes** (`PrefabVolumes/Marker.cs:9`, WORLD_GEN, 4): None, POISpawn, RoadExit, PartSpawn
+- **MemoryStatColumn** (`Platform/MemoryStatColumn.cs:3`, PLATFORM_SERVICES, 4): Current, Peak, Min, Limit
+- **MeshDescription.EnumRenderMode** (`MeshDescription.cs:9`, MESH_RENDER, 5): Default=-1, Opaque, Cutout, Fade, Transparent
+- **MeshDescription.ETextureType** (`MeshDescription.cs:18`, MESH_RENDER, 3): Diffuse, Normal, Specular
+- **MeshMorphMatrix.MeshMorphMatrixType** (`MeshMorphMatrix.cs:7`, MESH_RENDER, 2): Hair, Headgear
+- **MicroSplatObject.DescriptorFormat** (`MicroSplatObject.cs:7`, MESH_RENDER, 2): RGBAHalf, RGBAFloat
+- **MicroSplatProceduralTextureConfig.Layer.CurveMode** (`MicroSplatProceduralTextureConfig.cs:31`, MESH_RENDER, 5): Curve, BoostFilter, HighPass, LowPass, CutFilter
+- **MicroSplatProceduralTextureConfig.TableSize** (`MicroSplatProceduralTextureConfig.cs:7`, MESH_RENDER, 7): k64=0x40, k128=0x80, k256=0x100, k512=0x200, k1024=0x400, k2048=0x800, k4096=0x1000
+- **MicroSplatPropData.PerTexColor** (`MicroSplatPropData.cs:12`, MESH_RENDER, 2): Tint=4, SSSRTint=72
+- **MicroSplatPropData.PerTexFloat** (`MicroSplatPropData.cs:18`, MESH_RENDER, 48): InterpolationContrast=5, NormalStrength=8, Smoothness=9, AO=10, Metallic=11, Brightness=12, Contrast=13, Porosity=14, Foam=15, DetailNoiseStrength=16, DistanceNoiseStrength=17, DistanceResample=18, DisplacementMip=19, GeoTexStrength=20, GeoTintStrength=21, GeoNormalStrength=22, GlobalSmoothMetalAOStength=23, DisplacementStength=24, DisplacementBias=25, DisplacementOffset=26, GlobalEmisStength=27, NoiseNormal0Strength=28, NoiseNormal1Strength=29, NoiseNormal2Strength=30, WindParticulateStrength=31, SnowAmount=32, GlitterAmount=33, GeoHeightFilter=34, GeoHeightFilterStrength=35, TriplanarMode=36, TriplanarContrast=37, StochatsicEnabled=38, Saturation=39, TextureClusterContrast=40, TextureClusterBoost=41, HeightOffset=42, HeightContrast=43, AntiTileArrayNormalStrength=56, AntiTileArrayDetailStrength=57, AntiTileArrayDistanceStrength=58, DisplaceShaping=59, UVRotation=64, TriplanarRotationX=65, TriplanarRotationY=66, FuzzyShadingCore=68, FuzzyShadingEdge=69, FuzzyShadingPower=70, SSSThickness=75
+- **MicroSplatPropData.PerTexVector2** (`MicroSplatPropData.cs:6`, MESH_RENDER, 2): SplatUVScale=0, SplatUVOffset=2
+- **MinEffectController.SourceParentType** (`MinEffectController.cs:7`, EFFECTS, 8): None, ItemClass, ItemModifierClass, EntityClass, ProgressionClass, BuffClass, ChallengeClass, ChallengeGroup
+- **MinEventActionModifyCVar.RandomRollTypes** (`MinEventActionModifyCVar.cs:17`, EFFECTS, 4): none, randomInt, randomFloat, tierList
+- **MinEventActionModifyCVar.SeedType** (`MinEventActionModifyCVar.cs:9`, EFFECTS, 3): Item, Player, Random
+- **MinEventActionModifyStat.OperationTypes** (`MinEventActionModifyStat.cs:7`, EFFECTS, 8): set, setvalue, add, subtract, multiply, divide, randomfloat, randomint
+- **MinEventActionModifyStats.OperationTypes** (`MinEventActionModifyStats.cs:9`, EFFECTS, 8): set, setvalue, add, subtract, multiply, divide, randomfloat, randomint
+- **MinEventActionSetAudioMixerState.AudioMixerStates** (`MinEventActionSetAudioMixerState.cs:8`, EFFECTS, 2): Stunned, Deafened
+- **MinEventActionTargetedBase.TargetTypes** (`MinEventActionTargetedBase.cs:7`, EFFECTS, 6): self, other, selfAOE, otherAOE, positionAOE, selfOtherPlayers
+- **MinEventTypes** (`MinEventTypes.cs:1`, EFFECTS, 115): onSelfBuffStart, onSelfBuffUpdate, onSelfBuffFinish, onSelfBuffRemove, onSelfBuffStack, onSelfProgressionUpdate, onSelfChallengeCompleteUpdate, onOtherDamagedSelf, onOtherAttackedSelf, onOtherHealedSelf, onSelfDamagedOther, onSelfAttackedOther, onSelfVehicleAttackedOther, onSelfHealedOther, onSelfExplosionAttackedOther, onSelfExplosionDamagedOther, onSelfExplosionMissEntity, onSelfDamagedSelf, onSelfHealedSelf, onSelfKilledOther, onOtherKilledSelf, onBlockKilledSelf, onSelfKilledSelf, onSelfDied, onSelfPrimaryActionStart, onSelfPrimaryActionRayHit, onSelfPrimaryActionRayMiss, onSelfPrimaryActionGrazeHit, onSelfPrimaryActionGrazeMiss, onSelfPrimaryActionEnd, onSelfPrimaryActionUpdate, onSelfPrimaryActionMissEntity, onSelfSecondaryActionStart, onSelfSecondaryActionRayHit, onSelfSecondaryActionRayMiss, onSelfSecondaryActionGrazeHit, onSelfSecondaryActionGrazeMiss, onSelfSecondaryActionEnd, onSelfSecondaryActionUpdate, onSelfSecondaryActionMissEntity, onSelfAction2Start, onSelfAction2Update, onSelfAction2End, onSelfRepairBlock, onSelfPlaceBlock, onSelfUpgradedBlock, onSelfDamagedBlock, onSelfDestroyedBlock, onSelfHarvestBlock, onSelfHarvestOther, onOtherEnteredRange, onOtherLeftRange, onSelfRangedBurstShotStart, onSelfRangedBurstShotEnd, onSelfEquipStart, onSelfEquipChanged, onSelfEquipUpdate, onSelfEquipStop, onReloadStart, onReloadUpdate, onReloadStop, onSelfFirstSpawn, onSelfRespawn, onSelfLeaveGame, onSelfEnteredGame, onSelfTeleported, onSelfJump, onSelfLandJump, onSelfRun, o
+- **MiniTurretFireController.TurretState** (`MiniTurretFireController.cs:8`, MISC, 3): Asleep, Awake, Overheated
+- **Mod.EModLoadState** (`Mod.cs:19`, MODDING, 7): LoadNotRequested, Success, NotAntiCheatCompatible, SkippedDueToAntiCheat, DuplicateModName, FailedLoadingAssembly, Failed
+- **ModEvents.EModEventResult** (`ModEvents.cs:157`, MODDING, 3): Continue, StopHandlersRunVanilla, StopHandlersAndVanilla
+- **MultiBlockManager.FeatureFlags** (`MultiBlockManager.cs:330`, ENTITIES, 7): None=0, POIMBTracking=1, Serialization=2, CrossChunkMBTracking=4, OversizedStability=8, TerrainAlignment=0x10, All=POIMBTracking | Serialization | CrossChunkMBTracking | OversizedStability | TerrainAlignment
+- **MultiBlockManager.FeatureRequirement** (`MultiBlockManager.cs:342`, ENTITIES, 3): AllEnabled, OneOrMoreEnabled, AllDisabled
+- **MultiBlockManager.Mode** (`MultiBlockManager.cs:320`, ENTITIES, 6): Disabled, Normal, WorldEditor, PrefabPlaytest, PrefabEditor, Client
+- **MultiBlockManager.TrackingTypeFlags** (`MultiBlockManager.cs:13`, ENTITIES, 6): None=0, PoiMultiBlock=1, CrossChunkMultiBlock=2, OversizedBlock=4, TerrainAlignedBlock=8, All=PoiMultiBlock | CrossChunkMultiBlock | OversizedBlock | TerrainAlignedBlock
+- **MultiTargetPathSelection** (`GamePath/MultiTargetPathSelection.cs:3`, AI, 3): None, Random, Closest
+- **MusicActionType** (`MusicUtils.Enums/MusicActionType.cs:3`, AUDIO, 6): Play, Pause, UnPause, Stop, FadeIn, FadeOut
+- **NavObjectClass.RequirementTypes** (`NavObjectClass.cs:6`, AI, 14): None, CVar, QuestBounds, Tracking, NoTag, InParty, IsAlly, IsPlayer, IsVehicleOwner, IsOwner, NoActiveQuests, MinimumTreasureRadius, IsTwitchSpawnedSelf, IsTwitchSpawnedOther
+- **NavObjectCompassSettings.HotZoneSettings.HotZoneTypes** (`NavObjectCompassSettings.cs:8`, AI, 3): None, Treasure, Custom
+- **NavObjectScreenSettings.ShowTextTypes** (`NavObjectScreenSettings.cs:5`, AI, 4): None, Distance, Name, SpawnName
+- **NavObjectScreenSettings.SpriteFillTypes** (`NavObjectScreenSettings.cs:13`, AI, 2): None, Health
+- **NavObject.TrackTypes** (`NavObject.cs:7`, AI, 4): None, Transform, Position, Entity
+- **NetPackageBossEvent.BossEventTypes** (`NetPackageBossEvent.cs:7`, NETWORK, 6): RequestGroups, AddGroup, UpdateGroupType, RemoveGroup, RemoveMinion, RequestStats
+- **NetPackageDebug.Type** (`NetPackageDebug.cs:6`, NETWORK, 5): AILatency, AILatencyClientOff, AINameInfo, AINameInfoClientOff, AINameInfoServerToggle
+- **NetPackageDirection** (`NetPackageDirection.cs:1`, NETWORK, 3): Both, ToServer, ToClient
+- **NetPackageEditorAddVolumeFromClient.EAddType** (`NetPackageEditorAddVolumeFromClient.cs:7`, NETWORK, 2): New, Clone
+- **NetPackageEditorPrefabInstance.EChangeType** (`NetPackageEditorPrefabInstance.cs:7`, NETWORK, 3): Added, Changed, Removed
+- **NetPackageEditorUpdateVolume.EChangeType** (`NetPackageEditorUpdateVolume.cs:8`, NETWORK, 2): Added, Changed
+- **NetPackageEntityAttach.AttachType** (`NetPackageEntityAttach.cs:6`, NETWORK, 4): AttachServer, AttachClient, DetachServer, DetachClient
+- **NetPackageEntityMapMarkerRemove.RemoveByTypes** (`NetPackageEntityMapMarkerRemove.cs:7`, NETWORK, 2): EntityID, Position
+- **NetPackageEntityStatChanged.EnumStat** (`NetPackageEntityStatChanged.cs:6`, NETWORK, 9): Health, Stamina, Sickness, Gassiness, SpeedModifier, Wellness, CoreTempOLD, Food, Water
+- **NetPackageEventPrefab.Operation** (`NetPackageEventPrefab.cs:6`, NETWORK, 2): Add, Remove
+- **NetPackageGameEventResponse.ResponseTypes** (`NetPackageGameEventResponse.cs:7`, NETWORK, 14): Denied, Approved, TwitchPartyActionApproved, TwitchRefundNeeded, TwitchSetOwner, EntitySpawned, EntityDespawned, EntityKilled, BlocksAdded, BlocksRemoved, BlockRemoved, BlockDamaged, ClientSequenceAction, Completed
+- **NetPackageMinEventFire.EventPackageTypes** (`NetPackageMinEventFire.cs:6`, NETWORK, 2): ItemEvent, BlockEvent
+- **NetPackageNPCQuestList.NPCQuestEventTypes** (`NetPackageNPCQuestList.cs:9`, NETWORK, 5): FetchList, RemoveQuest, ResetQuests, AddUsedPOI, ClearUsedPOI
+- **NetPackageOwnedEntitySync.SyncType** (`NetPackageOwnedEntitySync.cs:6`, NETWORK, 2): Remove, Add
+- **NetPackagePartyActions.PartyActions** (`NetPackagePartyActions.cs:6`, NETWORK, 8): SendInvite, AcceptInvite, ChangeLead, LeaveParty, KickFromParty, Disconnected, JoinAutoParty, SetVoiceLobby
+- **NetPackagePartyData.PartyActions** (`NetPackagePartyData.cs:7`, NETWORK, 8): SendInvite, AcceptInvite, ChangeLead, LeaveParty, KickFromParty, Disconnected, AutoJoin, SetVoiceLobby
+- **NetPackagePOIWaypoint.OperationType** (`NetPackagePOIWaypoint.cs:6`, NETWORK, 3): TrySet, Remove, ClearAll
+- **NetPackageQuestEvent.QuestEventTypes** (`NetPackageQuestEvent.cs:8`, NETWORK, 17): TryRallyMarker, ConfirmRallyMarker, RallyMarkerActivated, RallyMarkerLocked, RallyMarker_PlayerLocked, RallyMarker_BedrollLocked, RallyMarker_LandClaimLocked, LockPOI, UnlockPOI, ClearSleeper, ShowSleeperVolume, HideSleeperVolume, SetupFetch, SetupRestorePower, FinishManagedQuest, POILocked, ResetTraderQuests
+- **NetPackageQuestGotoPoint.QuestGotoTypes** (`NetPackageQuestGotoPoint.cs:7`, NETWORK, 3): Trader, Closest, RandomPOI
+- **NetPackageQuestObjectiveUpdate.QuestObjectiveEventTypes** (`NetPackageQuestObjectiveUpdate.cs:6`, NETWORK, 3): TreasureRadiusBreak, TreasureComplete, BlockActivated
+- **NetPackageQuestTreasurePoint.QuestPointActions** (`NetPackageQuestTreasurePoint.cs:7`, NETWORK, 4): GetGotoPoint, GetTreasurePoint, UpdateTreasurePoint, UpdateBlocksPerReduction
+- **NetPackageSharedQuest.SharedQuestData.SharedQuestEvents** (`NetPackageSharedQuest.cs:10`, NETWORK, 4): ShareQuest, RemoveQuest, AddSharedMember, RemoveSharedMember
+- **NetPackageWireActions.WireActions** (`NetPackageWireActions.cs:7`, NETWORK, 3): SetParent, RemoveParent, SendWires
+- **NetPackageWireToolActions.WireActions** (`NetPackageWireToolActions.cs:7`, NETWORK, 2): AddWire, RemoveWire
+- **NetworkCommonEos.ESteamNetChannels** (`Platform.EOS/NetworkCommonEos.cs:5`, PLATFORM_SERVICES, 4): NetpackageChannel0=0, NetpackageChannel1=1, Authentication=50, Ping=60
+- **NetworkCommonLiteNetLib.EAdditionalDisconnectCause** (`NetworkCommonLiteNetLib.cs:6`, NETWORK, 6): InvalidPassword=0, RateLimit=1, PendingConnection=2, ServerShutdown=3, ClientSideDisconnect=4, Other=byte.MaxValue
+- **NetworkCommonSteam.ESteamNetChannels** (`Platform.Steam/NetworkCommonSteam.cs:7`, PLATFORM_SERVICES, 4): NetpackageChannel0=0, NetpackageChannel1=1, Authentication=50, Ping=60
+- **NetworkConnectionError** (`NetworkConnectionError.cs:1`, NETWORK, 17): InternalDirectConnectFailed=-5, EmptyConnectTarget=-4, IncorrectParameters=-3, CreateSocketOrThreadFailure=-2, AlreadyConnectedToAnotherServer=-1, NoError=0, ConnectionFailed=15, AlreadyConnectedToServer=16, TooManyConnectedPlayers=18, RSAPublicKeyMismatch=21, ConnectionBanned=22, InvalidPassword=23, NATTargetNotConnected=69, NATTargetConnectionLost=71, NATPunchthroughFailed=73, InvalidPort=74, RestartRequired=75
+- **NetworkServerEos.EConnectionState** (`Platform.EOS/NetworkServerEos.cs:14`, PLATFORM_SERVICES, 3): Disconnected, Authenticating, Connected
+- **NetworkServerLiteNetLib.LiteNetLibAuthWrapperServer.LNLAuthConnectionState.EState** (`NetworkServerLiteNetLib.cs:16`, NETWORK, 2): Authenticating, Connected
+- **NetworkServerSteam.EConnectionState** (`Platform.Steam/NetworkServerSteam.cs:14`, PLATFORM_SERVICES, 3): Disconnected, Authenticating, Connected
+- **NGuiAction.EnumKeyMode** (`NGuiAction.cs:6`, UI_XUI, 4): None=0, FireOnPress=1, FireOnRelease=2, FireOnRepeat=4
+- **NGuiWdwDebugPanels.EDebugDataType** (`NGuiWdwDebugPanels.cs:11`, MISC_UNITY_HELPERS, 2): Off, General
+- **NGuiWdwDebugPanels.EGuiState** (`NGuiWdwDebugPanels.cs:28`, MISC_UNITY_HELPERS, 3): CalcSize, Draw, Count
+- **NGuiWdwDebugPanels.EPerformanceDisplayType** (`NGuiWdwDebugPanels.cs:18`, MISC_UNITY_HELPERS, 5): Off, Fps, FpsAndHeat, FpsAndFpsGraph, FpsAndNetGraphs
+- **NodeAttributes** (`Platform.XBL.Save.MasterFileTable.V05/NodeAttributes.cs:5`, PLATFORM_SERVICES, 2): None=0u, Directory=1u
+- **NodeAttributes** (`Platform.XBL.Save.MasterFileTable.V04/NodeAttributes.cs:5`, PLATFORM_SERVICES, 2): None=0u, Directory=1u
+- **NodeAttributes** (`Platform.XBL.Save.MasterFileTable.Latest/NodeAttributes.cs:5`, PLATFORM_SERVICES, 2): None=0u, Directory=1u
+- **NodeAttributes** (`Platform.XBL.Save.MasterFileTable.V03/NodeAttributes.cs:5`, PLATFORM_SERVICES, 2): None=0u, Directory=1u
+- **NPCInfo.StanceTypes** (`NPCInfo.cs:6`, ENTITIES, 4): None, Like, Neutral, Dislike
+- **ObjectiveClearSleepers.GotoStates** (`ObjectiveClearSleepers.cs:8`, QUESTS_TRADERS, 4): NoPosition, TryRefresh, TryComplete, Completed
+- **ObjectiveFetchFromContainer.FetchModeTypes** (`ObjectiveFetchFromContainer.cs:7`, QUESTS_TRADERS, 2): Standard, Hidden
+- **ObjectiveGameEvent.GameEventStates** (`ObjectiveGameEvent.cs:7`, QUESTS_TRADERS, 3): Start, Waiting, Complete
+- **ObjectiveRallyPoint.PositionSetTypes** (`ObjectiveRallyPoint.cs:16`, QUESTS_TRADERS, 3): None, POIPosition, RallyMarkerPosition
+- **ObjectiveRallyPoint.RallyStartTypes** (`ObjectiveRallyPoint.cs:10`, QUESTS_TRADERS, 2): Find, Create
+- **ObjectiveRandomGoto.GotoStates** (`ObjectiveRandomGoto.cs:8`, QUESTS_TRADERS, 4): NoPosition, WaitingForPoint, TryComplete, Completed
+- **ObjectiveTime.OverrideTypes** (`ObjectiveTime.cs:8`, QUESTS_TRADERS, 2): None, VoteTime
+- **ObjectiveTreasureChest.ContainerTypes** (`ObjectiveTreasureChest.cs:9`, QUESTS_TRADERS, 2): TreasureChest, Supplies
+- **ObjectiveTreasureChest.TreasureChestStates** (`ObjectiveTreasureChest.cs:16`, QUESTS_TRADERS, 6): NoPosition, WaitingForPoint, TryCreate, ValidateCreation, Created, Completed
+- **ObjectiveTwitchVote.TwitchVoteStates** (`ObjectiveTwitchVote.cs:9`, QUESTS_TRADERS, 3): Start, Waiting, Complete
+- **ObjectMessaging.CacheDisposition** (`ObjectMessaging.cs:8`, MISC, 2): CacheTypeInfo, Uncached
+- **ObservableDictionary.EChangeType** (`ObservableDictionary.cs:7`, UTILS, 3): Added, Removed, Updated
+- **ObserverRequest** (`ObserverRequest.cs:1`, ENTITIES, 3): None, Start, Stop
+- **OptionsVideoWindowMode** (`OptionsVideoWindowMode.cs:1`, GAME_CORE, 2): Simplified, Detailed
+- **ParticleEffect.Attachment** (`ParticleEffect.cs:9`, MESH_RENDER, 3): None, Head, Pelvis
+- **ParticleType** (`ParticleType.cs:1`, MESH_RENDER, 1): Dynamic
+- **PassiveEffects** (`PassiveEffects.cs:1`, EFFECTS, 204): None, EntityDamage, EntityHeal, BlockDamage, BlockRepairAmount, DamageModifier, LandClaimDamageModifier, DegradationPerUse, DegradationMax, MagazineSize, DamageFalloffRange, MaxRange, BlockRange, WeaponHandling, IncrementalSpreadMultiplier, BurstRoundCount, RoundRayCount, RoundsPerMinute, AttacksPerMinute, ExplosionBlockDamage, ExplosionEntityDamage, ExplosionRadius, ExplosionIncomingDamage, ModSlots, ModPowerBonus, SpreadMultiplierHip, SpreadMultiplierAiming, SpreadMultiplierRunning, SpreadMultiplierWalking, SpreadMultiplierCrouching, SpreadMultiplierIdle, SpreadDegreesVertical, SpreadDegreesHorizontal, KickDegreesVerticalMin, KickDegreesHorizontalMin, KickDegreesVerticalMax, KickDegreesHorizontalMax, SphereCastRadius, GrazeDamageMultiplier, GrazeStaminaMultiplier, GeneralDamageResist, PhysicalDamageResist, PhysicalDamageResistMax, ElementalDamageResist, ElementalDamageResistMax, HypothermalResist, HyperthermalResist, FallDamageReduction, Tier, LightIntensity, VehicleFuelMaxPer, VehicleFuelUsePer, VehicleVelocityMaxPer, VehicleMotorTorquePer, VehicleCarryCapacity, VehicleEntityDamage, VehicleBlockDamage, VehicleSelfDamage, VehicleStrongSelfDamage, VehicleSeats, VehicleTankSize, VehicleHopStrength, VehiclePlayerStaminaDrainRate, BatteryMaxLoadInVolts, BatteryDischargeTimeInMinutes, DistractionResistance, DistractionRadius, DistractionLifetime, DistractionStrength, DistractionEatTicks, ProjectileGravity, ProjectileVelocity, ProjectileStickChance, RecipeTagUnlocked, JunkTurretA
+- **PassiveEffect.ValueModifierTypes** (`PassiveEffect.cs:7`, EFFECTS, 7): base_set, base_add, base_subtract, perc_set, perc_add, perc_subtract, COUNT
+- **PathAbstractions.EAbstractedLocationType** (`PathAbstractions.cs:9`, AI, 6): HostSave, LocalSave, UserDataPath, Mods, GameData, None
+- **PathInfo.State** (`GamePath/PathInfo.cs:8`, AI, 3): Queued, Pathing, Done
+- **PathingUtils.PathNodeType** (`WorldGenerationEngineFinal/PathingUtils.cs:148`, WORLD_GEN, 5): Free=0, Road=1, Prefab=2, CityLimits=4, Blocked=8
+- **PathTile.PathTileStates** (`WorldGenerationEngineFinal/PathTile.cs:5`, WORLD_GEN, 4): Free, Blocked, Highway, Country
+- **PermissionsManager.PermissionSources** (`PermissionsManager.cs:8`, PLATFORM_SERVICES, 6): Platform=1, GamePrefs=2, LaunchPrefs=4, DebugMask=8, TitleStorage=0x10, All=Platform | GamePrefs | LaunchPrefs | DebugMask | TitleStorage
+- **PinnedBuffer.Ownership** (`PinnedBuffer.cs:7`, UTILS, 3): Pin, Clone, Steal
+- **PlacementType** (`MusicUtils.Enums/PlacementType.cs:3`, AUDIO, 4): None, Begin, Loop, End
+- **PlayerActionData.EAppliesToInputType** (`PlayerActionData.cs:5`, UI_XUI, 4): None, KbdMouseOnly, ControllerOnly, Both
+- **PlayerInputManager.ControllerIconStyle** (`Platform/PlayerInputManager.cs:20`, PLATFORM_SERVICES, 3): Automatic, Xbox, Playstation
+- **PlayerInputManager.InputStyle** (`Platform/PlayerInputManager.cs:11`, PLATFORM_SERVICES, 5): Undefined, Keyboard, PS4, XB1, Count
+- **PlayerInteractionType** (`Platform/PlayerInteractionType.cs:3`, PLATFORM_SERVICES, 3): Login, Disconnect, FirstSpawn
+- **PlayerPerkProgressionEventData.changeTypes** (`Services.Analytics.Events/PlayerPerkProgressionEventData.cs:10`, PLATFORM_SERVICES, 2): Learn, Unlearn
+- **PlayerStateEventData.triggerReasons** (`Services.Analytics.Events/PlayerStateEventData.cs:11`, PLATFORM_SERVICES, 5): ServerStartState, ConditionAquired, ConditionRemoved, ConditionReset, PlayerDeath
+- **POIBoundsHelper.WallVisibilityStates** (`POIBoundsHelper.cs:7`, QUESTS_TRADERS, 5): None, Showing, Visible, ReadyToHide, Hiding
+- **POIBoundsSideHelper.SideTypes** (`POIBoundsSideHelper.cs:5`, QUESTS_TRADERS, 4): PositiveX, NegativeX, PositiveZ, NegativeZ
+- **Polarizer.ViewEnums** (`Polarizer.cs:6`, MESH_RENDER, 4): None, Normals, Albedo, Specular
+- **PooledBinaryWriter.EMarkerSize** (`PooledBinaryWriter.cs:10`, UTILS, 3): UInt8=1, UInt16=2, UInt32=4
+- **PowerItem.PowerItemTypes** (`PowerItem.cs:6`, POWER_VEHICLES, 12): None, Consumer, ConsumerToggle, Trigger, Timer, Generator, SolarPanel, BatteryBank, RangedTrap, ElectricWireRelay, TripWireRelay, PressurePlate
+- **PowerRangedTrap.TargetTypes** (`PowerRangedTrap.cs:5`, POWER_VEHICLES, 5): None=0, Self=1, Allies=2, Strangers=4, Zombies=8
+- **PowerTrigger.TargetTypes** (`PowerTrigger.cs:50`, POWER_VEHICLES, 5): None=0, Self=1, Allies=2, Strangers=4, Zombies=8
+- **PowerTrigger.TriggerPowerDelayTypes** (`PowerTrigger.cs:16`, POWER_VEHICLES, 6): Instant, OneSecond, TwoSecond, ThreeSecond, FourSecond, FiveSecond
+- **PowerTrigger.TriggerPowerDurationTypes** (`PowerTrigger.cs:26`, POWER_VEHICLES, 20): Always, Triggered, OneSecond, TwoSecond, ThreeSecond, FourSecond, FiveSecond, SixSecond, SevenSecond, EightSecond, NineSecond, TenSecond, FifteenSecond, ThirtySecond, FourtyFiveSecond, OneMinute, FiveMinute, TenMinute, ThirtyMinute, SixtyMinute
+- **PowerTrigger.TriggerTypes** (`PowerTrigger.cs:7`, POWER_VEHICLES, 5): Switch, PressurePlate, TimerRelay, Motion, TripWire
+- **Prefab.Cells.DataFormat** (`Prefab.cs:366`, WORLD_GEN, 2): Empty, RLE
+- **PrefabCheckState** (`PrefabCheckState.cs:1`, WORLD_GEN, 5): Waiting, Ready, WaitingForCompleteCheck, Run, Warming
+- **PrefabVolumeAbs.EVolumeType** (`PrefabVolumes/PrefabVolumeAbs.cs:8`, WORLD_GEN, 6): Sleeper, Teleport, Info, Wall, Trigger, Marker
+- **PrefType** (`PrefType.cs:1`, GAME_CORE, 3): Float, Int, String
+- **ProgressionClass.DisplayTypes** (`ProgressionClass.cs:6`, PROGRESSION, 3): Standard, Book, Crafting
+- **ProgressionCurrencyType** (`ProgressionCurrencyType.cs:1`, PROGRESSION, 4): None, XP, SP, CP
+- **Progression.ShowXPTypes** (`Progression.cs:35`, PROGRESSION, 4): All, BarOnly, NotificationsOnly, None
+- **Progression.SkillTransactionType** (`Progression.cs:28`, PROGRESSION, 3): Earn, Spend, Refund
+- **ProgressionType** (`ProgressionType.cs:1`, PROGRESSION, 7): None, Attribute, Skill, Perk, BookGroup, Book, Crafting
+- **Progression.XPTypes** (`Progression.cs:12`, PROGRESSION, 12): Kill, Harvesting, Upgrading, Crafting, Selling, Quest, Looting, Party, Other, Repairing, Debug, Max
+- **ProjectileMoveScript.State** (`ProjectileMoveScript.cs:8`, MISC, 6): Idle, Active, Sticky, StickyDestroyed, Dead, Destroyed
+- **PropChangeInfo.Flags** (`PropChangeInfo.cs:6`, MISC, 5): HasPropId=1, HasPosition=2, HasRotation=4, HasScale=8, HasBlockValue=0x10
+- **ProtocolManager.NetworkType** (`ProtocolManager.cs:8`, PLATFORM_SERVICES, 4): None, Client, Server, OfflineServer
+- **QuestClass.CompletionTypes** (`QuestClass.cs:9`, QUESTS_TRADERS, 2): AutoComplete, TurnIn
+- **QuestEventManager.POILockoutReasonTypes** (`QuestEventManager.cs:11`, QUESTS_TRADERS, 5): None, PlayerInside, Bedroll, LandClaim, QuestLock
+- **QuestGeneratorController.GeneratorStates** (`QuestGeneratorController.cs:6`, QUESTS_TRADERS, 5): OnNoQuest, Off, RebootState, EnteringOnState, On
+- **Quest.PositionDataTypes** (`Quest.cs:38`, QUESTS_TRADERS, 10): QuestGiver, Location, POIPosition, POISize, TreasurePoint, FetchContainer, HiddenCache, Activate, TreasureOffset, TraderPosition
+- **Quest.QuestSource** (`Quest.cs:17`, QUESTS_TRADERS, 7): Debug, ChallengeSystem, QuestSystem, TreasureMap, Trader, PartyShare, Load
+- **Quest.QuestState** (`Quest.cs:28`, QUESTS_TRADERS, 6): NotStarted, InProgress, ReadyForTurnIn, Completed, Failed, Cancelled
+- **RandomRoll.SeedType** (`RandomRoll.cs:10`, EFFECTS, 3): Item, Player, Random
+- **RecipeUnlockData.UnlockTypes** (`RecipeUnlockData.cs:6`, ITEMS, 8): None, Perk, Book, Skill, Schematic, ChallengeGroup, Challenge, PrefabEditorInvalid
+- **ReflectiveWater.WaterMode** (`ReflectiveWater.cs:7`, MESH_RENDER, 3): Simple, Reflective, Refractive
+- **RenderCubeType** (`RenderCubeType.cs:1`, MESH_RENDER, 10): None, FaceN, FaceS, FaceE, FaceW, FaceTop, FaceBottom, FullBlockInnerSides, FullBlockOuterSides, FullBlockBothSides
+- **RequirementBase.OperationTypes** (`RequirementBase.cs:7`, EFFECTS, 19): None, Equals, EQ, E, NotEquals, NEQ, NE, Less, LessThan, LT, Greater, GreaterThan, GT, LessOrEqual, LessThanOrEqualTo, LTE, GreaterOrEqual, GreaterThanOrEqualTo, GTE
+- **RequirementGroup.GroupOperator** (`Quests.Requirements/RequirementGroup.cs:9`, EFFECTS, 2): AND, OR
+- **RequirementGroup.Op** (`RequirementGroup.cs:5`, EFFECTS, 2): And, Or
+- **RequirementNearbyEntities.EntityStates** (`GameEvent.SequenceRequirements/RequirementNearbyEntities.cs:10`, GAME_EVENTS, 2): Live, Dead
+- **RespawnProgress** (`RespawnProgress.cs:1`, PLAYER_LOCAL, 11): Done, WaitingForVideoToPlay, WaitingForRespawnTime, WaitingForSpawnWindowToOpen, WaitingForSpawnWindowToClose, WaitingForSpawnPointSelection, WaitingForSpawnChunk, RetryingRespawn, WaitingForCollider, WaitingForUI, WaitingForWorld
+- **RespawnType** (`RespawnType.cs:1`, PLAYER_LOCAL, 7): NewGame, LoadedGame, Died, Teleport, EnterMultiplayer, JoinMultiplayer, Unknown
+- **SandboxOptions** (`SandboxOptions/SandboxOptions.cs:3`, GAME_CORE, 166): RangedDamage, MeleeDamage, BlockDamage, TerrainDamage, HeadshotMultiplier, CrouchSpeed, WalkSpeed, RunSpeed, JumpStrength, StaminaUsage, StaminaRegen, PlayerLevelBonusApplied, JarRefund, ShowHealthBars, ShowEnemyDamage, NewbieCoat, HeadshotMode, IncomingDamage, XPMultiplier, ShowXP, EncumbranceModifier, ItemDegradation, LoseItemsOnDeathType, LoseItemsOnDeathCount, DegradeItemsOnDeath, DegradeAmountOnDeath, DeathPenalty, DropOnDeath, DropOnQuit, InfectionRate, EnemySpawnMode, EntityDamage, BlockDamageAI, BlockDamageAIBM, ZombieMove, ZombieMoveNight, ZombieFeralMove, ZombieBMMove, ZombieFeralSense, AISmellMode, AllowZombieDigging, ZombieRageChance, EntityIncomingDamage, MaxEnemyTier, BiomeDayZombieRespawn, BiomeDayAnimalRespawn, BiomeDayEnemyDensity, ZombiesEatAnimals, BloodMoonFrequency, BloodMoonRange, BloodMoonWarning, BloodMoonEnemyCount, AirDropFrequency, AirDropMarker, AirDropRandomTime, BiomeProgression, TemperatureSurvival, StormFreq, StormWarning, HeatMapSensitivity, GlobalGSModifier, BiomeGSModifier, GlobalLSModifier, BiomeLSModifier, POITierLSModifier, GlobalTSModifier, DayNightLength, DayLightLength, AllowMap, AllowCompass, AllowScreenMarkers, ShowLocationInfo, ShowDayTime, WorkstationsInTheWild, MaxTechType, LootRespawnDays, LootTimer, LootMaxTier, GlobalLootCount, FoodLootCount, DrinkLootCount, MedicalLootCount, AmmoLootCount, ResourceLootCount, ArmorLootCount, MeleeLootCount, RangedLootCount, DukesLootCount, CraftingMagazinesLootCount, TreasureMapChance, LootBagC
+- **SaveDataLimitType** (`SaveDataLimitType.cs:1`, WORLD_CHUNKS, 5): Unlimited, Short, Medium, Long, VeryLong
+- **SaveDataType** (`SaveDataType.cs:1`, WORLD_CHUNKS, 4): User, Saves, SavesLocal, GeneratedWorlds
+- **SaveDataWriteMode** (`SaveDataWriteMode.cs:1`, WORLD_CHUNKS, 3): None, Immediate, Deferred
+- **SaveRoamingMode** (`Platform/SaveRoamingMode.cs:3`, PLATFORM_SERVICES, 3): None, Optional, Forced
+- **SaveStorageProvider** (`Platform.XBL.Save.Storage/SaveStorageProvider.cs:3`, PLATFORM_SERVICES, 2): Blobs, Files
+- **ScoreConditions** (`ScoreConditions.cs:3`, MISC, 1): MagnumKill=2
+- **SDCSDataUtils.HairTypes** (`SDCSDataUtils.cs:31`, UTILS, 4): Hair, Mustache, Chops, Beard
+- **SDCSUtils.SlotData.HairMaskTypes** (`SDCSUtils.cs:15`, UTILS, 3): Full, Hat, None
+- **SectionType** (`MusicUtils.Enums/SectionType.cs:3`, AUDIO, 12): None, HomeDay, HomeNight, Exploration, Suspense, Combat, TraderBob, TraderJen, TraderJoel, TraderHugh, TraderRekt, Bloodmoon
+- **ServerInformationTcpClient.EGameServerInfoReadState** (`ServerInformationTcpClient.cs:9`, PLATFORM_SERVICES, 10): Size1, Size2, Size3, Size4, Size5, Break1, Break2, Data, Done, Error
+- **SessionsClient.ESessionSearchType** (`Platform.EOS/SessionsClient.cs:16`, PLATFORM_SERVICES, 3): Single, NoCrossplatform, OnlyCrossplatform
+- **ShapesFromXml.EDebugLevel** (`ShapesFromXml.cs:102`, XML_LOADING, 3): Off, Normal, Verbose
+- **SignCanvas.SignBlendMode** (`SignCanvas.cs:8`, MESH_RENDER, 2): Cutout, AlphaBlend
+- **SignData.GridWarp.Mode** (`SignData.cs:727`, MESH_RENDER, 3): Column, Rectangle, Hex
+- **SignData.GroupSignLayer.ColorMode** (`SignData.cs:1018`, MESH_RENDER, 3): Multiply, Blend, Override
+- **SignData.GroupSignLayer.OffsetTarget** (`SignData.cs:1010`, MESH_RENDER, 4): All, Shapes, Text, Noise
+- **SignData.PolygonSignLayer.ShapeMode** (`SignData.cs:1282`, MESH_RENDER, 4): Normal, Invert, Line, Ripple
+- **SignData.SignLayer.LayerType** (`SignData.cs:827`, MESH_RENDER, 4): Group, Text, Polygon, Noise
+- **SignData.SignRenderSettings.Mode** (`SignData.cs:108`, MESH_RENDER, 4): ColorOnly, ColorAndMask, MaskOnly, PunchOut
+- **SignData.SignWarp.WarpType** (`SignData.cs:161`, MESH_RENDER, 8): Skew, Bulge, Twirl, Kaleido, Perspective, Arc, Stretch, Grid
+- **SignDataManager.LayerTypeID** (`SignDataManager.cs:236`, MESH_RENDER, 19): UvClear=0, UvPop=1, UvPush=2, MaskBegin=3, MaskFlipPhase=4, MaskEnd=5, WarpTransform=10, WarpSkew=11, WarpBulge=12, WarpTwirl=13, WarpKaleido=14, WarpPerspective=15, WarpArc=16, WarpStretch=17, WarpGrid=18, Polygon=100, Char=101, Circle=102, Noise=103
+- **SignData.SignSharing** (`SignData.cs:1527`, MESH_RENDER, 3): Private, Selectable, Copyable
+- **SignTextureManager.SignTextureQuality** (`SignTextureManager.cs:12`, MESH_RENDER, 6): Lowest, Low, Medium, High, Ultra, Infinite
+- **SignUIStyle** (`SignUIStyle.cs:1`, MESH_RENDER, 10): Standard, MainCanvas, LayerSelectHighlight, LayerHoverHighlight, LayerThumbnail, LayerThumbnailInvalid, MaskThumbnail, MaskThumbnailInvalid, AddLayer, Baked
+- **SimpleRPCType** (`SimpleRPCType.cs:1`, MISC, 2): OnActivateItem, OnResetItem
+- **SleeperVolume.ETriggerType** (`SleeperVolume.cs:10`, AI, 5): Active, Passive, Attack, Trigger, Wander
+- **SpawnMethod** (`SpawnMethod.cs:1`, MISC, 7): Invalid, NewRandomSpawn, NearDeath, OnBedRoll, NearBedroll, NearBackpack, NearFriend
+- **SpectrumWeatherType** (`SpectrumWeatherType.cs:1`, WORLD_CHUNKS, 7): Biome, Snowy, Stormy, Rainy, Foggy, BloodMoon, None
+- **SpinningBladeTrapController.BladeTrapStates** (`SpinningBladeTrapController.cs:7`, MISC_UNITY_HELPERS, 7): IsOff, RandomWaitToStart, IsStarting, IsOn, IsOnPartlyBroken, IsOnBroken, IsStopping
+- **StatCompareAbs.StatSample** (`StatCompareAbs.cs:17`, EFFECTS, 2): Current, StartOfFrame
+- **StatCompareAbs.StatTypes** (`StatCompareAbs.cs:6`, EFFECTS, 6): None, Health, Stamina, Food, Water, Armor
+- **Stat.StatTypes** (`Stat.cs:5`, UTILS, 5): Health, Stamina, Food, Water, CoreTemp
+- **StreamModeRead** (`StreamModeRead.cs:1`, UTILS, 3): Persistency, FromServer, FromClient
+- **StreamModeWrite** (`StreamModeWrite.cs:1`, UTILS, 3): Persistency, ToServer, ToClient
+- **StreetTile.RoadShapeTypes** (`WorldGenerationEngineFinal/StreetTile.cs:11`, WORLD_GEN, 5): straight, t, intersection, cap, corner
+- **StringParsers.EFloatParseState** (`StringParsers.cs:25`, UTILS, 7): SignOrIntegralDigit, IntegralDigit, DecimalDigit, ExponentialTest, ExponentialSignOrDigit, ExponentialDigit, TrailingWs
+- **SunShaftsEffect.ShaftsScreenBlendMode** (`SunShaftsEffect.cs:27`, MESH_RENDER, 2): Screen, Add
+- **SunShaftsEffect.SunShaftsResolution** (`SunShaftsEffect.cs:20`, MESH_RENDER, 3): Low, Normal, High
+- **TargetedCompareRequirementBase.TargetTypes** (`TargetedCompareRequirementBase.cs:5`, EFFECTS, 3): self, other, instigator
+- **TEFeatureDoor.HonkOpenTypes** (`TEFeatureDoor.cs:11`, TILE_ENTITIES, 6): None, Trader, TraderOuter, LandClaim, Both, All
+- **TerrainAlignmentMode** (`TerrainAlignmentMode.cs:1`, WORLD_CHUNKS, 3): None, Vehicle, Flat
+- **TerrainType** (`WorldGenerationEngineFinal/TerrainType.cs:3`, WORLD_GEN, 4): plains=0, hills=1, mountains=2, none=byte.MaxValue
+- **TextEllipsisAnimator.AnimationMode** (`TextEllipsisAnimator.cs:6`, MISC_UNITY_HELPERS, 3): Off, Final, All
+- **TextureAtlasBlocks.WrapMode** (`TextureAtlasBlocks.cs:10`, BLOCKS, 3): Mirror, Wrap, TransparentEdges
+- **ThreatLevelLegacyType** (`MusicUtils.Enums/ThreatLevelLegacyType.cs:3`, AUDIO, 5): None, Exploration, Suspense, CombatReady, Combat
+- **ThreatLevelType** (`MusicUtils.Enums/ThreatLevelType.cs:3`, AUDIO, 3): Safe, Spooked, Panicked
+- **TileEntityComposite.EBlockCommandOrder** (`TileEntityComposite.cs:10`, TILE_ENTITIES, 3): First, Normal, Last
+- **TileEntityType** (`TileEntityType.cs:1`, TILE_ENTITIES, 23): None=0, Collector=3, VendingMachine=7, Forge=8, Campfire=9, Workstation=12, Powered=15, PowerSource=16, PowerRangeTrap=17, Light=18, Trigger=19, Sleeper=20, PowerMeleeTrap=21, Composite=25, Taskboard=27, LandClaim=4, Loot=5, Trader=6, SecureLoot=10, SecureDoor=11, Sign=13, GoreBlock=14, SecureLootSigned=22
+- **TileEntityVendingMachine.RentResult** (`TileEntityVendingMachine.cs:7`, TILE_ENTITIES, 4): Allowed, AlreadyRented, AlreadyRentingVM, NotEnoughMoney
+- **TileEntityWorkstation.Module** (`TileEntityWorkstation.cs:6`, TILE_ENTITIES, 6): Tools, Input, Output, Fuel, Material_Input, Count
+- **ToolBeltUsageEventData.ChangeTypes** (`Services.Analytics.Events/ToolBeltUsageEventData.cs:11`, PLATFORM_SERVICES, 12): RemovedCrafting, AddedCrafting, RemovedConsumedStack, RemovedDropped, AddedInventory, RemovedInventory, ChangedMod, TwitchAction, RemovedScrap, AddedLoot, RemovedWear, ChangeDye
+- **TownshipData.eCategory** (`WorldGenerationEngineFinal/TownshipData.cs:7`, WORLD_GEN, 4): Normal, Roadside, Rural, Wilderness
+- **TraderAreaStates** (`TraderAreaStates.cs:1`, QUESTS_TRADERS, 3): Default, Claimable, NotClaimable
+- **TraderInfo.TraderDaysPresets** (`TraderInfo.cs:18`, QUESTS_TRADERS, 6): Default, Everyday, EveryOtherDay, EveryThreeDays, EveryFourDays, EveryFiveDays
+- **TraderInfo.TraderHourPresets** (`TraderInfo.cs:7`, QUESTS_TRADERS, 7): Default, MorningOnly, MidDayOnly, EveningOnly, NightOnly, OnlyClosedOnBM, AlwaysOpen
+- **TrajectorySimulation.State** (`TrajectorySimulation.cs:7`, ENTITIES, 6): Init, Invalid, ReadyToSimulate, Simulating, DoneWithSolution, DoneWithoutSolution
+- **TriggerEffectDualsensePC.APIState** (`TriggerEffects/TriggerEffectDualsensePC.cs:8`, POWER_VEHICLES, 3): UnInit, OK, Error
+- **TriggerEffectManager.EffectDualsense** (`TriggerEffectManager.cs:19`, POWER_VEHICLES, 9): Off, WeaponSingle, WeaponMultipoint, FeedbackSingle, VibrationSingle, FeedbackSlope, VibrationSlope, FeedbackMultipoint, VibrationMultipoint
+- **TriggerEffectManager.EffectXbox** (`TriggerEffectManager.cs:49`, POWER_VEHICLES, 5): Off, FeedbackSingle, VibrationSingle, FeedbackSlope, VibrationSlope
+- **TriggerEffectManager.GamepadTrigger** (`TriggerEffectManager.cs:13`, POWER_VEHICLES, 2): LeftTrigger, RightTrigger
+- **TwitchActionHistoryEntry.EntryStates** (`Twitch/TwitchActionHistoryEntry.cs:5`, TWITCH, 5): Waiting, Completed, Reimbursed, Despawned, Refunded
+- **TwitchAction.OnlyUsableTypes** (`Twitch/TwitchAction.cs:36`, TWITCH, 6): Everyone, Broadcaster, Mods, VIPs, Subs, Name
+- **TwitchAction.PointTypes** (`Twitch/TwitchAction.cs:46`, TWITCH, 3): PP, SP, Bits
+- **TwitchAction.RespawnCountTypes** (`Twitch/TwitchAction.cs:53`, TWITCH, 4): None, Both, BlocksOnly, SpawnsOnly
+- **TwitchAction.SpecialRequirements** (`Twitch/TwitchAction.cs:10`, TWITCH, 22): None, HasSpawnedEntities, NoSpawnedEntities, Bloodmoon, NotBloodmoon, NotBloodmoonDay, EarlyDay, Daytime, Night, NotAllDaySetting, IsCooldown, InLandClaim, NotInLandClaim, Safe, NotSafe, NoFullProgression, NotOnVehicle, NotInTrader, Encumbrance, WeatherGracePeriod, NotOnQuest, OnQuest
+- **TwitchIRCClient.TwitchChatMessage.MessageTypes** (`Twitch/TwitchIRCClient.cs:12`, TWITCH, 6): Invalid=-1, Message, Output, Authenticated, Raid, Charity
+- **TwitchManager.CooldownTypes** (`Twitch/TwitchManager.cs:31`, TWITCH, 11): None, Startup, Time, MaxReached, MaxReachedWaiting, BloodMoonDisabled, BloodMoonCooldown, QuestDisabled, QuestCooldown, SafeCooldown, SafeCooldownExit
+- **TwitchManager.InitStates** (`Twitch/TwitchManager.cs:46`, TWITCH, 11): Setup, None, WaitingForPermission, PermissionDenied, WaitingForOAuth, Authenticating, Authenticated, CheckingForExtension, Ready, ExtensionNotInstalled, Failed
+- **TwitchManager.IntegrationSettings** (`Twitch/TwitchManager.cs:25`, TWITCH, 2): ExtensionOnly, Both
+- **TwitchManager.PimpPotSettings** (`Twitch/TwitchManager.cs:18`, TWITCH, 3): Disabled, EnabledSP, EnabledPP
+- **TwitchObjectiveTypes** (`Challenges/TwitchObjectiveTypes.cs:3`, CHALLENGES, 10): Enabled, EnableExtras, HelperReward, ChannelPointRedeems, VoteComplete, PimpPot, BitPot, DefeatBossHorde, GoodAction, BadAction
+- **TwitchPubSub.MessageTypes** (`Twitch.PubSub/TwitchPubSub.cs:17`, TWITCH, 2): Standard, HypeStart
+- **TwitchSubEventEntry.SubTierTypes** (`Twitch/TwitchSubEventEntry.cs:5`, TWITCH, 5): Any, Prime, Tier1, Tier2, Tier3
+- **TwitchVoteLockTypes** (`Twitch/TwitchVoteLockTypes.cs:3`, TWITCH, 3): None, VoteLocked, ActionsLocked
+- **TwitchVote.VoteDisplayTypes** (`Twitch/TwitchVote.cs:8`, TWITCH, 4): Single, GoodBad, Special, HordeBuffed
+- **TwitchVotingManager.BossVoteSettings** (`Twitch/TwitchVotingManager.cs:24`, TWITCH, 3): Disabled, Standard, Daily
+- **TwitchVotingManager.VoteStateTypes** (`Twitch/TwitchVotingManager.cs:11`, TWITCH, 9): Init, WaitingForNextVote, ReadyForVoteStart, RequestedVoteStart, VoteReady, VoteStarted, VoteFinished, WaitingForActive, EventActive
+- **TypedMetadataValue.TypeTag** (`TypedMetadataValue.cs:3`, ITEMS, 4): None, Float, Integer, String
+- **UIUtils.ButtonIcon** (`GUI_2/UIUtils.cs:10`, UI_XUI, 34): FaceButtonSouth, FaceButtonNorth, FaceButtonEast, FaceButtonWest, ConfirmButton, CancelButton, LeftBumper, RightBumper, LeftTrigger, RightTrigger, LeftStick, LeftStickUpDown, LeftStickLeftRight, LeftStickButton, LeftStickLeft, LeftStickRight, LeftStickUp, LeftStickDown, RightStick, RightStickUpDown, RightStickLeftRight, RightStickButton, RightStickLeft, RightStickRight, RightStickUp, RightStickDown, DPadLeft, DPadRight, DPadUp, DPadDown, StartButton, BackButton, None, Count
+- **UnityMemoryProfilerLabel.SiSizeUnits** (`UnityMemoryProfilerLabel.cs:8`, PLATFORM_SERVICES, 9): Byte, KiB, MiB, GiB, TiB, PiB, EiB, ZiB, YiB
+- **UserDataManagement.Result** (`UserDataManagement.cs:8`, PLATFORM_SERVICES, 4): Success, TargetAlreadyExists, Exception, FailedToMoveSaves
+- **UserDataStorageType** (`Platform/UserDataStorageType.cs:3`, PLATFORM_SERVICES, 2): DeviceLocal, Roaming
+- **Utils.EnumHitDirection** (`Utils.cs:18`, UTILS, 6): Front, Back, Left, Right, Explosion, None
+- **Utils.ERestartAntiCheatMode** (`Utils.cs:28`, UTILS, 3): KeepAntiCheatMode, ForceOff, ForceOn
+- **Vehicle.Event** (`Vehicle.cs:8`, POWER_VEHICLES, 6): Start, Started, Stop, Stopped, SimulationUpdate, HealthChanged
+- **VehiclePart.Event** (`VehiclePart.cs:8`, POWER_VEHICLES, 4): Broken, LightsOn, FuelEmpty, FuelRemove
+- **VersionInformation.EGameReleaseType** (`VersionInformation.cs:7`, GAME_CORE, 2): Alpha, V
+- **VersionInformation.EVersionComparisonResult** (`VersionInformation.cs:13`, GAME_CORE, 5): SameBuild, SameMinor, NewerMinor, OlderMinor, DifferentMajor
+- **VoxelMesh.CreateFlags** (`VoxelMesh.cs:26`, WORLD_CHUNKS, 4): None, Collider, Cracks, Default
+- **VoxelMesh.EnumMeshType** (`VoxelMesh.cs:10`, WORLD_CHUNKS, 4): Blocks, Models, Terrain, Decals
+- **vp_ComponentPreset.ReadMode** (`vp_ComponentPreset.cs:12`, PLAYER_LOCAL, 3): Normal, LineComment, BlockComment
+- **vp_DemoManager.FadeState** (`vp_DemoManager.cs:6`, PLAYER_LOCAL, 3): None, FadeOut, FadeIn
+- **vp_GlobalEventMode** (`vp_GlobalEventMode.cs:1`, PLAYER_LOCAL, 2): DONT_REQUIRE_LISTENER, REQUIRE_LISTENER
+- **vp_Interactable.vp_InteractType** (`vp_Interactable.cs:8`, PLAYER_LOCAL, 3): Normal, Trigger, CollisionTrigger
+- **vp_Inventory.Mode** (`vp_Inventory.cs:39`, PLAYER_LOCAL, 2): Weight, Volume
+- **vp_MovingPlatform.Direction** (`vp_MovingPlatform.cs:27`, PLAYER_LOCAL, 3): Forward, Backwards, Direct
+- **vp_MovingPlatform.MovementInterpolationMode** (`vp_MovingPlatform.cs:34`, PLAYER_LOCAL, 6): EaseInOut, EaseIn, EaseOut, EaseOut2, Slerp, Lerp
+- **vp_MovingPlatform.PathMoveType** (`vp_MovingPlatform.cs:20`, PLAYER_LOCAL, 3): PingPong, Loop, Target
+- **vp_MovingPlatform.RotateInterpolationMode** (`vp_MovingPlatform.cs:44`, PLAYER_LOCAL, 4): SyncToMovement, EaseOut, CustomEaseOut, CustomRotate
+- **vp_Respawner.ObstructionSolver** (`vp_Respawner.cs:15`, PLAYER_LOCAL, 2): Wait, AdjustPlacement
+- **vp_Respawner.SpawnMode** (`vp_Respawner.cs:9`, PLAYER_LOCAL, 2): SamePosition, SpawnPoint
+- **vp_Spring.UpdateMode** (`vp_Spring.cs:5`, PLAYER_LOCAL, 9): Position, PositionAdditiveLocal, PositionAdditiveGlobal, PositionAdditiveSelf, Rotation, RotationAdditiveLocal, RotationAdditiveGlobal, Scale, ScaleAdditiveLocal
+- **vp_TargetEventOptions** (`vp_TargetEventOptions.cs:1`, PLAYER_LOCAL, 3): DontRequireReceiver=1, RequireReceiver=2, IncludeInactive=4
+- **vp_Weapon.Grip** (`vp_Weapon.cs:14`, PLAYER_LOCAL, 3): Custom, OneHanded, TwoHanded
+- **vp_Weapon.Type** (`vp_Weapon.cs:6`, PLAYER_LOCAL, 4): Custom, Firearm, Melee, Thrown
+- **WaterSplashCubes.SplashType** (`WaterSplashCubes.cs:7`, WORLD_CHUNKS, 4): Splash, Slope, Area, Mist
+- **WeatherManager.CloudTypes** (`WeatherManager.cs:9`, WORLD_CHUNKS, 3): Whispy, Fluffy, ThickOvercast
+- **WebCommandResult.ResultType** (`Webserver/WebCommandResult.cs:13`, WEBSERVER, 3): Full, ResultOnly, Raw
+- **WorldAddress.WorldObjectType** (`WorldAddress.cs:5`, WORLD_CHUNKS, 4): None, TileEntity, TEFeature, Entity
+- **WorldBuilder.BiomeLayout** (`WorldGenerationEngineFinal/WorldBuilder.cs:21`, WORLD_GEN, 5): CenterForest, CenterWasteland, Circle, Circle2, Line
+- **WorldBuilder.GenerationSelections** (`WorldGenerationEngineFinal/WorldBuilder.cs:169`, WORLD_GEN, 4): None, Few, Default, Many
+- **WorldBuilder.SaveDataPromptMode** (`WorldGenerationEngineFinal/WorldBuilder.cs:129`, WORLD_GEN, 3): On, OnInsufficientSpace, Off
+- **WorldStaticData.EClientFileState** (`WorldStaticData.cs:16`, XML_LOADING, 3): None, Received, LoadLocal
+- **World.WorldEvent** (`World.cs:89`, WORLD_CHUNKS, 1): BloodMoon
+- **XmlData.Channel** (`Audio/XmlData.cs:8`, AUDIO, 2): Mouth, Environment
+- **XmlPatcher.EEvaluator** (`XmlPatcher.cs:13`, MODDING, 2): Host, Client
+- **XmlPatchMethods.ECsvOperation** (`XmlPatchMethods.cs:14`, MODDING, 2): Add, Remove
+- **XmlPatchMethods.EWildcardPositions** (`XmlPatchMethods.cs:21`, MODDING, 4): None, Start, End, Both
+- **XUiC_CharacterCosmeticEntry.EntryTypes** (`XUiC_CharacterCosmeticEntry.cs:7`, UI_XUI, 3): Item, Empty, Hide
+- **XUiC_CollectorFuelGrid.FuelBehavior** (`XUiC_CollectorFuelGrid.cs:7`, UI_XUI, 2): Fuel, Catalyst
+- **XUiC_ConfirmationPrompt.Result** (`XUiC_ConfirmationPrompt.cs:7`, UI_XUI, 2): Cancelled, Confirmed
+- **XUiC_CraftingInfoWindow.TabTypes** (`XUiC_CraftingInfoWindow.cs:7`, UI_XUI, 3): Ingredients, Description, UnlockedBy
+- **XUiC_DataManagementBar.DisplayMode** (`XUiC_DataManagementBar.cs:43`, UI_XUI, 2): Selection, Preview
+- **XUiC_DataManagementBar.SelectionDepth** (`XUiC_DataManagementBar.cs:9`, UI_XUI, 3): Primary, Secondary, Tertiary
+- **XUiC_DataManagement.DeletionMode** (`XUiC_DataManagement.cs:12`, UI_XUI, 5): None, World, Save, Player, BlockedPlayers
+- **XUiC_DiscordFriendsList.FriendEntry.EEntryType** (`XUiC_DiscordFriendsList.cs:13`, UI_XUI, 2): SectionHeader, User
+- **XUiC_DiscordFriendsList.FriendEntry.ESection** (`XUiC_DiscordFriendsList.cs:19`, UI_XUI, 5): InServer, OnlineInGame, Online, Offline, Count
+- **XUiC_DiscordPendingList.PendingEntry.EEntryType** (`XUiC_DiscordPendingList.cs:12`, UI_XUI, 4): JoinRequest, Invite, FriendRequestGame, FriendRequestDiscord
+- **XUiC_GamepadCalloutWindow.CalloutType** (`XUiC_GamepadCalloutWindow.cs:11`, UI_XUI, 18): Menu, MenuLoot, MenuHoverItem, MenuHoverAir, SelectedOption, MenuCategory, MenuPaging, MenuComboBox, MenuShortcuts, World, Tabs, ColorPicker, CharacterEditor, RWGEditor, RWGCamera, CharacterPreview, CameraZoom, Count
+- **XUiC_GamePrefSelector.EOptionValueType** (`XUiC_GamePrefSelector.cs:9`, UI_XUI, 5): Null, Custom, Any, Int, String
+- **XUiC_ItemActionList.ItemActionListTypes** (`XUiC_ItemActionList.cs:9`, UI_XUI, 12): None, Buff, Crafting, Forge, Item, Loot, Equipment, Creative, Skill, Part, Trader, QuestReward
+- **XUiC_ItemStack.flashLockTypes** (`XUiC_ItemStack.cs:10`, UI_XUI, 3): None, Allowed, AlreadyEquipped
+- **XUiC_ItemStack.LockTypes** (`XUiC_ItemStack.cs:18`, UI_XUI, 6): None, Shell, Crafting, Repairing, Scrapping, Burning
+- **XUiC_ItemStack.StackLocationTypes** (`XUiC_ItemStack.cs:37`, UI_XUI, 14): None, Backpack, ToolBelt, LootContainer, Equipment, Creative, Vehicle, Workstation, Merge, Cosmetics, Part, CollectorCatalysts, CollectorFuel, Collector
+- **XUiC_ItemStack.StackLockTypes** (`XUiC_ItemStack.cs:28`, UI_XUI, 5): None, Assemble, Quest, Tool, Hidden
+- **XUiC_List.EPagingStepSize** (`XUiC_List.cs:10`, UI_XUI, 2): Page, SingleEntry
+- **XUiC_Location.ShowLocationInfoTypes** (`XUiC_Location.cs:7`, UI_XUI, 3): No, Yes, NameOnly
+- **XUiC_MapArea.EStaticMapOverlay** (`XUiC_MapArea.cs:14`, UI_XUI, 3): None, Radiation, Biomes
+- **XUiC_NewGame.EWorldType** (`XUiC_NewGame.cs:13`, UI_XUI, 3): Handmade, ExistingRandom, CreateRandom
+- **XUiC_OptionsSelector.BoundsHandlingTypes** (`XUiC_OptionsSelector.cs:7`, UI_XUI, 2): Clamp, Wrap
+- **XUiC_OptionsTwitch.BitAddOptions** (`XUiC_OptionsTwitch.cs:28`, UI_XUI, 3): Standard=1, Double, Triple
+- **XUiC_OptionsTwitch.PointsGenerationOptions** (`XUiC_OptionsTwitch.cs:20`, UI_XUI, 4): Disabled, Standard, Double, Triple
+- **XUiC_OptionsTwitch.TwitchBloodMoonOptions** (`XUiC_OptionsTwitch.cs:13`, UI_XUI, 3): Disabled, Standard, CooldownOnly
+- **XUiC_OptionsVideo.ResolutionInfo.EAspectRatio** (`XUiC_OptionsVideo.cs:12`, UI_XUI, 14): Aspect_32_9, Aspect_32_10, Aspect_24_10, Aspect_21_9, Aspect_17_9, Aspect_16_9, Aspect_5_3, Aspect_16_10, Aspect_25_16, Aspect_3_2, Aspect_4_3, Aspect_5_4, Aspect_1_1, Unknown
+- **XUiC_OptionsVideo.GraphicsMode** (`XUiC_OptionsVideo.cs:232`, UI_XUI, 8): Lowest, Low, Medium, High, Ultra, Custom, ConsolePerformance, ConsoleQuality
+- **XUiC_OptionsVideoSimplified.GraphicsMode** (`XUiC_OptionsVideoSimplified.cs:13`, UI_XUI, 3): ConsolePerformance, ConsoleQuality, ConsoleCustom
+- **XUiC_OptionsVideoSimplified.UpscalerMode** (`XUiC_OptionsVideoSimplified.cs:7`, UI_XUI, 2): FSR3, Scale
+- **XUiC_OptionsVideo.UpscalerMode** (`XUiC_OptionsVideo.cs:223`, UI_XUI, 5): Off, Dynamic, Scale, FSR3, DLSS
+- **XUiC_PlayersListEntry.EnumPartyStatus** (`XUiC_PlayersListEntry.cs:17`, UI_XUI, 12): LocalPlayer_InParty, LocalPlayer_InPartyAsLead, LocalPlayer_NoParty, LocalPlayer_Received, OtherPlayer_InParty, OtherPlayer_InPartyIsLead, OtherPlayer_InPartyAsLead, OtherPlayer_NoParty, OtherPlayer_NoPartyAsLead, OtherPlayer_PartyFullAsLead, OtherPlayer_Sent, Offline
+- **XUiC_PlayersListEntry.EnumTrackStatus** (`XUiC_PlayersListEntry.cs:10`, UI_XUI, 3): Hidden, NotTracked, Tracked
+- **XUiC_PopupMenuItem.EEntryType** (`XUiC_PopupMenuItem.cs:6`, UI_XUI, 2): Button, Slider
+- **XUiC_PrefabPropertiesEditor.EPropertiesFrom** (`XUiC_PrefabPropertiesEditor.cs:9`, UI_XUI, 2): LoadedPrefab, FileBrowserSelection
+- **XUiC_QuestListWindow.SearchTypes** (`XUiC_QuestListWindow.cs:9`, UI_XUI, 3): All, Active, Completed
+- **XUiC_QuestOfferWindow.OfferTypes** (`XUiC_QuestOfferWindow.cs:9`, UI_XUI, 2): Item, Dialog
+- **XUiC_QuestSharedListWindow.SearchTypes** (`XUiC_QuestSharedListWindow.cs:9`, UI_XUI, 3): All, Active, Completed
+- **XUiC_Radial.eDefaultQuickAction** (`XUiC_Radial.cs:70`, UI_XUI, 2): CameraChange, ToggleAttachment
+- **XUiC_RequiredItemStack.RequiredTypes** (`XUiC_RequiredItemStack.cs:9`, UI_XUI, 4): ItemClass, IsPart, HasQuality, HasQualityNoParts
+- **XUiC_SandBoxOptionEntry.EOptionValueType** (`XUiC_SandBoxOptionEntry.cs:9`, UI_XUI, 6): Null, Custom, Any, Int, Float, String
+- **XUiC_SaveDirtyPrefab.EMode** (`XUiC_SaveDirtyPrefab.cs:9`, UI_XUI, 2): AskSaveIfDirty, ForceSave
+- **XUiC_SaveDirtyPrefab.ESelectedAction** (`XUiC_SaveDirtyPrefab.cs:15`, UI_XUI, 3): Save, Cancel, DontSave
+- **XUiC_SavegamesList.ListEntry.ESaveCompatibility** (`XUiC_SavegamesList.cs:11`, UI_XUI, 5): SameVersion, NewerMinor, Compatible, FutureVersion, OldVersion
+- **XUiC_SaveManagementPrompt.SaveManagementMode** (`XUiC_SaveManagementPrompt.cs:9`, UI_XUI, 2): Copy, Manage
+- **XUiC_SaveSpaceNeeded.ConfirmationResult** (`XUiC_SaveSpaceNeeded.cs:9`, UI_XUI, 4): Pending, Cancelled, Discarded, Confirmed
+- **XUiC_SDCSPreviewWindow.eGamepadRotationMode** (`XUiC_SDCSPreviewWindow.cs:11`, UI_XUI, 3): Bumper, Trigger, RightStick
+- **XUiC_SDCSPreviewWindow.ZoomStates** (`XUiC_SDCSPreviewWindow.cs:19`, UI_XUI, 4): Eyes, Head, Chest, FullBody
+- **XUiC_ServerBrowserGameOptionInputSimple.EComparisonType** (`XUiC_ServerBrowserGameOptionInputSimple.cs:8`, UI_XUI, 5): Smaller, SmallerEquals, Equals, LargerEquals, Larger
+- **XUiC_ServerBrowserGamePrefSelectorCombo.EOptionValueType** (`XUiC_ServerBrowserGamePrefSelectorCombo.cs:9`, UI_XUI, 5): Null, Custom, Any, Int, String
+- **XUiC_ServerInfo.DisplayMode** (`XUiC_ServerInfo.cs:8`, UI_XUI, 2): Dedicated, Peer
+- **XUiC_ServersList.EnumColumns** (`XUiC_ServersList.cs:263`, UI_XUI, 6): ServerName, World, Difficulty, Players, Ping, Count
+- **XUiC_ServersList.EnumServerLists** (`XUiC_ServersList.cs:249`, UI_XUI, 9): None=0, Dedicated=1, Peer=2, Friends=4, History=8, LAN=0x10, Regular=Dedicated | Peer, Special=Friends | History | LAN, All=Special | Regular
+- **XUiC_SignEditorWindow.AffectMode** (`XUiC_SignEditorWindow.cs:11`, UI_XUI, 3): None, Children, Pivot
+- **XUiC_SignSharingPrompt.Result** (`XUiC_SignSharingPrompt.cs:7`, UI_XUI, 2): Cancelled, Saved
+- **XUiC_TargetBar.EVisibility** (`XUiC_TargetBar.cs:9`, UI_XUI, 4): Never, GodMode, Always, Boss
+- **XUiC_TraderWindow.TraderActionTypes** (`XUiC_TraderWindow.cs:11`, UI_XUI, 3): Buy, Sell, BuyBack
+- **XUiC_TriggerProperties.EOpenedFor** (`XUiC_TriggerProperties.cs:9`, UI_XUI, 2): Block, TriggerVolume
+- **XUiC_TwitchEntryListWindow.ListTypes** (`XUiC_TwitchEntryListWindow.cs:9`, UI_XUI, 4): Actions, Votes, ActionHistory, Leaderboard
+- **XUiC_WorldGenerationPreview.PreviewStep** (`XUiC_WorldGenerationPreview.cs:11`, UI_XUI, 4): Start, Biome, Terrain, Done
+- **XUiC_WorldGenerationWindow.PreviewQuality** (`XUiC_WorldGenerationWindow.cs:11`, UI_XUI, 6): NoPreview, Lowest, Low, Default, High, Highest
+- **XUi.EStackPanelPos** (`XUi.cs:11`, UI_XUI, 3): Left, Center, Right
+- **XUiFromXml.DebugLevel** (`XUiFromXml.cs:14`, XML_LOADING, 3): Off, Warning, Verbose
+- **XUiM_LootContainer.EItemMoveKind** (`XUiM_LootContainer.cs:5`, UI_XUI, 4): All, FillOnly, FillAndCreate, FillOnlyFirstCreateSecond
+- **XUiTweenAbs.ETweenType** (`XUiTweenAbs.cs:6`, UI_XUI, 8): Alpha, Color, Fill, Height, Position, Rotation, Scale, Width
+- **XUi.UISoundType** (`XUi.cs:38`, UI_XUI, 6): ClickSound, ScrollSound, ConfirmSound, BackSound, SliderSound, None
+- **XUiUtils.DisplayStyle** (`XUiUtils.cs:18`, UI_XUI, 4): Plain, KeyboardWithAngleBrackets, KeyboardWithParentheses, KeyboardWithBrackets
+- **XUiUtils.EmptyBindingStyle** (`XUiUtils.cs:10`, UI_XUI, 4): EmptyString, NullString, LocalizedUnbound, LocalizedNone
+- **XUiUtils.ForceLabelInputStyle** (`XUiUtils.cs:26`, UI_XUI, 3): Off, Keyboard, Controller
+- **XUiV_GamepadIcon.EActionSet** (`XUiV_GamepadIcon.cs:8`, UI_XUI, 5): Global, Local, Vehicle, Gui, Permanent
+- **XUiWindowGroup.EHasActionSetFor** (`XUiWindowGroup.cs:6`, UI_XUI, 4): Both, OnlyController, OnlyKeyboard, None

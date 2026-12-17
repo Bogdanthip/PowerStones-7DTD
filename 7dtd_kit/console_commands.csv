@@ -1,0 +1,192 @@
+﻿Класс;Команды (имя | сокращения);Описание из кода;Свой уровень доступа
+AdminSpeedConsoleCmd;as;;
+ConsoleCmdAI;ai;AI commands;
+ConsoleCmdAIDirectorDebug;aiddebug;Toggles AIDirector debug output.;
+ConsoleCmdAIDirectorShowNextWanderingHordeTime;shownexthordetime;Displays the wandering horde time;
+ConsoleCmdAIDirectorSpawnAirDrop;spawnairdrop;Spawns an air drop;
+ConsoleCmdAIDirectorSpawnHorde;spawnwandering | spawnw;Spawn wandering entities;
+ConsoleCmdAIDirectorSpawnScouts;spawnscouts;Spawns zombie scouts;
+ConsoleCmdAIDirectorSpawnSupplyCrate;spawnsupplycrate;Spawns a supply crate where the player is;
+ConsoleCmdAccDecay;AccDecay | SetAccDecay | SetAccuracyDecay | sad;Accuracy Decay for guns, show/hide/reset/<Decimal value>;
+ConsoleCmdAdmin;admin;Manage user permission levels;
+ConsoleCmdAudioManager;audio;Watch audio stats;
+ConsoleCmdAutoMove;automove;Player auto movement;
+ConsoleCmdAutomation;automation | auto;Automation Script Runner;1000
+ConsoleCmdBan;ban;Manage ban entries;
+ConsoleCmdBents;bents;Switches block entities on/off or counts them;
+ConsoleCmdBuff;buff;Applies a buff to the local player;
+ConsoleCmdBuffPlayer;buffplayer;Apply a buff to a player;
+ConsoleCmdBugReportOcclusionManager;testoccreport | toccr;Test the occlusion manager self reporting to backtrace, requires Backtrace to be enabled at build creation;
+ConsoleCmdCCPhysics;ccphysics;Enables or disables changes to CCPhysics layer interactions. Reloading the game session may be necessary to fully apply if changed.;1000
+ConsoleCmdCVar;cvar;Commands to set, get, track or list CVars.;
+ConsoleCmdCamera;camera | cam;Lock/unlock camera movement or load/save a specific camera position;
+ConsoleCmdCensor;testCensor | tcc;Censorship testing toggle.;
+ConsoleCmdChallenges;challenges;Complete certain challenges;
+ConsoleCmdChunkCache;chunkcache | cc;shows all loaded chunks in cache;1000
+ConsoleCmdChunkReset;chunkreset | cr;resets the specified chunks;
+ConsoleCmdCommandPermissions;commandpermission | cp;Manage command permission levels;
+ConsoleCmdConfig;config;Import/export config data from/to external file;
+ConsoleCmdCreateWebUser;createwebuser;Create a web dashboard user account;1000
+ConsoleCmdCreativeMenu;creativemenu | cm;enables/disables the creativemenu;
+ConsoleCmdDMS;dms;Gives control over Dynamic Music functionality.;
+ConsoleCmdDamageReset;damagereset;Reset damage on all blocks in the currently loaded POI;
+ConsoleCmdDebuff;debuff;Removes a buff from the local player;
+ConsoleCmdDebuffPlayer;debuffplayer;Remove a buff from a player;
+ConsoleCmdDebugGameStats;debuggamestats;GameStats commands;
+ConsoleCmdDebugJiggle;debugjiggle | dgj;;
+ConsoleCmdDebugMenu;debugmenu | dm;enables/disables the debugmenu ;
+ConsoleCmdDebugPanels;debugpanels;allows usage of debug display panels (F3 menu) via command console;
+ConsoleCmdDebugShot;debugshot | dbs;Creates a screenshot with some debug information;1000
+ConsoleCmdDebugWeather;debugweather;Dumps internal weather state to the console.;1000
+ConsoleCmdDecoMgr;decomgr;"\""decomgr\"": Saves a debug texture visualising the DecoOccupiedMap.\n\""decomgr state\"": Saves a debug texture visualising the location/state of all of the DecoObjects saved in decorations.7dtd.";1000
+ConsoleCmdDiscord;discord | dc;Toggle Discord debug window;
+ConsoleCmdDismemberment;testDismemberment | tds;Dismemberment testing toggle.;
+ConsoleCmdDynamicProperties;dynamicproperties | dprop;Dynamic Properties debugging;
+ConsoleCmdExhausted;exhausted;Makes the player exhausted.;
+ConsoleCmdExportCurrentConfigs;exportcurrentconfigs;Exports the current game config XMLs;1000
+ConsoleCmdExportPrefab;exportprefab;Exports a prefab from a world area;
+ConsoleCmdFallingBlocks;fallingblocks | fb;FallingBlocks WIP Settings;1000
+ConsoleCmdFloatingOrigin;floatingorigin | fo;;
+ConsoleCmdForceEventDate;ForceEventDate;Specify date for testing event dates;
+ConsoleCmdFov;fov;Camera field of view;
+ConsoleCmdGameStage;gamestage;Shows the gamestage of the local player;
+ConsoleCmdGetGamePrefs;getgamepref | gg;Gets game preferences;1000
+ConsoleCmdGetGameStats;getgamestat | ggs;Gets game stats;1000
+ConsoleCmdGetLogfilePath;getlogpath | glp;Get the path of the logfile the game currently writes to;1000
+ConsoleCmdGetOptions;getoptions;Gets game options;1000
+ConsoleCmdGetSandboxOptions;getsandboxoptions | gso;Gets the current game's Sandbox Options;1000
+ConsoleCmdGetTime;gettime | gt;Get the current game time;1000
+ConsoleCmdGfx;gfx;Graphics commands;1000
+ConsoleCmdGive;give;give an item to a player (entity id or name);
+ConsoleCmdGiveQualityItem;giveself;usage: giveself itemName [qualityLevel= ] [count=1] [putInInventory=false] [spawnWithMods=true];
+ConsoleCmdGiveQuest;givequest;Gives a quest to the player or add to quest tier;
+ConsoleCmdGiveXp;givexp;Give XP to a player;
+ConsoleCmdGraph;graph;Draws graphs on screen;1000
+ConsoleCmdHelp;help;Help on console and specific commands;1000
+ConsoleCmdJunkDrone;junkDrone | jd;Local player junk drone commands.;
+ConsoleCmdKick;kick;"Kicks user with optional reason. \""kick playername reason\""";
+ConsoleCmdKickAll;kickall;"Kicks all users with optional reason. \""kickall reason\""";
+ConsoleCmdKill;kill;Kill a given entity;
+ConsoleCmdKillAll;killall;Kill all entities;
+ConsoleCmdLights;lights;Light debugging;
+ConsoleCmdListDLC;listdlc | dlcs;List the available DLC and their current entitlement status.;
+ConsoleCmdListEntities;listents | le;lists all entities;
+ConsoleCmdListGameObjects;lgo | listgameobjects;List all active game objects;
+ConsoleCmdListItems;listitems | li;lists all items that contain the given substring;
+ConsoleCmdListPlayerIds;listplayerids | lpi;Lists all players with their IDs for ingame commands;1000
+ConsoleCmdListPlayers;listplayers | lp;lists all players;
+ConsoleCmdListThreads;listthreads | lt;lists all threads;1000
+ConsoleCmdLogChunkGenerationDebugInfo;lcg | logChunkGenerationState;Log the chunk generation debug information for testing purposes.;
+ConsoleCmdLogEnvironment;logenv;Log the process environment variables;
+ConsoleCmdLogGameState;loggamestate | lgs;Log the current state of the game;
+ConsoleCmdLogLevel;loglevel;Telnet/Web only: Select which types of log messages are shown;
+ConsoleCmdLogOwnedEntities;playerOwnedEntities | poe;Lists player owned entities.;
+ConsoleCmdLoot;loot;Loot commands;1000
+ConsoleCmdMapData;mapdata;Writes some map data to an image;
+ConsoleCmdMem;mem;Prints memory information and unloads resources or changes garbage collector;
+ConsoleCmdMemCl;memcl;Prints memory information on client and calls garbage collector;1000
+ConsoleCmdMemoryProfiler;memprofile | mprof;Toggles screen Memory Profiler UI;
+ConsoleCmdMeshDataManager;meshdatamanager | mdm;Toggle the MeshDataManager;1000
+ConsoleCmdMumblePositionalAudio;mumblepositionalaudio | mpa;Mumble Positional Audio related tools;
+ConsoleCmdNetworkClient;networkclient | netc;Client side network commands;
+ConsoleCmdNetworkServer;networkserver | nets;Server side network commands;
+ConsoleCmdNewAvatarTest;na;Test new HD stuff.;
+ConsoleCmdNewWeatherSurvival;newweathersurvival;Enables/disables new weather survival;
+ConsoleCmdOcclusion;occlusion;Control OcclusionManager;
+ConsoleCmdOverlapRecovery;overlap;Toggle LocalPlayer's Character Controller Overlap Recovery;
+ConsoleCmdOverrideServerMaxPlayerCount;overridemaxplayercount;Override Max Server Player Count;
+ConsoleCmdPIRS;pirs;tbd;
+ConsoleCmdPOIWaypoints;poiwaypoints | pwp;Adds waypoints for specified POIs.;
+ConsoleCmdPPList;pplist;Lists all PersistentPlayer data;
+ConsoleCmdPathTest;pathtest;enable a path testing utility mode;
+ConsoleCmdPerformanceProfiler;performanceprofiler | pp;Performance Profiling Utility;1000
+ConsoleCmdPermissionsAllowed;permissionsallowed | pallowed | pa;Apply a mask to permissions for testing purposes (respects the existing conditions though).;
+ConsoleCmdPlaceBlockRotations;placeblockrotations | pbr;Places all rotations of the currently held block;
+ConsoleCmdPlaceBlockShapes;placeblockshapes | pbs;Places all shapes of the currently held variant helper block;
+ConsoleCmdPlaceObserver;chunkobserver | co;Place a chunk observer on a given position.;
+ConsoleCmdPlayerVisitMap;playervisitmap | pvm;Teleports the player through a rectangular area with optional memory logging;
+ConsoleCmdPois;pois;Switches distant POIs on/off;
+ConsoleCmdPrefab;prefab;Prefab commands;
+ConsoleCmdPrefabEditor;prefabeditor | prefabedit | predit;Open the Prefab Editor;
+ConsoleCmdPrefabUpdater;prefabupdater;;
+ConsoleCmdPrintChunkExpiryInfo;expiryinfo;Prints location and expiry day/time for the next [x] chunks set to expire.;
+ConsoleCmdProfileNetwork;profilenetwork;Writes network profiling information;
+ConsoleCmdProfiler;profiler;Utilities for collection profiling data from a variety of sources;
+ConsoleCmdProfiling;profiling;Enable Unity profiling for 300 frames;
+ConsoleCmdRegionReset;regionreset | rr;Resets chunks within a target region, or for the entire map.;
+ConsoleCmdReloadEntityClasses;reloadentityclasses | rec;reloads entityclasses xml data.;
+ConsoleCmdRemoveQuest;removequest;usage: removequest questname;
+ConsoleCmdRepairChunkDensity;repairchunkdensity | rcd;check and optionally fix densities of a chunk;
+ConsoleCmdResetAchievementStats;resetallstats;Resets all achievement stats (and achievements when parameter is true);
+ConsoleCmdSDCS;sdcs;Control entity sex, race, and variant;
+ConsoleCmdSaveChunkAgeMap;agemap;Output debug map for chunk age/protection/save status.;
+ConsoleCmdSaveDataManagerInfo;sdminfo;SaveDataManager Information;
+ConsoleCmdSaveWorld;saveworld | sa;Saves the world manually.;
+ConsoleCmdScreenEffect;ScreenEffect;Sets a screen effect;
+ConsoleCmdSelfExp;giveselfxp;usage: giveselfxp 10000;
+ConsoleCmdServerJunkDrone;jds;Server junk drone commands.;
+ConsoleCmdServerMessage;say;Sends a message to all connected clients;
+ConsoleCmdSetGamePref;setgamepref | sg;sets a game pref;
+ConsoleCmdSetGameStat;setgamestat | sgs;sets a game stat;
+ConsoleCmdSetTargetFps;settargetfps;Set the target FPS the game should run at (upper limit);
+ConsoleCmdSetTempUnit;settempunit | stu;Set the current temperature units.;1000
+ConsoleCmdSetTime;settime | st;Set the current game time;
+ConsoleCmdSetTriggerEffect;sette;Sets the UseTriggerEffects flag, if true controller trigger effects are to be used;
+ConsoleCmdSetWaterValue;setwatervalue | swv;Sets the water value for all flow-permitting blocks within the current selection area, specified in the range of 0 (empty) to 1 (full).;
+ConsoleCmdShow;show;Shows custom layers of rendering.;
+ConsoleCmdShowAlbedo;showalbedo | albedo;enables/disables display of albedo in gBuffer;
+ConsoleCmdShowChunkData;showchunkdata | sc;shows some date of the current chunk;
+ConsoleCmdShowClouds;showClouds;Artist command to show one layer of clouds.;
+ConsoleCmdShowHits;showhits;Show hit entity info;
+ConsoleCmdShowNormals;shownormals | norms;enables/disables display of normal maps in gBuffer;
+ConsoleCmdShowSpecular;showspecular | spec;enables/disables display of specular values in gBuffer;
+ConsoleCmdShowSwings;showswings;Show melee swing arc rays;
+ConsoleCmdShowTriggers;showtriggers;Sets the visibility of the block triggers.;
+ConsoleCmdShutdown;shutdown;shuts down the game;
+ConsoleCmdSignEditorDebug;signeditordebug | sed;Toggles visibility of the Sign Editor debug panel. ;1000
+ConsoleCmdSignTextureManager;signtexman | stm;Allows enabling/disabling the Sign Texture Manager and configuring various baking settings.;1000
+ConsoleCmdSleep;sleep;Makes the main thread sleep for the given number of seconds (allows decimals);
+ConsoleCmdSleeper;sleeper;Drawn or list sleeper info;
+ConsoleCmdSmoothPOI;smoothpoi;Smoothens the POI;
+ConsoleCmdSmoothWorldAll;smoothworldall | swa;Applies some batched smoothing commands.;
+ConsoleCmdSpawnEntity;spawnentity | se;spawns an entity;
+ConsoleCmdSpawnEntityAt;spawnentityat | sea;Spawns an entity at a give position;
+ConsoleCmdSpawnScreen;SpawnScreen;Display SpawnScreen;
+ConsoleCmdSpectatorMode;spectator | spectatormode | sm;enables/disables spectator mode;
+ConsoleCmdSpectrum;spectrum;Force a particular lighting spectrum.;
+ConsoleCmdSquareSpiral;squarespiral | sqs;Move the player chunk by chunk in a square spiral. Will start off paused and required un-pausing. Also gives god mode and flying at the start.;
+ConsoleCmdStab;stab;stability;
+ConsoleCmdStarve;starve | hungry | food;Makes the player starve (optionally specify the amount of food you want to have in percent).;
+ConsoleCmdSwitchView;switchview | sv;Switch between fpv and tpv;
+ConsoleCmdSystemInfo;SystemInfo;List SystemInfo;
+ConsoleCmdTeleport;teleport | tp;Teleport the local player;
+ConsoleCmdTeleportPlayer;teleportplayer | tele;Teleport a given player;
+ConsoleCmdTeleportPoi;tppoi;Open POI Teleporter window;
+ConsoleCmdTeleportPoiRelative;teleportpoirelative | tppr;Teleport the local player within the current POI;
+ConsoleCmdTestLoop;testloop;Test code in a loop;
+ConsoleCmdThirsty;thirsty;Makes the player thirsty (optionally specify the amount of water you want to have in percent).;
+ConsoleCmdTraderArea;traderarea;...;
+ConsoleCmdTransformDebug;transformdebug | tdbg;Transform Debugging;
+ConsoleCmdTrees;trees;Switches trees on/off;
+ConsoleCmdTwitchAdminCommand;twitchadmin;Twitch Admin Commands;
+ConsoleCmdTwitchCommand;twitch;usage: twitch <command> <params>;
+ConsoleCmdUIOptions;uioptions | uio;Allows overriding of some options that control the presentation of the UI;1000
+ConsoleCmdVersion;version;Get the currently running version of the game and loaded mods;
+ConsoleCmdVersionUi;versionui;Toggle version number display;
+ConsoleCmdVisitMap;visitmap;Visit an given area of the map. Optionally run the density check on each visited chunk.;
+ConsoleCmdVisitPois;vpois | visitpois;;
+ConsoleCmdWeather;weather;Control weather settings;
+ConsoleCmdWeatherSurvival;weathersurvival;Enables/disables weather survival;
+ConsoleCmdWhitelist;whitelist;Manage whitelist entries;
+ConsoleCmdWorkstationMaterials;wsmats | workstationmaterials;Set material counts on workstations.;
+ConsoleCmdWorldChunkReset;worldchunkreset | wcr;Resets all unprotected chunks across the world.;
+ConsoleCmdXui;xui;Execute XUi operations;
+ConsoleCommandUnlockInventories;unlock;Force unlock inventories for everyone or a specific player.;
+DynamicMeshConsoleCmd;zz;;
+DynamicMeshDebugConsoleCmd;zd;;
+MapRendering.Commands.EnableRendering;enablerendering;Disable live map rendering;
+MapRendering.Commands.RenderMap;rendermap;render the current map to a file;
+Webserver.Commands.EnableOpenIDDebug;openiddebug;enable/disable OpenID debugging;
+Webserver.Commands.WebPermissionsCmd;webpermission;Manage web permission levels;
+Webserver.Commands.WebTokens;webtokens;Manage web tokens;
+Webserver.FileCache.InvalidateCachesCmd;invalidatecaches;Invalidate contents of web file caches;

@@ -1,0 +1,23 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Security;
+using System.Security.Permissions;
+using Unity.Burst;
+using WorldGenerationEngineFinal;
+
+[assembly: BurstCompiler.StaticTypeReinit(typeof(ChunkProviderGenerateWorldFromRaw.RoadSmooth_00005759_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EFindDetailedPath_0000BA84_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EFindDetailedPath_0000BA86_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002ECalcPathBounds_0000BA87_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EFindClosestPathPoint_0000BA88_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EFindClosestPathPoint_0000BA89_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EIsPointOnPath_0000BA8A_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002ESmoothAlpha_0000BAD3_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EDrawStamp_0000BAF6_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EDrawWaterStamp_0000BAF9_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EClearWaterUnderTerrain_0000BBBA_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EFinalizeWater_0000BBBD_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002ESmoothRoadTerrainTask_0000BBC4_0024BurstDirectCall))]
+[assembly: BurstCompiler.StaticTypeReinit(typeof(WorldGenerationEngineFinal_002EAdjustHeights_0000BBD7_0024BurstDirectCall))]
+[assembly: AssemblyVersion("0.0.0.0")]
