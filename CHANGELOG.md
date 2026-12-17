@@ -1,5 +1,14 @@
 # Changelog репозитория
 
+## Integration of legacy PowerStones instructions — 2026-12-17
+
+- Добавлена единая инструкция для ИИ `AI/AI_DEVELOPER_INSTRUCTIONS.md` с правилами выбора ветки, целевыми механиками и форматом сдачи патчей.
+- Уточнена семантика веток: `main` — стабильная ветка для чтения ИИ; `dev` — только для уже проверенных и принятых владельцем изменений, не для черновых экспериментов.
+- Исправлен ожидаемый адрес `origin` в `Scripts/COMMIT_DEV.ps1`: `Thip-s-Devs/PowerStones-7DTD`.
+- Старое руководство, заявляющее версию 0.4.0, сверено с текущим `main` версии 0.3.0; расхождения записаны в `AI/CURRENT_STATUS.md`.
+- Обновлены AI_START_HERE, WORKFLOW, PROJECT_CONTEXT, README и DECISIONS.
+- Игровая логика, DLL, XML и версия мода не изменялись. Сборка и тестирование в игре не выполнялись.
+
 ## Public repository documentation alignment — 2026-12-17
 
 - Документация приведена в соответствие с фактической видимостью GitHub: `Thip-s-Devs/PowerStones-7DTD` — Public.
