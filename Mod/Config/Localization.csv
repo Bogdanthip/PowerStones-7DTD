@@ -17,3 +17,8 @@ powerStoneShardDesc,items,Item,,,,"A fragment of a power stone. Keep it for late
 buffPowerStoneStudiedName,buffs,Buff,,,,"New stone",,,,,,,,,,"Новый камень",,,
 buffPowerStoneStudiedDesc,buffs,Buff,,,,"You have just studied a stone.",,,,,,,,,,"Вы только что изучили камень.",,,
 buffPowerStoneStudiedTooltip,buffs,Buff,,,,"You discovered a new stone!",,,,,,,,,,"Вы обнаружили новый камень!",,,
+powerStonePouch,items,Item,,,,"Pouch of Unknown Stones",,,,,,,,,,"Мешочек с неизвестными камнями",,,
+powerStonePouchDesc,items,Item,,,,"Contains 2 to 5 unknown stones.",,,,,,,,,,"Внутри от 2 до 5 неизвестных камней.",,,
+powerStonePouchOpened,items,Item,,,,"Pouch contents",,,,,,,,,,"Содержимое мешочка",,,
+powerStoneActionStudy,items,Item,,,,"Study",,,,,,,,,,"Изучить",,,
+powerStoneNeedSlot,items,Item,,,,"Free a backpack slot first",,,,,,,,,,"Освободите слот в рюкзаке",,,

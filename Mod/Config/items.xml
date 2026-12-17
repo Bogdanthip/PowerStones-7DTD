@@ -31,5 +31,36 @@
       <property name="DescriptionKey" value="powerStoneShardDesc"/>
       <property name="NoScrapping" value="true"/>
     </item>
+
+    <!-- Мешочек: «Открыть» даёт служебный предмет, мод заменяет его на 2-5 неизвестных камней в том же слоте.
+         Stacknumber 1: расход мешочка всегда освобождает слот. -->
+    <item name="powerStonePouch">
+      <property name="HoldType" value="45"/>
+      <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+      <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+      <property name="Material" value="MresourceSilverNugget"/>
+      <property name="Stacknumber" value="1"/>
+      <property name="Group" value="Resources"/>
+      <property name="CustomIcon" value="powerStonePouch"/>
+      <property name="DescriptionKey" value="powerStonePouchDesc"/>
+      <property name="NoScrapping" value="true"/>
+      <property class="Action0">
+        <property name="Class" value="OpenBundle"/>
+        <property name="Delay" value="0"/>
+        <property name="Create_item" value="powerStonePouchOpened"/>
+        <property name="Create_item_count" value="1"/>
+      </property>
+    </item>
+
+    <item name="powerStonePouchOpened">
+      <property name="CreativeMode" value="None"/>
+      <property name="HoldType" value="45"/>
+      <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab"/>
+      <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab"/>
+      <property name="Material" value="MresourceSilverNugget"/>
+      <property name="Stacknumber" value="1"/>
+      <property name="CustomIcon" value="powerStonePouch"/>
+      <property name="NoScrapping" value="true"/>
+    </item>
   </append>
 </configs>
