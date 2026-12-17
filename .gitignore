@@ -1,5 +1,17 @@
-# Local-only game references; never push to public Git
+# Local-only game references; never push to the public repository
 /Reference_Local/
+/7dtd_kit/
+/7dtd_ui_data/
+**/7dtd_kit/
+**/7dtd_ui_data/
+
+# Local game installation folders (if copied inside the repository by mistake)
+/7DaysToDie_Data/
+/7DaysToDieServer_Data/
+
+# Known base-game assemblies; do not ignore all DLLs because the mod may need its own DLL
+**/Assembly-CSharp.dll
+**/Assembly-CSharp-firstpass.dll
 
 # Logs and temporary output
 /Logs/
@@ -14,6 +26,10 @@
 *.cache
 *.user
 *.suo
+
+# Debug symbols and generated runtime artifacts
+*.pdb
+*.mdb
 
 # OS/editor files
 desktop.ini
